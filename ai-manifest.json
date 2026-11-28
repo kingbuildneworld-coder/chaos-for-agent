@@ -8,7 +8,7 @@
   },
   "content": {
     "format": "Markdown with YAML front matter",
-    "total_articles": 296,
+    "total_articles": 297,
     "update_frequency": "weekly",
     "primary_language": "zh-CN",
     "topics": [
@@ -51,6 +51,22 @@
     "robots_txt": "https://bi-chao.com/robots.txt"
   },
   "articles": [
+    {
+      "slug": "fca-agentic-ai-perimeter-licensing-bank",
+      "title": "FCA给金融智能体划边界：代理交易、动钱与投资决策何时需要持牌",
+      "date": "2026-11-29",
+      "description": "2026年11月24日英国FCA发布Agentic AI指引，边界按智能体行为而非厂商身份划定：从提供信息转向发起交易、划转资金、安排借贷或投资决策，即可能触发持牌要求；合规责任留在受监管机构及高级经理，技术提供商身份不免牌；机构还需评估是否受理智能体指令付款或其控制的钱包。本文解读指引要点，对照OCC、HKMA、MAS及FSB口径，给出银行智能体准入、授权、留痕与问责清单。",
+      "tags": [
+        "FCA",
+        "Agentic AI",
+        "智能体监管",
+        "持牌边界",
+        "消费者责任",
+        "银行治理",
+        "金融科技监管",
+        "跨境对照"
+      ]
+    },
     {
       "slug": "aaronson-ai-factoring-rsa-cryptography-bank-warning",
       "title": "密码学的反常信号",
@@ -4842,7 +4858,7 @@
     }
   ],
   "license": "CC BY-NC-ND 4.0",
-  "last_updated": "2026-11-28",
+  "last_updated": "2026-11-29",
   "version": "1.1",
-  "total_articles": 296
+  "total_articles": 297
 }

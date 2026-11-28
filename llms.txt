@@ -12,8 +12,12 @@
 - Tutorials: https://bi-chao.com/tutorials/%E4%BB%80%E4%B9%88%E6%98%AF%E9%87%8F%E5%8C%96%E9%87%91%E8%9E%8D_%E4%BA%92%E5%8A%A8%E6%95%99%E7%A8%8B.html
 - Quant course: https://bi-chao.com/quant-course/index.html
 
-## Articles (296)
+## Articles (297)
 
+- [FCA给金融智能体划边界：代理交易、动钱与投资决策何时需要持牌](https://bi-chao.com/articles/fca-agentic-ai-perimeter-licensing-bank)
+  - Description: 2026年11月24日英国FCA发布Agentic AI指引，边界按智能体行为而非厂商身份划定：从提供信息转向发起交易、划转资金、安排借贷或投资决策，即可能触发持牌要求；合规责任留在受监管机构及高级经理，技术提供商身份不免牌；机构还需评估是否受理智能体指令付款或其控制的钱包。本文解读指引要点，对照OCC、HKMA、MAS及FSB口径，给出银行智能体准入、授权、留痕与问责清单。
+  - Date: 2026-11-29
+  - Tags: FCA, Agentic AI, 智能体监管, 持牌边界, 消费者责任, 银行治理, 金融科技监管, 跨境对照
 - [密码学的反常信号](https://bi-chao.com/articles/aaronson-ai-factoring-rsa-cryptography-bank-warning)
   - Description: 计算机科学家阿罗森近日在博客称，据多个可靠来源，他几乎确定OpenAI或Anthropic持有密码学重磅炸弹，核心传闻是经典计算机上多项式时间大整数因式分解，若实用将动摇RSA。反常信号是OpenAI的376篇数学论文几乎覆盖各领域却独缺密码学。但他承认未见细节、未获实验室确认，信息可能失真。本文从银行视角厘清事实与传闻、区分RSA与椭圆曲线威胁，并给出密码敏捷性与情报判断建议。
   - Date: 2026-11-28

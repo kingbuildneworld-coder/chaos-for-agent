@@ -3,7 +3,7 @@
   <id>https://bi-chao.com/</id>
   <title>chaos-for-agent — Chao Pih 的知识库</title>
   <subtitle>Agent-First 内容写作、AI大模型、银行业数字化转型深度文章</subtitle>
-  <updated>2026-11-28T00:00:00Z</updated>
+  <updated>2026-11-29T00:00:00Z</updated>
   <link href="https://bi-chao.com/" rel="alternate" type="text/html"/>
   <link href="https://bi-chao.com/feed.xml" rel="self" type="application/atom+xml"/>
   <author>
@@ -12,6 +12,21 @@
   <generator uri="https://bi-chao.com/">chaos-for-agent</generator>
   <rights>CC BY-NC-ND 4.0</rights>
 
+  <entry>
+    <id>https://bi-chao.com/articles/fca-agentic-ai-perimeter-licensing-bank</id>
+    <title>FCA给金融智能体划边界：代理交易、动钱与投资决策何时需要持牌</title>
+    <updated>2026-11-29T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/fca-agentic-ai-perimeter-licensing-bank" rel="alternate" type="text/html"/>
+    <summary>2026年11月24日英国FCA发布Agentic AI指引，边界按智能体行为而非厂商身份划定：从提供信息转向发起交易、划转资金、安排借贷或投资决策，即可能触发持牌要求；合规责任留在受监管机构及高级经理，技术提供商身份不免牌；机构还需评估是否受理智能体指令付款或其控制的钱包。本文解读指引要点，对照OCC、HKMA、MAS及FSB口径，给出银行智能体准入、授权、留痕与问责清单。</summary>
+    <category term="FCA"/>
+    <category term="Agentic AI"/>
+    <category term="智能体监管"/>
+    <category term="持牌边界"/>
+    <category term="消费者责任"/>
+    <category term="银行治理"/>
+    <category term="金融科技监管"/>
+    <category term="跨境对照"/>
+  </entry>
   <entry>
     <id>https://bi-chao.com/articles/aaronson-ai-factoring-rsa-cryptography-bank-warning</id>
     <title>密码学的反常信号</title>
