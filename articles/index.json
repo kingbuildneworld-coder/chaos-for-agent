@@ -1,5 +1,21 @@
 [
   {
+    "title": "密码学的反常信号",
+    "slug": "aaronson-ai-factoring-rsa-cryptography-bank-warning",
+    "url": "/articles/aaronson-ai-factoring-rsa-cryptography-bank-warning.md",
+    "description": "计算机科学家阿罗森近日在博客称，据多个可靠来源，他几乎确定OpenAI或Anthropic持有密码学重磅炸弹，核心传闻是经典计算机上多项式时间大整数因式分解，若实用将动摇RSA。反常信号是OpenAI的376篇数学论文几乎覆盖各领域却独缺密码学。但他承认未见细节、未获实验室确认，信息可能失真。本文从银行视角厘清事实与传闻、区分RSA与椭圆曲线威胁，并给出密码敏捷性与情报判断建议。",
+    "date": "2026-11-28",
+    "tags": [
+      "密码学",
+      "RSA",
+      "整数因式分解",
+      "后量子密码",
+      "AI安全",
+      "银行治理"
+    ],
+    "schema_type": "Article"
+  },
+  {
     "title": "MCP学会协作",
     "slug": "mcp-skills-tasks-elicitation-agent-collaboration-bank",
     "url": "/articles/mcp-skills-tasks-elicitation-agent-collaboration-bank.md",

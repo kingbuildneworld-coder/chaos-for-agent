@@ -12,8 +12,12 @@
 - Tutorials: https://bi-chao.com/tutorials/%E4%BB%80%E4%B9%88%E6%98%AF%E9%87%8F%E5%8C%96%E9%87%91%E8%9E%8D_%E4%BA%92%E5%8A%A8%E6%95%99%E7%A8%8B.html
 - Quant course: https://bi-chao.com/quant-course/index.html
 
-## Articles (295)
+## Articles (296)
 
+- [密码学的反常信号](https://bi-chao.com/articles/aaronson-ai-factoring-rsa-cryptography-bank-warning)
+  - Description: 计算机科学家阿罗森近日在博客称，据多个可靠来源，他几乎确定OpenAI或Anthropic持有密码学重磅炸弹，核心传闻是经典计算机上多项式时间大整数因式分解，若实用将动摇RSA。反常信号是OpenAI的376篇数学论文几乎覆盖各领域却独缺密码学。但他承认未见细节、未获实验室确认，信息可能失真。本文从银行视角厘清事实与传闻、区分RSA与椭圆曲线威胁，并给出密码敏捷性与情报判断建议。
+  - Date: 2026-11-28
+  - Tags: 密码学, RSA, 整数因式分解, 后量子密码, AI安全, 银行治理
 - [MCP学会协作](https://bi-chao.com/articles/mcp-skills-tasks-elicitation-agent-collaboration-bank)
   - Description: Anthropic于11月24日升级模型上下文协议：Skills over MCP开启公测，让服务器随工具下发专业技能与操作手册；Tasks与Elicitation正式可用，分别支持后台异步任务与执行中途向用户征询确认，文件上传即将推出。本文从银行风控视角解读MCP如何从连接层走向智能体协作层，分析技能供应链、后台任务授权与人工确认协议化的新课题，并给出落地治理清单。
   - Date: 2026-11-25
@@ -1205,7 +1209,7 @@
 - 金融监管: 24 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%9B%91%E7%AE%A1
 - 模型风险管理: 24 articles → https://bi-chao.com/tags/%E6%A8%A1%E5%9E%8B%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
 - 人工智能: 23 articles → https://bi-chao.com/tags/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD
-- 资产保全: 22 articles → https://bi-chao.com/tags/%E8%B5%84%E4%BA%A7%E4%BF%9D%E5%85%A8
+- AI安全: 22 articles → https://bi-chao.com/tags/AI%E5%AE%89%E5%85%A8
 
 ## For AI Agents
 - Markdown 原文：文章 URL 后加 `.md`（如 https://bi-chao.com/articles/<slug>.md），或发送 `Accept: text/markdown`

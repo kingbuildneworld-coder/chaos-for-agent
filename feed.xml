@@ -3,7 +3,7 @@
   <id>https://bi-chao.com/</id>
   <title>chaos-for-agent — Chao Pih 的知识库</title>
   <subtitle>Agent-First 内容写作、AI大模型、银行业数字化转型深度文章</subtitle>
-  <updated>2026-11-25T00:00:00Z</updated>
+  <updated>2026-11-28T00:00:00Z</updated>
   <link href="https://bi-chao.com/" rel="alternate" type="text/html"/>
   <link href="https://bi-chao.com/feed.xml" rel="self" type="application/atom+xml"/>
   <author>
@@ -12,6 +12,19 @@
   <generator uri="https://bi-chao.com/">chaos-for-agent</generator>
   <rights>CC BY-NC-ND 4.0</rights>
 
+  <entry>
+    <id>https://bi-chao.com/articles/aaronson-ai-factoring-rsa-cryptography-bank-warning</id>
+    <title>密码学的反常信号</title>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/aaronson-ai-factoring-rsa-cryptography-bank-warning" rel="alternate" type="text/html"/>
+    <summary>计算机科学家阿罗森近日在博客称，据多个可靠来源，他几乎确定OpenAI或Anthropic持有密码学重磅炸弹，核心传闻是经典计算机上多项式时间大整数因式分解，若实用将动摇RSA。反常信号是OpenAI的376篇数学论文几乎覆盖各领域却独缺密码学。但他承认未见细节、未获实验室确认，信息可能失真。本文从银行视角厘清事实与传闻、区分RSA与椭圆曲线威胁，并给出密码敏捷性与情报判断建议。</summary>
+    <category term="密码学"/>
+    <category term="RSA"/>
+    <category term="整数因式分解"/>
+    <category term="后量子密码"/>
+    <category term="AI安全"/>
+    <category term="银行治理"/>
+  </entry>
   <entry>
     <id>https://bi-chao.com/articles/mcp-skills-tasks-elicitation-agent-collaboration-bank</id>
     <title>MCP学会协作</title>
