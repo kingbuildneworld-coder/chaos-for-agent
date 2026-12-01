@@ -3,7 +3,7 @@
   <id>https://bi-chao.com/</id>
   <title>chaos-for-agent — Chao Pih 的知识库</title>
   <subtitle>Agent-First 内容写作、AI大模型、银行业数字化转型深度文章</subtitle>
-  <updated>2026-11-29T00:00:00Z</updated>
+  <updated>2026-12-01T00:00:00Z</updated>
   <link href="https://bi-chao.com/" rel="alternate" type="text/html"/>
   <link href="https://bi-chao.com/feed.xml" rel="self" type="application/atom+xml"/>
   <author>
@@ -12,6 +12,20 @@
   <generator uri="https://bi-chao.com/">chaos-for-agent</generator>
   <rights>CC BY-NC-ND 4.0</rights>
 
+  <entry>
+    <id>https://bi-chao.com/articles/mopmonk-ds-exploit-cost-five-yuan-analysis</id>
+    <title>5 块钱让大模型写出一个 Chrome 漏洞利用？拆解 MopMonk-DS-1.0-Preview 的技术报告与成本账</title>
+    <updated>2026-12-01T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/mopmonk-ds-exploit-cost-five-yuan-analysis" rel="alternate" type="text/html"/>
+    <summary>国内安全团队 MopMonk（扫地僧）基于 DeepSeek V4.1 Flash 后训练出攻击向安全模型 MopMonk-DS-1.0-Preview，社交媒体称其“65 次调用、约 5 块钱 Token”写出一个真实 Chrome V8 漏洞的完整利用。本文对照 41 页技术报告、ExploitGym 官方结果数据与第三方核查，逐项拆解调用次数、Token 与真实成本、基准成绩和对比口径，讨论“把 Agent 能力内化进权重”这条路线究竟证明了什么，以及它对银行和金融机构安全团队的含义。</summary>
+    <category term="AI安全"/>
+    <category term="漏洞利用"/>
+    <category term="大模型后训练"/>
+    <category term="DeepSeek"/>
+    <category term="ExploitGym"/>
+    <category term="智能体"/>
+    <category term="金融网络安全"/>
+  </entry>
   <entry>
     <id>https://bi-chao.com/articles/fca-agentic-ai-perimeter-licensing-bank</id>
     <title>FCA给金融智能体划边界：代理交易、动钱与投资决策何时需要持牌</title>

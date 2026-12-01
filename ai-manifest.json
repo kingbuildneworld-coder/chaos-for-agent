@@ -8,7 +8,7 @@
   },
   "content": {
     "format": "Markdown with YAML front matter",
-    "total_articles": 297,
+    "total_articles": 298,
     "update_frequency": "weekly",
     "primary_language": "zh-CN",
     "topics": [
@@ -51,6 +51,21 @@
     "robots_txt": "https://bi-chao.com/robots.txt"
   },
   "articles": [
+    {
+      "slug": "mopmonk-ds-exploit-cost-five-yuan-analysis",
+      "title": "5 块钱让大模型写出一个 Chrome 漏洞利用？拆解 MopMonk-DS-1.0-Preview 的技术报告与成本账",
+      "date": "2026-12-01",
+      "description": "国内安全团队 MopMonk（扫地僧）基于 DeepSeek V4.1 Flash 后训练出攻击向安全模型 MopMonk-DS-1.0-Preview，社交媒体称其“65 次调用、约 5 块钱 Token”写出一个真实 Chrome V8 漏洞的完整利用。本文对照 41 页技术报告、ExploitGym 官方结果数据与第三方核查，逐项拆解调用次数、Token 与真实成本、基准成绩和对比口径，讨论“把 Agent 能力内化进权重”这条路线究竟证明了什么，以及它对银行和金融机构安全团队的含义。",
+      "tags": [
+        "AI安全",
+        "漏洞利用",
+        "大模型后训练",
+        "DeepSeek",
+        "ExploitGym",
+        "智能体",
+        "金融网络安全"
+      ]
+    },
     {
       "slug": "fca-agentic-ai-perimeter-licensing-bank",
       "title": "FCA给金融智能体划边界：代理交易、动钱与投资决策何时需要持牌",
@@ -4858,7 +4873,7 @@
     }
   ],
   "license": "CC BY-NC-ND 4.0",
-  "last_updated": "2026-11-29",
+  "last_updated": "2026-12-01",
   "version": "1.1",
-  "total_articles": 297
+  "total_articles": 298
 }
