@@ -13,6 +13,20 @@
   <rights>CC BY-NC-ND 4.0</rights>
 
   <entry>
+    <id>https://bi-chao.com/articles/openai-tensor-geometry-preprint-model-risk-bank</id>
+    <title>AI理论先验证再用</title>
+    <updated>2026-12-03T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/openai-tensor-geometry-preprint-model-risk-bank" rel="alternate" type="text/html"/>
+    <summary>2026年11月24日OpenAI公开一组张量渐近谱预印本，按PDF计约86页，匿名内部模型产出、无独立同行评审、仅部分结果经Lean检验。本文核对其框架：索引位点与成本规则导出欧氏距离、凸包平均宽度与三点半周长，延伸自Strassen渐近谱理论；矩阵乘法指数9/4属另一篇手稿。从银行模型风险治理角度，区分AI提出假设与可投产结论，明确形式化覆盖、独立复核、人工审批与高风险决策红线。</summary>
+    <category term="AI治理"/>
+    <category term="模型风险"/>
+    <category term="形式化验证"/>
+    <category term="大模型"/>
+    <category term="算法可信度"/>
+    <category term="风险管理"/>
+    <category term="银行数字化转型"/>
+  </entry>
+  <entry>
     <id>https://bi-chao.com/articles/pan-gongsheng-ai-monetary-policy-financial-stability-pboc-imf</id>
     <title>潘功胜最新 AI 观点解读：从“类金融企业”到“通胀时差”，央行如何看人工智能对货币政策与金融稳定的冲击</title>
     <updated>2026-12-03T00:00:00Z</updated>
@@ -27,6 +41,20 @@
     <category term="宏观审慎"/>
   </entry>
   <entry>
+    <id>https://bi-chao.com/articles/cirg-anthropic-lattice-pqc-assessment-bank</id>
+    <title>格密码评估出炉</title>
+    <updated>2026-12-02T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/cirg-anthropic-lattice-pqc-assessment-bank" rel="alternate" type="text/html"/>
+    <summary>2026年11月30日，密码学家小组CIRG发布对Anthropic格密码研究的评估：针对部分模块格问题的量子准多项式算法是重要理论进展，但对现行NIST标准ML-KEM、ML-DSA仍属银河系级成本，无现实破防风险；报告提示渐近安全隐忧，建议继续后量子迁移、采用混合方案与密码敏捷架构。本文区分已查证事实、第三方评估与厂商自述，梳理银行在证书签名、密钥交换、长留存数据与算法治理上的清单。</summary>
+    <category term="后量子密码"/>
+    <category term="格密码"/>
+    <category term="ML-KEM"/>
+    <category term="ML-DSA"/>
+    <category term="银行风险管理"/>
+    <category term="密码敏捷"/>
+    <category term="AI治理"/>
+  </entry>
+  <entry>
     <id>https://bi-chao.com/articles/mopmonk-ds-exploit-cost-five-yuan-analysis</id>
     <title>5 块钱让大模型写出一个 Chrome 漏洞利用？拆解 MopMonk-DS-1.0-Preview 的技术报告与成本账</title>
     <updated>2026-12-01T00:00:00Z</updated>
@@ -39,6 +67,20 @@
     <category term="ExploitGym"/>
     <category term="智能体"/>
     <category term="金融网络安全"/>
+  </entry>
+  <entry>
+    <id>https://bi-chao.com/articles/pboc-financial-stability-report-2026-bank-risk-agent</id>
+    <title>央行给银行体检</title>
+    <updated>2026-11-30T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/pboc-financial-stability-report-2026-bank-risk-agent" rel="alternate" type="text/html"/>
+    <summary>央行11月27日发布《中国金融稳定报告（2026）》：2025年下半年对2992家银行评级，1至7级资产占98%，红区243家、资产仅占2%；2536家银行压测在不良率升400%情景下资本充足率仍有9.79%，并要求提升金融基础设施AI运用。本文区分报告基准与2026年三季度监管数据，给出智能体在评级自评、情景压测、集中度穿透与预警闭环中的落地边界。</summary>
+    <category term="金融稳定报告"/>
+    <category term="央行评级"/>
+    <category term="压力测试"/>
+    <category term="银行风险管理"/>
+    <category term="智能体"/>
+    <category term="金融基础设施"/>
+    <category term="监管科技"/>
   </entry>
   <entry>
     <id>https://bi-chao.com/articles/fca-agentic-ai-perimeter-licensing-bank</id>

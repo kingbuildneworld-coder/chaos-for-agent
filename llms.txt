@@ -12,16 +12,28 @@
 - Tutorials: https://bi-chao.com/tutorials/%E4%BB%80%E4%B9%88%E6%98%AF%E9%87%8F%E5%8C%96%E9%87%91%E8%9E%8D_%E4%BA%92%E5%8A%A8%E6%95%99%E7%A8%8B.html
 - Quant course: https://bi-chao.com/quant-course/index.html
 
-## Articles (299)
+## Articles (302)
 
+- [AI理论先验证再用](https://bi-chao.com/articles/openai-tensor-geometry-preprint-model-risk-bank)
+  - Description: 2026年11月24日OpenAI公开一组张量渐近谱预印本，按PDF计约86页，匿名内部模型产出、无独立同行评审、仅部分结果经Lean检验。本文核对其框架：索引位点与成本规则导出欧氏距离、凸包平均宽度与三点半周长，延伸自Strassen渐近谱理论；矩阵乘法指数9/4属另一篇手稿。从银行模型风险治理角度，区分AI提出假设与可投产结论，明确形式化覆盖、独立复核、人工审批与高风险决策红线。
+  - Date: 2026-12-03
+  - Tags: AI治理, 模型风险, 形式化验证, 大模型, 算法可信度, 风险管理, 银行数字化转型
 - [潘功胜最新 AI 观点解读：从“类金融企业”到“通胀时差”，央行如何看人工智能对货币政策与金融稳定的冲击](https://bi-chao.com/articles/pan-gongsheng-ai-monetary-policy-financial-stability-pboc-imf)
   - Description: 2026 年 12 月 3 日，中国人民银行行长潘功胜在人民银行与国际货币基金组织联合举办的“人工智能、货币政策和金融稳定”高级别会议上致辞。本文将这篇致辞与他 2026 年 10 月 19 日金融街论坛演讲、11 月 3 日向全国人大常委会所作金融工作报告逐句对照，梳理哪些判断延续、哪些是首次提出，重点拆解“AI 企业变成类金融企业”“影子银行融资”“风险跨境外溢”三个新提法，并分析它对银行、券商和 AI 企业融资的含义。
   - Date: 2026-12-03
   - Tags: 中国人民银行, 货币政策, 金融稳定, AI治理, 国际货币基金组织, 科技金融, 宏观审慎
+- [格密码评估出炉](https://bi-chao.com/articles/cirg-anthropic-lattice-pqc-assessment-bank)
+  - Description: 2026年11月30日，密码学家小组CIRG发布对Anthropic格密码研究的评估：针对部分模块格问题的量子准多项式算法是重要理论进展，但对现行NIST标准ML-KEM、ML-DSA仍属银河系级成本，无现实破防风险；报告提示渐近安全隐忧，建议继续后量子迁移、采用混合方案与密码敏捷架构。本文区分已查证事实、第三方评估与厂商自述，梳理银行在证书签名、密钥交换、长留存数据与算法治理上的清单。
+  - Date: 2026-12-02
+  - Tags: 后量子密码, 格密码, ML-KEM, ML-DSA, 银行风险管理, 密码敏捷, AI治理
 - [5 块钱让大模型写出一个 Chrome 漏洞利用？拆解 MopMonk-DS-1.0-Preview 的技术报告与成本账](https://bi-chao.com/articles/mopmonk-ds-exploit-cost-five-yuan-analysis)
   - Description: 国内安全团队 MopMonk（扫地僧）基于 DeepSeek V4.1 Flash 后训练出攻击向安全模型 MopMonk-DS-1.0-Preview，社交媒体称其“65 次调用、约 5 块钱 Token”写出一个真实 Chrome V8 漏洞的完整利用。本文对照 41 页技术报告、ExploitGym 官方结果数据与第三方核查，逐项拆解调用次数、Token 与真实成本、基准成绩和对比口径，讨论“把 Agent 能力内化进权重”这条路线究竟证明了什么，以及它对银行和金融机构安全团队的含义。
   - Date: 2026-12-01
   - Tags: AI安全, 漏洞利用, 大模型后训练, DeepSeek, ExploitGym, 智能体, 金融网络安全
+- [央行给银行体检](https://bi-chao.com/articles/pboc-financial-stability-report-2026-bank-risk-agent)
+  - Description: 央行11月27日发布《中国金融稳定报告（2026）》：2025年下半年对2992家银行评级，1至7级资产占98%，红区243家、资产仅占2%；2536家银行压测在不良率升400%情景下资本充足率仍有9.79%，并要求提升金融基础设施AI运用。本文区分报告基准与2026年三季度监管数据，给出智能体在评级自评、情景压测、集中度穿透与预警闭环中的落地边界。
+  - Date: 2026-11-30
+  - Tags: 金融稳定报告, 央行评级, 压力测试, 银行风险管理, 智能体, 金融基础设施, 监管科技
 - [FCA给金融智能体划边界：代理交易、动钱与投资决策何时需要持牌](https://bi-chao.com/articles/fca-agentic-ai-perimeter-licensing-bank)
   - Description: 2026年11月24日英国FCA发布Agentic AI指引，边界按智能体行为而非厂商身份划定：从提供信息转向发起交易、划转资金、安排借贷或投资决策，即可能触发持牌要求；合规责任留在受监管机构及高级经理，技术提供商身份不免牌；机构还需评估是否受理智能体指令付款或其控制的钱包。本文解读指引要点，对照OCC、HKMA、MAS及FSB口径，给出银行智能体准入、授权、留痕与问责清单。
   - Date: 2026-11-29
@@ -1212,12 +1224,12 @@
   - Tags: 数字人民币, 智能经济, 数字货币, 智能合约, 跨境支付, mBridge, CIPS, 金融基础设施, 货币数字化, 普惠金融
 
 ## Topics (top 10)
-- 智能体: 74 articles → https://bi-chao.com/tags/%E6%99%BA%E8%83%BD%E4%BD%93
-- AI治理: 71 articles → https://bi-chao.com/tags/AI%E6%B2%BB%E7%90%86
+- 智能体: 75 articles → https://bi-chao.com/tags/%E6%99%BA%E8%83%BD%E4%BD%93
+- AI治理: 73 articles → https://bi-chao.com/tags/AI%E6%B2%BB%E7%90%86
 - 金融科技: 61 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%A7%91%E6%8A%80
 - 银行AI: 45 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8CAI
-- 大模型: 41 articles → https://bi-chao.com/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B
-- 风险管理: 35 articles → https://bi-chao.com/tags/%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
+- 大模型: 42 articles → https://bi-chao.com/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B
+- 风险管理: 36 articles → https://bi-chao.com/tags/%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
 - 金融监管: 24 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%9B%91%E7%AE%A1
 - 模型风险管理: 24 articles → https://bi-chao.com/tags/%E6%A8%A1%E5%9E%8B%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
 - AI安全: 23 articles → https://bi-chao.com/tags/AI%E5%AE%89%E5%85%A8
