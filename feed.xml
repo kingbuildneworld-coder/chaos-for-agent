@@ -3,7 +3,7 @@
   <id>https://bi-chao.com/</id>
   <title>chaos-for-agent — Chao Pih 的知识库</title>
   <subtitle>Agent-First 内容写作、AI大模型、银行业数字化转型深度文章</subtitle>
-  <updated>2026-12-01T00:00:00Z</updated>
+  <updated>2026-12-03T00:00:00Z</updated>
   <link href="https://bi-chao.com/" rel="alternate" type="text/html"/>
   <link href="https://bi-chao.com/feed.xml" rel="self" type="application/atom+xml"/>
   <author>
@@ -12,6 +12,20 @@
   <generator uri="https://bi-chao.com/">chaos-for-agent</generator>
   <rights>CC BY-NC-ND 4.0</rights>
 
+  <entry>
+    <id>https://bi-chao.com/articles/pan-gongsheng-ai-monetary-policy-financial-stability-pboc-imf</id>
+    <title>潘功胜最新 AI 观点解读：从“类金融企业”到“通胀时差”，央行如何看人工智能对货币政策与金融稳定的冲击</title>
+    <updated>2026-12-03T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/pan-gongsheng-ai-monetary-policy-financial-stability-pboc-imf" rel="alternate" type="text/html"/>
+    <summary>2026 年 12 月 3 日，中国人民银行行长潘功胜在人民银行与国际货币基金组织联合举办的“人工智能、货币政策和金融稳定”高级别会议上致辞。本文将这篇致辞与他 2026 年 10 月 19 日金融街论坛演讲、11 月 3 日向全国人大常委会所作金融工作报告逐句对照，梳理哪些判断延续、哪些是首次提出，重点拆解“AI 企业变成类金融企业”“影子银行融资”“风险跨境外溢”三个新提法，并分析它对银行、券商和 AI 企业融资的含义。</summary>
+    <category term="中国人民银行"/>
+    <category term="货币政策"/>
+    <category term="金融稳定"/>
+    <category term="AI治理"/>
+    <category term="国际货币基金组织"/>
+    <category term="科技金融"/>
+    <category term="宏观审慎"/>
+  </entry>
   <entry>
     <id>https://bi-chao.com/articles/mopmonk-ds-exploit-cost-five-yuan-analysis</id>
     <title>5 块钱让大模型写出一个 Chrome 漏洞利用？拆解 MopMonk-DS-1.0-Preview 的技术报告与成本账</title>

@@ -12,8 +12,12 @@
 - Tutorials: https://bi-chao.com/tutorials/%E4%BB%80%E4%B9%88%E6%98%AF%E9%87%8F%E5%8C%96%E9%87%91%E8%9E%8D_%E4%BA%92%E5%8A%A8%E6%95%99%E7%A8%8B.html
 - Quant course: https://bi-chao.com/quant-course/index.html
 
-## Articles (298)
+## Articles (299)
 
+- [潘功胜最新 AI 观点解读：从“类金融企业”到“通胀时差”，央行如何看人工智能对货币政策与金融稳定的冲击](https://bi-chao.com/articles/pan-gongsheng-ai-monetary-policy-financial-stability-pboc-imf)
+  - Description: 2026 年 12 月 3 日，中国人民银行行长潘功胜在人民银行与国际货币基金组织联合举办的“人工智能、货币政策和金融稳定”高级别会议上致辞。本文将这篇致辞与他 2026 年 10 月 19 日金融街论坛演讲、11 月 3 日向全国人大常委会所作金融工作报告逐句对照，梳理哪些判断延续、哪些是首次提出，重点拆解“AI 企业变成类金融企业”“影子银行融资”“风险跨境外溢”三个新提法，并分析它对银行、券商和 AI 企业融资的含义。
+  - Date: 2026-12-03
+  - Tags: 中国人民银行, 货币政策, 金融稳定, AI治理, 国际货币基金组织, 科技金融, 宏观审慎
 - [5 块钱让大模型写出一个 Chrome 漏洞利用？拆解 MopMonk-DS-1.0-Preview 的技术报告与成本账](https://bi-chao.com/articles/mopmonk-ds-exploit-cost-five-yuan-analysis)
   - Description: 国内安全团队 MopMonk（扫地僧）基于 DeepSeek V4.1 Flash 后训练出攻击向安全模型 MopMonk-DS-1.0-Preview，社交媒体称其“65 次调用、约 5 块钱 Token”写出一个真实 Chrome V8 漏洞的完整利用。本文对照 41 页技术报告、ExploitGym 官方结果数据与第三方核查，逐项拆解调用次数、Token 与真实成本、基准成绩和对比口径，讨论“把 Agent 能力内化进权重”这条路线究竟证明了什么，以及它对银行和金融机构安全团队的含义。
   - Date: 2026-12-01
@@ -1209,7 +1213,7 @@
 
 ## Topics (top 10)
 - 智能体: 74 articles → https://bi-chao.com/tags/%E6%99%BA%E8%83%BD%E4%BD%93
-- AI治理: 70 articles → https://bi-chao.com/tags/AI%E6%B2%BB%E7%90%86
+- AI治理: 71 articles → https://bi-chao.com/tags/AI%E6%B2%BB%E7%90%86
 - 金融科技: 61 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%A7%91%E6%8A%80
 - 银行AI: 45 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8CAI
 - 大模型: 41 articles → https://bi-chao.com/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B

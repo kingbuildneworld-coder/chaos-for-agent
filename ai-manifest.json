@@ -8,7 +8,7 @@
   },
   "content": {
     "format": "Markdown with YAML front matter",
-    "total_articles": 298,
+    "total_articles": 299,
     "update_frequency": "weekly",
     "primary_language": "zh-CN",
     "topics": [
@@ -51,6 +51,21 @@
     "robots_txt": "https://bi-chao.com/robots.txt"
   },
   "articles": [
+    {
+      "slug": "pan-gongsheng-ai-monetary-policy-financial-stability-pboc-imf",
+      "title": "潘功胜最新 AI 观点解读：从“类金融企业”到“通胀时差”，央行如何看人工智能对货币政策与金融稳定的冲击",
+      "date": "2026-12-03",
+      "description": "2026 年 12 月 3 日，中国人民银行行长潘功胜在人民银行与国际货币基金组织联合举办的“人工智能、货币政策和金融稳定”高级别会议上致辞。本文将这篇致辞与他 2026 年 10 月 19 日金融街论坛演讲、11 月 3 日向全国人大常委会所作金融工作报告逐句对照，梳理哪些判断延续、哪些是首次提出，重点拆解“AI 企业变成类金融企业”“影子银行融资”“风险跨境外溢”三个新提法，并分析它对银行、券商和 AI 企业融资的含义。",
+      "tags": [
+        "中国人民银行",
+        "货币政策",
+        "金融稳定",
+        "AI治理",
+        "国际货币基金组织",
+        "科技金融",
+        "宏观审慎"
+      ]
+    },
     {
       "slug": "mopmonk-ds-exploit-cost-five-yuan-analysis",
       "title": "5 块钱让大模型写出一个 Chrome 漏洞利用？拆解 MopMonk-DS-1.0-Preview 的技术报告与成本账",
@@ -4873,7 +4888,7 @@
     }
   ],
   "license": "CC BY-NC-ND 4.0",
-  "last_updated": "2026-12-01",
+  "last_updated": "2026-12-03",
   "version": "1.1",
-  "total_articles": 298
+  "total_articles": 299
 }
