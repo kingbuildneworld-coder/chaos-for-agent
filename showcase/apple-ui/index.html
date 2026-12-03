@@ -1,0 +1,1627 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apple 风格 UI Showcase · chaos-for-agent</title>
+<meta name="description" content="基于 Apple Human Interface Guidelines 的交互式 UI 组件演示：排版、颜色、按钮、卡片、输入框、弹窗、菜单、开关、图标、优化前后对比，支持浅色与深色外观。">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://bi-chao.com/showcase/apple-ui/index.html">
+<script>
+  // 在首帧前应用外观，避免闪烁。默认跟随系统（HIG dark-mode.md：尊重系统外观）。
+  (function () {
+    try {
+      var m = localStorage.getItem('sc-appearance') || 'auto';
+      document.documentElement.dataset.appearance = m;
+    } catch (e) { document.documentElement.dataset.appearance = 'auto'; }
+  })();
+</script>
+<style>
+/* =========================================================
+   Tokens：语义化颜色，浅色 / 深色两套（HIG color.md › System colors）
+   ========================================================= */
+:root {
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+  --r-xs: 6px; --r-sm: 10px; --r-md: 14px; --r-lg: 20px; --r-xl: 28px; --r-pill: 999px;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px; --s10: 40px; --s12: 48px; --s16: 64px; --s24: 96px;
+
+  --ease: cubic-bezier(.25,.1,.25,1);
+  --spring: cubic-bezier(.32,.72,0,1);
+  --dur-fast: 140ms; --dur: 240ms; --dur-slow: 420ms;
+
+  --type-scale: 1;
+}
+:root, [data-theme="light"] {
+  --bg: #f5f5f7;
+  --bg-elevated: #ffffff;
+  --bg-grouped: #ffffff;
+  --fill: rgba(120,120,128,.12);
+  --fill-2: rgba(120,120,128,.20);
+  --fill-3: rgba(118,118,128,.08);
+  --label: #1d1d1f;
+  --label-2: #5e5e63;      /* 6.45:1 on #fff */
+  --label-3: #6e6e73;      /* 5.07:1 on #fff，4.66:1 on #f5f5f7 */
+  --separator: rgba(60,60,67,.18);
+  --blue: #007aff; --blue-text: #0066cc; /* 文字用更深一档：5.57:1，#007aff 仅 4.02:1 */
+  --green: #34c759; --red: #ff3b30; --red-text: #d70015; --orange: #ff9500; --yellow: #ffcc00;
+  --teal: #30b0c7; --indigo: #5856d6; --purple: #af52de; --pink: #ff2d55; --gray: #8e8e93;
+  --on-accent: #ffffff; --green-text: #1f7a35; --orange-text: #a84b00;
+  --shadow-1: 0 1px 2px rgba(0,0,0,.04), 0 2px 8px rgba(0,0,0,.04);
+  --shadow-2: 0 4px 12px rgba(0,0,0,.06), 0 12px 32px rgba(0,0,0,.08);
+  --shadow-3: 0 12px 40px rgba(0,0,0,.14), 0 2px 8px rgba(0,0,0,.06);
+  --glass: rgba(250,250,252,.72);
+  --glass-border: rgba(255,255,255,.6);
+  --scrim: rgba(0,0,0,.28);
+  --hero-a: #e9f1ff; --hero-b: #f6ecff;
+}
+[data-theme="dark"] {
+  --bg: #000000;
+  --bg-elevated: #1c1c1e;
+  --bg-grouped: #1c1c1e;
+  --fill: rgba(120,120,128,.24);
+  --fill-2: rgba(120,120,128,.36);
+  --fill-3: rgba(118,118,128,.18);
+  --label: #f5f5f7;
+  --label-2: #aeaeb2;      /* 7.69:1 on #1c1c1e */
+  --label-3: #98989d;      /* 5.93:1 on #1c1c1e */
+  --separator: rgba(84,84,88,.6);
+  --blue: #0a84ff; --blue-text: #409cff;
+  --green: #30d158; --red: #ff453a; --red-text: #ff6961; --orange: #ff9f0a; --yellow: #ffd60a;
+  --teal: #40c8e0; --indigo: #5e5ce6; --purple: #bf5af2; --pink: #ff375f; --gray: #98989d;
+  --on-accent: #ffffff; --green-text: #30d158; --orange-text: #ffb340;
+  --shadow-1: 0 1px 2px rgba(0,0,0,.5);
+  --shadow-2: 0 8px 24px rgba(0,0,0,.5);
+  --shadow-3: 0 20px 60px rgba(0,0,0,.7);
+  --glass: rgba(28,28,30,.72);
+  --glass-border: rgba(255,255,255,.08);
+  --scrim: rgba(0,0,0,.55);
+  --hero-a: #0b1a33; --hero-b: #1e0f2e;
+}
+@media (prefers-contrast: more) {
+  :root { --label-2: #3a3a3c; --label-3: #48484a; --separator: rgba(60,60,67,.45); }
+  [data-theme="dark"] { --label-2: #d1d1d6; --label-3: #c7c7cc; --separator: rgba(200,200,205,.5); }
+}
+
+/* =========================================================
+   Base
+   ========================================================= */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 72px; }
+body {
+  margin: 0; background: var(--bg); color: var(--label);
+  font-family: var(--font); font-size: calc(17px * var(--type-scale)); line-height: 1.47;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+a { color: var(--blue-text); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid color-mix(in srgb, var(--blue) 60%, transparent); outline-offset: 2px; border-radius: 8px; }
+.sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: 12px; top: -48px; z-index: 200; background: var(--bg-elevated); padding: 10px 14px; border-radius: 10px; box-shadow: var(--shadow-2); }
+.skip:focus { top: 12px; }
+
+.wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+section.block { padding: var(--s24) 0 0; }
+.eyebrow { font-size: calc(13px * var(--type-scale)); font-weight: 600; letter-spacing: .02em; color: var(--label-3); margin: 0 0 var(--s2); }
+.h-section { font-size: clamp(28px, 4vw, 40px); line-height: 1.1; letter-spacing: -.02em; font-weight: 700; margin: 0 0 var(--s3); }
+.lead { font-size: calc(19px * var(--type-scale)); color: var(--label-2); max-width: 640px; margin: 0 0 var(--s10); }
+.hig { font-size: calc(13px * var(--type-scale)); color: var(--label-3); margin-top: var(--s3); }
+.hig code { font-family: var(--mono); font-size: .92em; }
+
+.panel {
+  background: var(--bg-grouped); border-radius: var(--r-lg);
+  box-shadow: var(--shadow-1); padding: var(--s8);
+}
+.panel + .panel { margin-top: var(--s5); }
+.panel-title { font-size: calc(17px * var(--type-scale)); font-weight: 600; margin: 0 0 var(--s5); }
+.row { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; }
+.grid { display: grid; gap: var(--s5); }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+@media (max-width: 860px) { .g3 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) {
+  .g2, .g3 { grid-template-columns: 1fr; }
+  .panel { padding: var(--s5); border-radius: var(--r-md); }
+  section.block { padding-top: var(--s16); }
+  .wrap { width: calc(100% - 32px); }
+}
+
+/* =========================================================
+   Navigation bar —— 浮动功能层，可用玻璃材质（liquid-glass.md）
+   ========================================================= */
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--glass);
+  -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--separator);
+}
+.nav-in { display: flex; align-items: center; gap: var(--s4); height: 56px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; color: var(--label); white-space: nowrap; }
+.brand:hover { text-decoration: none; }
+.brand-mark { width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(145deg, var(--blue), var(--indigo)); display: grid; place-items: center; color: #fff; }
+.nav-links { display: flex; gap: 2px; margin-left: var(--s4); }
+.nav-links a { color: var(--label-2); font-size: 14px; padding: 8px 10px; border-radius: 8px; min-height: 36px; display: inline-flex; align-items: center; }
+.nav-links a:hover { color: var(--label); background: var(--fill-3); text-decoration: none; }
+.nav-links a[aria-current="true"] { color: var(--label); font-weight: 600; }
+.nav-spacer { flex: 1; }
+.nav .nav-menu-btn { display: none; flex: none; }
+@media (max-width: 480px) {
+  .brand-text { display: none; }
+  .nav-in { gap: var(--s2); }
+  #appearance button { padding: 0 11px; }
+}
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .nav .nav-menu-btn { display: inline-flex; }
+}
+.drawer {
+  position: fixed; inset: 56px 0 auto 0; z-index: 49; background: var(--bg-elevated);
+  border-bottom: 1px solid var(--separator); box-shadow: var(--shadow-2);
+  transform: translateY(-8px); opacity: 0; pointer-events: none;
+  transition: opacity var(--dur) var(--ease), transform var(--dur) var(--spring);
+}
+.drawer.open { opacity: 1; transform: none; pointer-events: auto; }
+.drawer a { display: flex; align-items: center; min-height: 48px; padding: 0 20px; color: var(--label); border-top: 1px solid var(--separator); }
+
+/* =========================================================
+   Segmented control
+   ========================================================= */
+.seg { position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--fill); border-radius: 9px; padding: 2px; isolation: isolate; }
+.seg button {
+  appearance: none; border: 0; background: none; cursor: pointer; min-height: 32px; padding: 0 14px;
+  font-size: 13px; font-weight: 500; color: var(--label); border-radius: 7px; position: relative; z-index: 1; white-space: nowrap;
+}
+.seg button[aria-pressed="true"], .seg button[aria-selected="true"] { font-weight: 600; }
+.seg .thumb {
+  position: absolute; z-index: 0; top: 2px; bottom: 2px; left: 2px; border-radius: 7px;
+  background: var(--bg-elevated); box-shadow: 0 3px 8px rgba(0,0,0,.12), 0 3px 1px rgba(0,0,0,.04);
+  transition: transform var(--dur) var(--spring), width var(--dur) var(--spring);
+}
+[data-theme="dark"] .seg .thumb { background: #636366; }
+.seg-lg button { min-height: 36px; font-size: 14px; padding: 0 18px; }
+
+/* =========================================================
+   Buttons（buttons.md：按下状态、角色、样式区分主次）
+   ========================================================= */
+.btn {
+  --bc: var(--blue);
+  appearance: none; border: 0; cursor: pointer; user-select: none;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 44px; padding: 0 20px; border-radius: 12px;
+  font-size: calc(17px * var(--type-scale)); font-weight: 600; line-height: 1;
+  transition: transform var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease), opacity var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+  -webkit-tap-highlight-color: transparent; position: relative; white-space: nowrap;
+}
+.btn:active:not(:disabled), .btn.is-pressed { transform: scale(.97); }
+.btn:disabled { cursor: not-allowed; opacity: .4; }
+.btn-filled { background: var(--bc); color: var(--on-accent); }
+.btn-filled:hover:not(:disabled), .btn-filled.is-hover { background: color-mix(in srgb, var(--bc) 88%, #000); }
+.btn-filled:active:not(:disabled), .btn-filled.is-pressed { background: color-mix(in srgb, var(--bc) 78%, #000); }
+.btn-tinted { background: color-mix(in srgb, var(--bc) 15%, transparent); color: var(--blue-text); }
+.btn-tinted:hover:not(:disabled), .btn-tinted.is-hover { background: color-mix(in srgb, var(--bc) 22%, transparent); }
+.btn-gray { background: var(--fill); color: var(--blue-text); }
+.btn-gray:hover:not(:disabled), .btn-gray.is-hover { background: var(--fill-2); }
+.btn-plain { background: transparent; color: var(--blue-text); padding: 0 12px; }
+.btn-plain:hover:not(:disabled), .btn-plain.is-hover { background: var(--fill-3); }
+.btn-destructive { --bc: var(--red); }
+.btn-destructive.btn-tinted, .btn-destructive.btn-plain, .btn-destructive.btn-gray { color: var(--red-text); }
+.btn-sm { min-height: 32px; padding: 0 14px; font-size: calc(15px * var(--type-scale)); border-radius: 9px; }
+.btn-lg { min-height: 52px; padding: 0 28px; border-radius: 14px; }
+.btn-pill { border-radius: var(--r-pill); }
+.btn-icon { width: 44px; padding: 0; border-radius: 50%; }
+.btn-icon.btn-sm { width: 36px; min-height: 36px; }
+.btn.loading { color: transparent !important; pointer-events: none; }
+.btn.loading::after {
+  content: ""; position: absolute; width: 18px; height: 18px; border-radius: 50%;
+  border: 2px solid currentColor; border-color: rgba(255,255,255,.95) rgba(255,255,255,.95) rgba(255,255,255,.25) rgba(255,255,255,.25);
+  animation: spin .8s linear infinite;
+}
+.btn-tinted.loading::after, .btn-gray.loading::after, .btn-plain.loading::after { border-color: var(--blue) var(--blue) transparent transparent; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.state-table { display: grid; grid-template-columns: 110px repeat(5, minmax(0,1fr)); gap: var(--s3) var(--s4); align-items: center; }
+.state-table .hd { font-size: 13px; color: var(--label-3); font-weight: 500; }
+@media (max-width: 760px) {
+  .state-table { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .state-table .hd.col { display: none; }
+  .state-table .rowhd { grid-column: 1 / -1; margin-top: var(--s3); }
+  .state-table .btn { width: 100%; }
+}
+
+/* =========================================================
+   Hero
+   ========================================================= */
+.hero { position: relative; overflow: hidden; padding: var(--s24) 0 var(--s16); }
+.hero::before {
+  content: ""; position: absolute; inset: -20% -10% auto -10%; height: 140%; z-index: -1;
+  background: radial-gradient(60% 50% at 25% 30%, var(--hero-a), transparent 70%), radial-gradient(50% 45% at 80% 20%, var(--hero-b), transparent 70%);
+}
+.hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: var(--s12); align-items: center; }
+.hero h1 { font-size: clamp(40px, 6.4vw, 72px); line-height: 1.04; letter-spacing: -.035em; font-weight: 700; margin: 0 0 var(--s5); }
+.hero h1 .grad { background: linear-gradient(90deg, var(--blue), var(--purple)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero p:not(.eyebrow):not(.meta) { font-size: calc(21px * var(--type-scale)); color: var(--label-2); line-height: 1.4; margin: 0 0 var(--s8); max-width: 520px; }
+.hero .meta { margin-top: var(--s6); font-size: 13px; color: var(--label-3); }
+@media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } .hero { padding-top: var(--s16); } }
+
+/* hero 右侧的“真实组件”预览窗 */
+.device {
+  background: var(--bg-elevated); border-radius: var(--r-xl); box-shadow: var(--shadow-3);
+  padding: var(--s5); max-width: 380px; width: 100%; justify-self: center;
+  transform: perspective(1200px) rotateY(-6deg) rotateX(3deg); transition: transform var(--dur-slow) var(--spring);
+}
+.device:hover { transform: none; }
+.device .bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--s4); }
+.device .bar b { font-size: 22px; letter-spacing: -.01em; }
+.list { border-radius: var(--r-md); background: var(--fill-3); overflow: hidden; }
+.list-row { display: flex; align-items: center; gap: var(--s3); min-height: 48px; padding: 0 var(--s4); position: relative; }
+.list-row + .list-row::before { content: ""; position: absolute; top: 0; left: 52px; right: 0; height: 1px; background: var(--separator); }
+.list-row .ic { width: 28px; height: 28px; border-radius: 7px; display: grid; place-items: center; color: #fff; flex: none; }
+.list-row .t { flex: 1; font-size: 16px; }
+.list-row .v { color: var(--label-3); font-size: 15px; }
+
+/* =========================================================
+   Typography
+   ========================================================= */
+.type-row { display: grid; grid-template-columns: 150px 1fr 120px; gap: var(--s4); align-items: baseline; padding: var(--s3) 0; border-bottom: 1px solid var(--separator); }
+.type-row:last-child { border-bottom: 0; }
+.type-row .nm { font-size: 13px; color: var(--label-3); }
+.type-row .sp { font-size: 12px; color: var(--label-3); font-family: var(--mono); text-align: right; }
+.type-row .sample { overflow-wrap: anywhere; }
+@media (max-width: 640px) { .type-row { grid-template-columns: 1fr; gap: 2px; } .type-row .sp { text-align: left; } }
+.slider-wrap { display: flex; align-items: center; gap: var(--s3); }
+
+/* =========================================================
+   Color
+   ========================================================= */
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--s4); }
+.sw {
+  appearance: none; border: 0; padding: 0; text-align: left; cursor: pointer; background: var(--bg-elevated);
+  border-radius: var(--r-md); overflow: hidden; box-shadow: var(--shadow-1); transition: transform var(--dur) var(--spring), box-shadow var(--dur) var(--ease);
+}
+.sw:hover { transform: translateY(-2px); box-shadow: var(--shadow-2); }
+.sw .chip { height: 72px; }
+.sw .info { padding: 10px 12px 12px; }
+.sw .info b { display: block; font-size: 14px; font-weight: 600; }
+.sw .info span { font-size: 12px; color: var(--label-3); font-family: var(--mono); }
+.semantic { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: var(--s3); }
+.sem { display: flex; align-items: center; gap: var(--s3); padding: var(--s3); border-radius: var(--r-sm); background: var(--fill-3); }
+.sem i { width: 32px; height: 32px; border-radius: 8px; flex: none; border: 1px solid var(--separator); }
+.sem b { font-size: 14px; font-weight: 600; display: block; }
+.sem small { font-size: 12px; color: var(--label-3); }
+.contrast-tool { display: grid; grid-template-columns: 1fr auto; gap: var(--s4); align-items: center; }
+.ct-preview { border-radius: var(--r-md); padding: var(--s6); font-size: 17px; border: 1px solid var(--separator); }
+.badge { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: var(--r-pill); }
+.badge.ok { background: color-mix(in srgb, var(--green) 18%, transparent); color: var(--green-text); }
+.badge.bad { background: color-mix(in srgb, var(--red) 16%, transparent); color: var(--red-text); }
+
+/* =========================================================
+   Cards
+   ========================================================= */
+.card {
+  background: var(--bg-elevated); border-radius: var(--r-lg); box-shadow: var(--shadow-1); overflow: hidden;
+  transition: transform var(--dur) var(--spring), box-shadow var(--dur) var(--ease); position: relative;
+}
+.card.lift:hover { transform: translateY(-4px); box-shadow: var(--shadow-2); }
+.card .art { aspect-ratio: 16/9; display: grid; place-items: center; color: #fff; }
+.card .body { padding: var(--s5); }
+.card h3 { margin: 0 0 6px; font-size: calc(20px * var(--type-scale)); letter-spacing: -.01em; }
+.card p { margin: 0 0 var(--s4); color: var(--label-2); font-size: calc(15px * var(--type-scale)); }
+.card .foot { display: flex; justify-content: space-between; align-items: center; }
+.card-select { cursor: pointer; border: 2px solid transparent; padding: var(--s5); text-align: left; appearance: none; width: 100%; background: var(--bg-elevated); font: inherit; color: inherit; }
+.card-select[aria-checked="true"] { border-color: var(--blue); }
+.card-select .chk { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--fill-2); display: grid; place-items: center; transition: all var(--dur-fast) var(--ease); }
+.card-select[aria-checked="true"] .chk { background: var(--blue); border-color: var(--blue); color: #fff; }
+.card-select .chk svg { opacity: 0; transform: scale(.6); transition: all var(--dur-fast) var(--spring); }
+.card-select[aria-checked="true"] .chk svg { opacity: 1; transform: none; }
+.price { font-size: 28px; font-weight: 700; letter-spacing: -.02em; }
+.price small { font-size: 14px; color: var(--label-3); font-weight: 500; }
+
+/* =========================================================
+   Inputs（text-fields.md / entering-data.md）
+   ========================================================= */
+.field { display: grid; gap: 6px; }
+.field label, .field .lbl { font-size: 13px; font-weight: 600; color: var(--label-2); }
+.input {
+  width: 100%; min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid transparent;
+  background: var(--fill-3); font-size: calc(17px * var(--type-scale)); outline: none;
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
+}
+.input::placeholder { color: var(--label-3); }
+.input:hover { background: var(--fill); }
+.input:focus { background: var(--bg-elevated); border-color: var(--blue); box-shadow: 0 0 0 4px color-mix(in srgb, var(--blue) 22%, transparent); }
+.input[aria-invalid="true"] { border-color: var(--red); box-shadow: 0 0 0 4px color-mix(in srgb, var(--red) 16%, transparent); }
+textarea.input { padding: 12px 14px; min-height: 104px; resize: vertical; line-height: 1.45; }
+.input-wrap { position: relative; }
+.input-wrap .input { padding-right: 48px; }
+.input-wrap .input.has-lead { padding-left: 40px; }
+.input-wrap .lead-ic { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--label-3); pointer-events: none; }
+.input-wrap .tail { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); }
+.icon-btn { appearance: none; border: 0; background: transparent; width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; cursor: pointer; color: var(--label-3); }
+.icon-btn:hover { background: var(--fill-3); color: var(--label); }
+.help { font-size: 13px; color: var(--label-3); min-height: 18px; display: flex; align-items: center; gap: 4px; }
+.help.err { color: var(--red-text); }
+.help.ok { color: var(--green-text); }
+.counter { font-size: 12px; color: var(--label-3); text-align: right; font-variant-numeric: tabular-nums; }
+select.input { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238e8e93' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 15 5 5 5-5M7 9l5-5 5 5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; cursor: pointer; }
+.otp { display: flex; gap: 8px; }
+.otp input { width: 48px; height: 56px; text-align: center; font-size: 22px; font-weight: 600; padding: 0; }
+
+/* =========================================================
+   Toggles（toggles.md：状态不只靠颜色）
+   ========================================================= */
+.switch { position: relative; display: inline-flex; align-items: center; cursor: pointer; }
+.switch input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.switch .track {
+  width: 51px; height: 31px; border-radius: 999px; background: var(--fill-2); position: relative;
+  transition: background-color var(--dur) var(--ease);
+}
+.switch .track::before { /* 开启时的 “I” 标记，非颜色状态线索 */
+  content: ""; position: absolute; left: 12px; top: 10px; width: 2px; height: 11px; border-radius: 1px; background: #fff; opacity: 0; transition: opacity var(--dur) var(--ease);
+}
+.switch .track::after { /* 关闭时的 “O” 标记 */
+  content: ""; position: absolute; right: 9px; top: 10px; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--label-3); opacity: .9; transition: opacity var(--dur) var(--ease);
+}
+.switch .knob {
+  position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff;
+  box-shadow: 0 3px 8px rgba(0,0,0,.15), 0 3px 1px rgba(0,0,0,.06); transition: transform var(--dur) var(--spring), width var(--dur-fast) var(--ease); z-index: 1;
+}
+.switch input:checked + .track { background: var(--green); }
+.switch input:checked + .track::before { opacity: 1; }
+.switch input:checked + .track::after { opacity: 0; }
+.switch input:checked + .track .knob { transform: translateX(20px); }
+.switch input:active + .track .knob { width: 32px; }
+.switch input:checked:active + .track .knob { transform: translateX(15px); }
+.switch input:focus-visible + .track { outline: 3px solid color-mix(in srgb, var(--blue) 60%, transparent); outline-offset: 2px; }
+.switch input:disabled + .track { opacity: .4; }
+.switch.blue input:checked + .track { background: var(--blue); }
+.setting-row { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); min-height: 52px; padding: 0 var(--s4); position: relative; }
+.setting-row + .setting-row::before { content: ""; position: absolute; top: 0; left: var(--s4); right: 0; height: 1px; background: var(--separator); }
+.setting-row .t b { display: block; font-weight: 400; font-size: calc(17px * var(--type-scale)); }
+.setting-row .t small { color: var(--label-3); font-size: 13px; }
+.check { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; min-height: 44px; }
+.check input { appearance: none; width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--fill-2); margin: 0; display: grid; place-items: center; cursor: pointer; transition: all var(--dur-fast) var(--ease); background: var(--bg-elevated); }
+.check input:checked { background: var(--blue); border-color: var(--blue); }
+.check input:checked::after { content: ""; width: 6px; height: 11px; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: translateY(-1px) rotate(45deg); }
+.check input[type="radio"] { border-radius: 50%; }
+.check input[type="radio"]:checked { background: var(--bg-elevated); border: 7px solid var(--blue); }
+.check input[type="radio"]:checked::after { display: none; }
+
+/* =========================================================
+   Menus（menus.md / context-menus.md）
+   ========================================================= */
+.menu-anchor { position: relative; display: inline-block; }
+.menu {
+  position: absolute; z-index: 60; min-width: 230px; padding: 6px; border-radius: 14px;
+  background: var(--glass); -webkit-backdrop-filter: saturate(180%) blur(30px); backdrop-filter: saturate(180%) blur(30px);
+  border: 1px solid var(--glass-border); box-shadow: var(--shadow-3);
+  opacity: 0; transform: scale(.94); transform-origin: top left; pointer-events: none;
+  transition: opacity var(--dur-fast) var(--ease), transform var(--dur) var(--spring);
+}
+.menu.open { opacity: 1; transform: none; pointer-events: auto; }
+.menu-anchor > .menu { top: calc(100% + 6px); left: 0; }
+.menu-anchor > .menu.align-end { left: auto; right: 0; transform-origin: top right; }
+.menu:not(.open) { visibility: hidden; transition: opacity var(--dur-fast) var(--ease), transform var(--dur) var(--spring), visibility 0s linear var(--dur); }
+.menu [role="menuitem"], .menu [role="menuitemcheckbox"] {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 0 12px; border-radius: 8px;
+  border: 0; background: none; text-align: left; cursor: pointer; font-size: 15px; color: var(--label);
+}
+.menu [role^="menuitem"]:hover, .menu [role^="menuitem"]:focus { background: var(--blue); color: #fff; outline: none; }
+.menu [role^="menuitem"] .k { margin-left: auto; font-size: 13px; opacity: .6; font-family: var(--font); }
+.menu [role^="menuitem"].danger { color: var(--red-text); }
+.menu [role^="menuitem"].danger:hover, .menu [role^="menuitem"].danger:focus { background: var(--red); color: #fff; }
+.menu [role="menuitemcheckbox"] .tick { width: 16px; visibility: hidden; }
+.menu [role="menuitemcheckbox"][aria-checked="true"] .tick { visibility: visible; }
+.menu hr { border: 0; height: 1px; background: var(--separator); margin: 6px 8px; }
+.menu .grp { font-size: 12px; color: var(--label-3); padding: 6px 12px 2px; font-weight: 600; }
+.ctx-target {
+  border: 1.5px dashed var(--fill-2); border-radius: var(--r-lg); min-height: 180px; display: grid; place-items: center; text-align: center;
+  padding: var(--s6); color: var(--label-2); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: background-color var(--dur) var(--ease), transform var(--dur) var(--spring);
+}
+.ctx-target.pressing { transform: scale(.98); background: var(--fill-3); }
+.ctx-note { width: 100%; max-width: 280px; background: var(--bg-elevated); border-radius: var(--r-md); box-shadow: var(--shadow-1); padding: var(--s4); text-align: left; }
+.ctx-note b { display: block; margin-bottom: 4px; }
+.ctx-note small { color: var(--label-3); }
+.ctx-note.flag { box-shadow: 0 0 0 2px var(--orange), var(--shadow-1); }
+
+/* =========================================================
+   Modal / Sheet / Alert（modality.md / sheets.md / alerts.md）
+   ========================================================= */
+.scrim { position: fixed; inset: 0; z-index: 90; background: var(--scrim); opacity: 0; pointer-events: none; transition: opacity var(--dur) var(--ease); }
+.scrim.open { opacity: 1; pointer-events: auto; }
+.alert {
+  position: fixed; z-index: 100; left: 50%; top: 50%; width: min(300px, calc(100% - 48px));
+  transform: translate(-50%,-50%) scale(1.1); opacity: 0; pointer-events: none;
+  background: var(--glass); -webkit-backdrop-filter: saturate(180%) blur(30px); backdrop-filter: saturate(180%) blur(30px);
+  border-radius: 18px; box-shadow: var(--shadow-3); text-align: center; overflow: hidden;
+  transition: opacity var(--dur) var(--ease), transform var(--dur) var(--spring);
+}
+.alert.open { opacity: 1; transform: translate(-50%,-50%) scale(1); pointer-events: auto; }
+.alert .c { padding: 20px 18px 16px; }
+.alert h3 { margin: 0 0 4px; font-size: 17px; font-weight: 600; }
+.alert p { margin: 0; font-size: 13px; color: var(--label-2); }
+.alert .acts { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--separator); }
+.alert .acts button { appearance: none; border: 0; background: none; min-height: 46px; font-size: 17px; color: var(--blue-text); cursor: pointer; }
+.alert .acts button + button { border-left: 1px solid var(--separator); }
+.alert .acts button:hover { background: var(--fill-3); }
+.alert .acts .danger { color: var(--red-text); font-weight: 600; }
+.sheet {
+  position: fixed; z-index: 100; left: 50%; bottom: 0; width: min(560px, 100%); max-height: 88vh; overflow: auto;
+  transform: translate(-50%, 100%); background: var(--bg-elevated); border-radius: 20px 20px 0 0; box-shadow: var(--shadow-3);
+  transition: transform var(--dur-slow) var(--spring); padding: 8px var(--s6) calc(var(--s6) + env(safe-area-inset-bottom));
+  touch-action: pan-x;
+}
+.sheet.open { transform: translate(-50%, 0); }
+.sheet.dragging { transition: none; }
+.grabber { width: 36px; height: 5px; border-radius: 3px; background: var(--fill-2); margin: 0 auto 10px; cursor: grab; }
+.sheet-head { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin-bottom: var(--s4); }
+.sheet-head h3 { margin: 0; font-size: 17px; font-weight: 600; text-align: center; }
+.sheet-head .r { justify-self: end; }
+.sheet-head .l { justify-self: start; }
+@media (min-width: 720px) {
+  .sheet { bottom: auto; top: 50%; border-radius: 20px; transform: translate(-50%, -46%) scale(.98); opacity: 0; pointer-events: none; transition: transform var(--dur) var(--spring), opacity var(--dur) var(--ease); }
+  .sheet.open { transform: translate(-50%, -50%); opacity: 1; pointer-events: auto; }
+  .grabber { display: none; }
+}
+
+/* =========================================================
+   Icons
+   ========================================================= */
+.icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: var(--s3); }
+.icon-cell {
+  appearance: none; border: 0; background: var(--fill-3); border-radius: var(--r-md); min-height: 104px; cursor: pointer;
+  display: grid; place-items: center; align-content: center; gap: 10px; color: var(--label); padding: var(--s3);
+  transition: background-color var(--dur-fast) var(--ease), transform var(--dur) var(--spring);
+}
+.icon-cell:hover { background: var(--fill); transform: translateY(-2px); }
+.icon-cell span { font-size: 12px; color: var(--label-3); font-family: var(--mono); }
+.icon-cell svg { width: calc(28px * var(--icon-scale, 1)); height: calc(28px * var(--icon-scale, 1)); stroke-width: var(--icon-weight, 1.8); transition: all var(--dur) var(--ease); }
+.icon-cell.tinted svg { color: var(--blue); }
+
+/* =========================================================
+   Misc：slider / stepper / progress / tabs / disclosure / toast / tooltip
+   ========================================================= */
+input[type="range"].rng { -webkit-appearance: none; appearance: none; width: 100%; height: 28px; background: transparent; cursor: pointer; --v: 50%; }
+.rng::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--blue) var(--v), var(--fill-2) var(--v)); }
+.rng::-moz-range-track { height: 4px; border-radius: 2px; background: var(--fill-2); }
+.rng::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--blue); }
+.rng::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; border-radius: 50%; background: #fff; margin-top: -12px; box-shadow: 0 2px 6px rgba(0,0,0,.2), 0 0 0 .5px rgba(0,0,0,.06); transition: transform var(--dur-fast) var(--ease); }
+.rng::-moz-range-thumb { width: 28px; height: 28px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.2); }
+.rng:active::-webkit-slider-thumb { transform: scale(1.1); }
+.stepper { display: inline-flex; background: var(--fill); border-radius: 9px; overflow: hidden; }
+.stepper button { appearance: none; border: 0; background: none; width: 46px; height: 34px; cursor: pointer; font-size: 20px; color: var(--label); display: grid; place-items: center; }
+.stepper button:hover:not(:disabled) { background: var(--fill-2); }
+.stepper button:disabled { opacity: .3; cursor: not-allowed; }
+.stepper button + button { border-left: 1px solid var(--separator); }
+.stepper-val { font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; min-width: 48px; display: inline-block; text-align: center; }
+.progress { height: 6px; border-radius: 3px; background: var(--fill); overflow: hidden; }
+.progress > i { display: block; height: 100%; width: 0; background: var(--blue); border-radius: 3px; transition: width var(--dur-slow) var(--ease); }
+.spinner { width: 22px; height: 22px; display: inline-block; position: relative; }
+.spinner i { position: absolute; left: 10px; top: 0; width: 2.5px; height: 6px; border-radius: 2px; background: var(--label-2); transform-origin: 1.25px 11px; animation: fade 1s linear infinite; }
+@keyframes fade { from { opacity: 1; } to { opacity: .15; } }
+.tabs [role="tablist"] { margin-bottom: var(--s5); }
+.tabpanel { animation: rise var(--dur) var(--ease); }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+details.disc { border-radius: var(--r-md); background: var(--fill-3); }
+details.disc + details.disc { margin-top: var(--s2); }
+details.disc summary { list-style: none; cursor: pointer; min-height: 48px; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--s4); font-weight: 500; }
+details.disc summary::-webkit-details-marker { display: none; }
+details.disc summary svg { transition: transform var(--dur) var(--spring); color: var(--label-3); }
+details.disc[open] summary svg { transform: rotate(90deg); }
+details.disc .dc { padding: 0 var(--s4) var(--s4); color: var(--label-2); font-size: 15px; }
+.toast-zone { position: fixed; left: 50%; top: 68px; transform: translateX(-50%); z-index: 120; display: grid; gap: 8px; pointer-events: none; width: max-content; max-width: calc(100% - 32px); }
+.toast {
+  display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: var(--r-pill); pointer-events: auto;
+  background: var(--glass); -webkit-backdrop-filter: saturate(180%) blur(30px); backdrop-filter: saturate(180%) blur(30px);
+  border: 1px solid var(--glass-border); box-shadow: var(--shadow-2); font-size: 15px; font-weight: 500;
+  animation: toastIn var(--dur-slow) var(--spring);
+}
+.toast.out { animation: toastOut var(--dur) var(--ease) forwards; }
+.toast button { appearance: none; border: 0; background: none; color: var(--blue-text); font-weight: 600; cursor: pointer; padding: 4px 6px; font-size: 15px; }
+@keyframes toastIn { from { opacity: 0; transform: translateY(-16px) scale(.96); } }
+@keyframes toastOut { to { opacity: 0; transform: translateY(-10px) scale(.96); } }
+.tip { position: relative; display: inline-flex; }
+.tip [role="tooltip"] {
+  position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translate(-50%, 4px); white-space: nowrap;
+  background: var(--label); color: var(--bg-elevated); font-size: 13px; padding: 6px 10px; border-radius: 8px;
+  opacity: 0; pointer-events: none; transition: all var(--dur-fast) var(--ease);
+}
+.tip:hover [role="tooltip"], .tip:focus-within [role="tooltip"] { opacity: 1; transform: translate(-50%, 0); }
+.rating { display: inline-flex; gap: 2px; }
+.rating button { appearance: none; border: 0; background: none; cursor: pointer; padding: 4px; color: var(--fill-2); width: 36px; height: 36px; }
+.rating button.on { color: var(--orange); }
+.rating button svg { width: 26px; height: 26px; transition: transform var(--dur-fast) var(--spring); }
+.rating button:hover svg { transform: scale(1.15); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip-tag { appearance: none; border: 1px solid var(--separator); background: var(--bg-elevated); border-radius: var(--r-pill); min-height: 34px; padding: 0 14px; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all var(--dur-fast) var(--ease); }
+.chip-tag[aria-pressed="true"] { background: var(--label); color: var(--bg-elevated); border-color: var(--label); }
+
+/* =========================================================
+   Before / After
+   ========================================================= */
+.ba-head { display: flex; flex-wrap: wrap; gap: var(--s4); justify-content: space-between; align-items: center; margin-bottom: var(--s5); }
+.ba-stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: var(--s6); align-items: start; }
+@media (max-width: 860px) { .ba-stage { grid-template-columns: 1fr; } }
+.ba-canvas { border-radius: var(--r-lg); padding: var(--s8); background: var(--bg); transition: background-color var(--dur-slow) var(--ease); min-height: 420px; }
+.ba-split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); }
+@media (max-width: 640px) { .ba-split { grid-template-columns: 1fr; } .ba-canvas { padding: var(--s4); } }
+.ba-col-label { font-size: 12px; font-weight: 700; color: var(--label-3); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px; }
+.ba-notes ol { margin: 0; padding-left: 20px; display: grid; gap: var(--s3); }
+.ba-notes li { font-size: 14px; color: var(--label-2); }
+.ba-notes li b { color: var(--label); font-weight: 600; }
+.ba-notes .num { font-family: var(--mono); font-size: 12px; }
+.ba-mark { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--orange); color: #fff; font-size: 11px; font-weight: 700; margin-left: 6px; vertical-align: middle; }
+.ba-canvas[data-v="after"] .ba-mark, .ba-split .good .ba-mark { display: none; }
+
+/* --- “优化前” 的刻意问题样式（仅作用于 .bad 容器内） --- */
+.demo { max-width: 420px; margin: 0 auto; transition: all var(--dur-slow) var(--ease); }
+.bad .demo-card { background: #fff; border: 1px solid #d9d9d9; border-radius: 4px; box-shadow: 4px 4px 0 rgba(0,0,0,.25); padding: 10px; color: #222; font-family: Arial, sans-serif; }
+.bad .demo-card h4 { font-size: 15px; font-weight: 400; margin: 0 0 2px; color: #222; text-transform: uppercase; }
+.bad .demo-card .sub { font-size: 10px; color: #b0b0b0; margin: 0 0 8px; }
+.bad .demo-row { display: flex; justify-content: space-between; align-items: center; padding: 3px 0; font-size: 12px; border-bottom: 1px solid #eee; }
+.bad .demo-row .dot { width: 14px; height: 14px; border-radius: 3px; background: #ccc; cursor: pointer; border: 0; padding: 0; }
+.bad .demo-row .dot.on { background: #4caf50; }
+.bad .demo-input { width: 100%; height: 26px; border: 1px solid #ccc; border-radius: 0; padding: 0 6px; font-size: 11px; margin: 8px 0; font-family: Arial, sans-serif; background: #fff; color: #222; }
+.bad .demo-input::placeholder { color: #d0d0d0; }
+.bad .demo-acts { display: flex; gap: 6px; }
+.bad .demo-acts button { height: 24px; font-size: 11px; padding: 0 8px; border-radius: 12px; border: 0; cursor: pointer; font-family: Arial, sans-serif; }
+.bad .demo-acts .a { background: #e53935; color: #fff; }
+.bad .demo-acts .b { background: #1e88e5; color: #fff; border-radius: 2px; height: 30px; font-size: 14px; }
+.bad .demo-acts .c { background: #9e9e9e; color: #eee; }
+.bad .demo-msg { font-size: 10px; color: #4caf50; margin-top: 6px; }
+/* --- “优化后” --- */
+.good .demo-card { background: var(--bg-elevated); border-radius: var(--r-lg); box-shadow: var(--shadow-2); padding: var(--s6); }
+.good .demo-card h4 { font-size: 22px; font-weight: 700; letter-spacing: -.01em; margin: 0 0 4px; }
+.good .demo-card .sub { font-size: 15px; color: var(--label-2); margin: 0 0 var(--s5); }
+.good .demo-list { background: var(--fill-3); border-radius: var(--r-md); margin-bottom: var(--s5); }
+.good .demo-row { display: flex; justify-content: space-between; align-items: center; min-height: 52px; padding: 0 var(--s4); position: relative; font-size: 17px; }
+.good .demo-row + .demo-row::before { content: ""; position: absolute; top: 0; left: var(--s4); right: 0; height: 1px; background: var(--separator); }
+.good .demo-acts { display: flex; gap: var(--s3); justify-content: flex-end; }
+.good .demo-acts .btn { flex: 1 1 0; max-width: 160px; }
+.good .demo-danger { display: block; margin: var(--s4) auto 0; }
+.good .demo-msg { font-size: 13px; color: var(--label-2); margin-top: var(--s3); min-height: 18px; display: flex; align-items: center; gap: 6px; }
+.good .demo-msg .okdot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+
+/* =========================================================
+   Footer / review
+   ========================================================= */
+.review { counter-reset: f; }
+.finding { display: grid; grid-template-columns: auto 1fr; gap: var(--s3) var(--s4); padding: var(--s4) 0; border-bottom: 1px solid var(--separator); }
+.finding:last-child { border-bottom: 0; }
+.sev { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; height: max-content; white-space: nowrap; }
+.sev.c { background: color-mix(in srgb, var(--red) 16%, transparent); color: var(--red-text); }
+.sev.h { background: color-mix(in srgb, var(--orange) 20%, transparent); color: var(--orange-text); }
+.sev.m { background: color-mix(in srgb, var(--blue) 14%, transparent); color: var(--blue-text); }
+.sev.l { background: var(--fill); color: var(--label-2); }
+.finding b { display: block; margin-bottom: 2px; }
+.finding p { margin: 0; font-size: 15px; color: var(--label-2); }
+.finding .fix { margin-top: 4px; font-size: 14px; }
+.finding .fix::before { content: "已修复 · "; color: var(--green-text); font-weight: 600; }
+footer.site { padding: var(--s16) 0 var(--s12); margin-top: var(--s24); border-top: 1px solid var(--separator); font-size: 13px; color: var(--label-3); }
+footer.site .row { justify-content: space-between; }
+
+/* =========================================================
+   Motion 安全：Reduce Motion / Reduce Transparency
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .device { transform: none; }
+  .spinner i, .btn.loading::after { animation-duration: 1s !important; animation-iteration-count: infinite !important; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .nav, .menu, .alert, .toast { background: var(--bg-elevated); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s var(--ease), transform .6s var(--spring); }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<!-- SVG 图标库：统一线性风格、圆角端点，跟随文字颜色（icons.md：统一视觉语言、矢量、带标签） -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-house" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11h14V9"/><path d="M10 20v-6h4v6"/></symbol>
+    <symbol id="i-magnify" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13"/><path d="m7 8 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 1 0 6 18.5"/><path d="M6 19h11.5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-xcircle" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10" opacity=".35"/><path d="M15.5 8.5 8.5 15.5M8.5 8.5l7 7" stroke="var(--bg-elevated)" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-chevdown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-ellipsis" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-eyeoff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M14.1 14.2a3 3 0 0 1-4.3-4.3M2 2l20 20"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4s1.5-1 5-1 5 2 8 2 3-1 3-1v11s-1 1-3 1-5-2-8-2-5 1-5 1"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.6a10 10 0 0 1 14 0M8.5 16.4a5 5 0 0 1 7 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="top">
+  <div class="wrap nav-in">
+    <a class="brand" href="https://bi-chao.com/" aria-label="chaos-for-agent 首页">
+      <span class="brand-mark" aria-hidden="true"><svg width="16" height="16" style="stroke-width:2.2"><use href="#i-sparkles"/></svg></span>
+      <span class="brand-text">UI Showcase</span>
+    </a>
+    <nav class="nav-links" aria-label="页面目录">
+      <a href="#type">排版</a><a href="#color">颜色</a><a href="#buttons">按钮</a><a href="#cards">卡片</a><a href="#inputs">输入</a><a href="#overlays">弹窗与菜单</a><a href="#toggles">开关</a><a href="#icons">图标</a><a href="#compare">前后对比</a>
+    </nav>
+    <span class="nav-spacer"></span>
+    <div class="seg" id="appearance" role="group" aria-label="外观">
+      <span class="thumb" aria-hidden="true"></span>
+      <button type="button" data-v="auto" aria-pressed="false" title="跟随系统">自动</button>
+      <button type="button" data-v="light" aria-pressed="false" aria-label="浅色"><svg width="16" height="16" style="stroke-width:2" aria-hidden="true"><use href="#i-sun"/></svg></button>
+      <button type="button" data-v="dark" aria-pressed="false" aria-label="深色"><svg width="16" height="16" style="stroke-width:2" aria-hidden="true"><use href="#i-moon"/></svg></button>
+    </div>
+    <button class="btn btn-plain btn-icon nav-menu-btn" id="menuBtn" type="button" aria-label="打开目录" aria-expanded="false" aria-controls="drawer"><svg width="22" height="22" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+<nav class="drawer" id="drawer" aria-label="页面目录（移动端）" hidden>
+  <a href="#type">排版</a><a href="#color">颜色</a><a href="#buttons">按钮</a><a href="#cards">卡片</a><a href="#inputs">输入</a><a href="#overlays">弹窗与菜单</a><a href="#toggles">开关</a><a href="#icons">图标</a><a href="#more">其他组件</a><a href="#compare">前后对比</a><a href="#review">UI 审查</a>
+</nav>
+
+<main id="main">
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Human Interface Guidelines · Web 实现</p>
+      <h1>克制的设计，<br><span class="grad">真实的交互。</span></h1>
+      <p>一页看完 Apple 设计语言在 Web 上的完整落地：字体层级、语义色、圆角与阴影、弹窗与菜单。每个组件都可以点、拖、输入，没有一张截图。</p>
+      <div class="row">
+        <a class="btn btn-filled btn-lg btn-pill" href="#buttons">开始浏览</a>
+        <a class="btn btn-gray btn-lg btn-pill" href="#compare">看优化前后</a>
+      </div>
+      <p class="meta">浅色与深色外观 · 跟随系统 · 支持减弱动态效果与增强对比度</p>
+    </div>
+    <div class="device" aria-label="实时组件预览">
+      <div class="bar"><b>设置</b><button class="btn btn-plain btn-sm" type="button" data-toast="已保存">完成</button></div>
+      <div class="input-wrap" style="margin-bottom:14px">
+        <svg class="lead-ic" width="18" height="18" style="stroke-width:2" aria-hidden="true"><use href="#i-magnify"/></svg>
+        <input class="input has-lead" type="search" placeholder="搜索" aria-label="搜索设置">
+      </div>
+      <div class="list">
+        <div class="list-row"><span class="ic" style="background:var(--orange)"><svg width="16" height="16" style="stroke-width:2.2" aria-hidden="true"><use href="#i-bolt"/></svg></span><span class="t">飞行模式</span>
+          <label class="switch"><input type="checkbox" aria-label="飞行模式"><span class="track"><span class="knob"></span></span></label></div>
+        <div class="list-row"><span class="ic" style="background:var(--blue)"><svg width="16" height="16" style="stroke-width:2.2" aria-hidden="true"><use href="#i-wifi"/></svg></span><span class="t">无线局域网</span><span class="v">Home</span></div>
+        <div class="list-row"><span class="ic" style="background:var(--red)"><svg width="16" height="16" style="stroke-width:2.2" aria-hidden="true"><use href="#i-bell"/></svg></span><span class="t">通知</span>
+          <label class="switch"><input type="checkbox" checked aria-label="通知"><span class="track"><span class="knob"></span></span></label></div>
+        <div class="list-row"><span class="ic" style="background:var(--indigo)"><svg width="16" height="16" style="stroke-width:2.2" aria-hidden="true"><use href="#i-moon"/></svg></span><span class="t">专注模式</span><svg width="14" height="14" style="color:var(--label-3)" aria-hidden="true"><use href="#i-chevron"/></svg></div>
+      </div>
+      <div style="margin-top:18px"><input class="rng" type="range" min="0" max="100" value="64" aria-label="亮度"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TYPOGRAPHY ================= -->
+<section class="block" id="type">
+  <div class="wrap">
+    <p class="eyebrow">字体排版</p>
+    <h2 class="h-section">层级由字号与字重决定。</h2>
+    <p class="lead">采用系统字体栈与 iOS 默认（Large）字号表。拖动滑块模拟“动态字体”，整页文字一起缩放，层级保持不变。</p>
+    <div class="panel">
+      <div class="row" style="justify-content:space-between;margin-bottom:12px">
+        <b style="font-size:15px">文字大小</b>
+        <div class="slider-wrap" style="width:min(320px,100%)">
+          <span aria-hidden="true" style="font-size:13px">A</span>
+          <input id="typeScale" class="rng" type="range" min="0.82" max="1.35" step="0.01" value="1" aria-label="文字大小" aria-valuetext="100%">
+          <span aria-hidden="true" style="font-size:22px">A</span>
+          <output id="typeScaleOut" style="font-size:13px;color:var(--label-3);min-width:40px;text-align:right">100%</output>
+        </div>
+      </div>
+      <div id="typeList"></div>
+      <p class="hig">依据 <code>typography.md › Specifications</code>：iOS Body 17 pt，最小 11 pt；小字号避免细体。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COLOR ================= -->
+<section class="block" id="color">
+  <div class="wrap">
+    <p class="eyebrow">颜色系统</p>
+    <h2 class="h-section">一种颜色，只表达一件事。</h2>
+    <p class="lead">系统色与语义色各有浅色、深色两套取值，切换外观时自动变化。点击色块可复制当前外观下的色值。</p>
+    <div class="panel">
+      <h3 class="panel-title">系统色</h3>
+      <div class="swatches" id="swatches"></div>
+      <p class="hig">色值为 iOS 常用参考值（HIG 页面以图示给出）。</p>
+    </div>
+    <div class="panel">
+      <h3 class="panel-title">语义色</h3>
+      <div class="semantic" id="semantic"></div>
+    </div>
+    <div class="panel">
+      <h3 class="panel-title">对比度检查</h3>
+      <div class="contrast-tool">
+        <div class="ct-preview" id="ctPreview">敏捷的棕色狐狸跳过了懒狗。The quick brown fox.</div>
+        <div style="display:grid;gap:10px;min-width:180px">
+          <div class="field"><label for="ctFg">文字颜色</label>
+            <select id="ctFg" class="input"></select></div>
+          <div class="field"><label for="ctBg">背景颜色</label>
+            <select id="ctBg" class="input"></select></div>
+          <div><span id="ctRatio" style="font-size:28px;font-weight:700;font-variant-numeric:tabular-nums">—</span> <span id="ctBadge" class="badge"></span></div>
+        </div>
+      </div>
+      <p class="hig">依据 <code>accessibility.md</code>：17 pt 及以下文字需 4.5:1，18 pt 以上或粗体需 3:1。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BUTTONS ================= -->
+<section class="block" id="buttons">
+  <div class="wrap">
+    <p class="eyebrow">按钮</p>
+    <h2 class="h-section">用样式区分主次，而不是尺寸。</h2>
+    <p class="lead">四种样式、三种尺寸、五种状态。每一行都是真实按钮，可以悬停、按下、聚焦。</p>
+    <div class="panel">
+      <h3 class="panel-title">状态矩阵</h3>
+      <div class="state-table" id="stateTable"></div>
+      <p class="hig">依据 <code>buttons.md › Best practices</code>：自定义按钮必须有按下状态；<code>› Role</code>：破坏性操作不使用主要角色。</p>
+    </div>
+    <div class="grid g2" style="margin-top:20px">
+      <div class="panel">
+        <h3 class="panel-title">尺寸与形状</h3>
+        <div class="row">
+          <button class="btn btn-filled btn-sm" type="button">小号</button>
+          <button class="btn btn-filled" type="button">中号</button>
+          <button class="btn btn-filled btn-lg" type="button">大号</button>
+        </div>
+        <div class="row" style="margin-top:14px">
+          <button class="btn btn-tinted btn-pill" type="button"><svg width="18" height="18" style="stroke-width:2.2" aria-hidden="true"><use href="#i-plus"/></svg>新建</button>
+          <button class="btn btn-gray btn-icon" type="button" aria-label="分享"><svg width="20" height="20" style="stroke-width:2" aria-hidden="true"><use href="#i-share"/></svg></button>
+          <span class="tip"><button class="btn btn-gray btn-icon" type="button" aria-label="收藏" aria-describedby="tipFav"><svg width="20" height="20" style="stroke-width:2" aria-hidden="true"><use href="#i-heart"/></svg></button><span role="tooltip" id="tipFav">收藏</span></span>
+          <button class="btn btn-plain" type="button">了解更多<svg width="14" height="14" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+        </div>
+      </div>
+      <div class="panel">
+        <h3 class="panel-title">异步操作</h3>
+        <p style="margin:0 0 16px;color:var(--label-2);font-size:15px">点击后进入加载状态，完成后在界面内给出反馈，而不是弹出提示框。</p>
+        <div class="row">
+          <button class="btn btn-filled" id="asyncBtn" type="button">下载报告</button>
+          <button class="btn btn-tinted btn-destructive" type="button" data-alert="1">删除草稿</button>
+        </div>
+        <div class="progress" style="margin-top:18px" aria-hidden="true"><i id="asyncBar"></i></div>
+        <p class="help" id="asyncMsg" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CARDS ================= -->
+<section class="block" id="cards">
+  <div class="wrap">
+    <p class="eyebrow">卡片</p>
+    <h2 class="h-section">内容在前，装饰退后。</h2>
+    <p class="lead">卡片只用一层柔和阴影和统一的 20 px 圆角。悬停时轻轻抬起，可选择的卡片用勾选标记而非仅靠颜色。</p>
+    <div class="grid g3">
+      <article class="card lift">
+        <div class="art" style="background:linear-gradient(135deg,#0a84ff,#5e5ce6)"><svg width="56" height="56" style="stroke-width:1.4" aria-hidden="true"><use href="#i-chart"/></svg></div>
+        <div class="body"><h3>量化入门课程</h3><p>从零开始的第一个量化实验，配套交互式教程。</p>
+          <div class="foot"><span style="font-size:13px;color:var(--label-3)">2 章 · 交互式</span><a class="btn btn-tinted btn-sm btn-pill" href="/quant-course/index.html">打开</a></div></div>
+      </article>
+      <article class="card lift">
+        <div class="art" style="background:linear-gradient(135deg,#ff9f0a,#ff375f)"><svg width="56" height="56" style="stroke-width:1.4" aria-hidden="true"><use href="#i-doc"/></svg></div>
+        <div class="body"><h3>最新文章</h3><p>银行业 AI 与智能体的研究、政策解读和技术拆解。</p>
+          <div class="foot"><span style="font-size:13px;color:var(--label-3)">持续更新</span><a class="btn btn-tinted btn-sm btn-pill" href="https://bi-chao.com/">浏览</a></div></div>
+      </article>
+      <article class="card lift">
+        <div class="art" style="background:linear-gradient(135deg,#30d158,#40c8e0)"><svg width="56" height="56" style="stroke-width:1.4" aria-hidden="true"><use href="#i-sparkles"/></svg></div>
+        <div class="body"><h3>标签索引</h3><p>按主题聚合的全部文章，便于人和智能体检索。</p>
+          <div class="foot"><span style="font-size:13px;color:var(--label-3)">主题聚合</span><a class="btn btn-tinted btn-sm btn-pill" href="/tags">查看</a></div></div>
+      </article>
+    </div>
+    <div class="panel" style="margin-top:20px">
+      <h3 class="panel-title">可选择卡片</h3>
+      <div class="grid g3" role="radiogroup" aria-label="选择方案" id="planGroup">
+        <button class="card card-select" role="radio" aria-checked="false" type="button"><div class="row" style="justify-content:space-between"><b>基础</b><span class="chk"><svg width="12" height="12" aria-hidden="true"><use href="#i-check"/></svg></span></div><p style="margin:10px 0 6px">个人阅读与收藏</p><div class="price">¥0<small> / 月</small></div></button>
+        <button class="card card-select" role="radio" aria-checked="true" type="button"><div class="row" style="justify-content:space-between"><b>专业</b><span class="chk"><svg width="12" height="12" aria-hidden="true"><use href="#i-check"/></svg></span></div><p style="margin:10px 0 6px">完整研报与数据下载</p><div class="price">¥28<small> / 月</small></div></button>
+        <button class="card card-select" role="radio" aria-checked="false" type="button"><div class="row" style="justify-content:space-between"><b>团队</b><span class="chk"><svg width="12" height="12" aria-hidden="true"><use href="#i-check"/></svg></span></div><p style="margin:10px 0 6px">多人协作与 API 访问</p><div class="price">¥98<small> / 月</small></div></button>
+      </div>
+      <p class="hig">演示用方案，非真实产品。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INPUTS ================= -->
+<section class="block" id="inputs">
+  <div class="wrap">
+    <p class="eyebrow">输入框</p>
+    <h2 class="h-section">边输入，边校验。</h2>
+    <p class="lead">提示写在字段里，错误在输入时就出现并说明怎么改；能选就不让人打字。</p>
+    <div class="grid g2">
+      <div class="panel" style="display:grid;gap:18px;align-content:start">
+        <div class="field"><label for="fName">姓名</label>
+          <div class="input-wrap"><input id="fName" class="input" type="text" autocomplete="name" placeholder="如：Chao Pih">
+            <span class="tail"><button class="icon-btn" type="button" id="clearName" aria-label="清除姓名" hidden><svg width="18" height="18" aria-hidden="true"><use href="#i-xcircle"/></svg></button></span></div></div>
+        <div class="field"><label for="fEmail">电子邮件</label>
+          <input id="fEmail" class="input" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" aria-describedby="fEmailHelp">
+          <span class="help" id="fEmailHelp" aria-live="polite">用于接收更新通知。</span></div>
+        <div class="field"><label for="fPw">密码</label>
+          <div class="input-wrap"><input id="fPw" class="input" type="password" autocomplete="new-password" placeholder="至少 8 位，含数字" aria-describedby="fPwHelp">
+            <span class="tail"><button class="icon-btn" type="button" id="pwToggle" aria-label="显示密码" aria-pressed="false"><svg width="20" height="20" style="stroke-width:2" aria-hidden="true"><use href="#i-eye"/></svg></button></span></div>
+          <div class="progress" aria-hidden="true"><i id="pwBar" style="background:var(--red)"></i></div>
+          <span class="help" id="fPwHelp" aria-live="polite">强度：—</span></div>
+      </div>
+      <div class="panel" style="display:grid;gap:18px;align-content:start">
+        <div class="field"><label for="fSearch">搜索</label>
+          <div class="input-wrap"><svg class="lead-ic" width="18" height="18" style="stroke-width:2" aria-hidden="true"><use href="#i-magnify"/></svg>
+            <input id="fSearch" class="input has-lead" type="search" placeholder="搜索图标，如 heart" aria-controls="iconGrid"></div>
+          <span class="help">与下方「图标展示」联动过滤。</span></div>
+        <div class="field"><label for="fTopic">主题</label>
+          <select id="fTopic" class="input"><option>人工智能</option><option>银行业</option><option>量化金融</option><option>监管政策</option></select></div>
+        <div class="field"><label for="fMsg">留言</label>
+          <textarea id="fMsg" class="input" maxlength="140" placeholder="想读到什么内容？"></textarea>
+          <div class="counter" id="fMsgCount" aria-live="polite">0 / 140</div></div>
+        <div class="field"><span class="lbl" id="otpLbl">验证码</span>
+          <div class="otp" role="group" aria-labelledby="otpLbl" id="otp">
+            <input class="input" inputmode="numeric" maxlength="1" aria-label="第 1 位"><input class="input" inputmode="numeric" maxlength="1" aria-label="第 2 位"><input class="input" inputmode="numeric" maxlength="1" aria-label="第 3 位"><input class="input" inputmode="numeric" maxlength="1" aria-label="第 4 位">
+          </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OVERLAYS ================= -->
+<section class="block" id="overlays">
+  <div class="wrap">
+    <p class="eyebrow">弹窗与菜单</p>
+    <h2 class="h-section">一次只做一件事，随时能退出。</h2>
+    <p class="lead">警告框只用于不可撤销的操作；表单放进底部表单页（Sheet），可拖动关闭；菜单支持键盘上下键选择。</p>
+    <div class="grid g2">
+      <div class="panel">
+        <h3 class="panel-title">弹窗（Modal）</h3>
+        <div class="row">
+          <button class="btn btn-gray" type="button" data-alert="1">警告框</button>
+          <button class="btn btn-filled" type="button" id="openSheet">打开表单页</button>
+          <button class="btn btn-tinted" type="button" data-toast="已添加到阅读列表" data-undo="1">轻提示</button>
+        </div>
+        <p class="hig">依据 <code>modality.md › Best practices</code>：始终给出明显的关闭方式；同一时间只显示一个模态视图。支持 Esc 关闭、焦点锁定。</p>
+      </div>
+      <div class="panel">
+        <h3 class="panel-title">下拉菜单</h3>
+        <div class="row">
+          <div class="menu-anchor">
+            <button class="btn btn-gray" type="button" id="sortBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="sortMenu">排序：<span id="sortLabel">最新</span><svg width="14" height="14" aria-hidden="true"><use href="#i-chevdown"/></svg></button>
+            <div class="menu" role="menu" id="sortMenu" aria-labelledby="sortBtn">
+              <div class="grp">排序方式</div>
+              <button role="menuitemcheckbox" aria-checked="true" data-sort="最新"><svg class="tick" width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg>最新</button>
+              <button role="menuitemcheckbox" aria-checked="false" data-sort="最热"><svg class="tick" width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg>最热</button>
+              <button role="menuitemcheckbox" aria-checked="false" data-sort="标题"><svg class="tick" width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg>标题</button>
+            </div>
+          </div>
+          <div class="menu-anchor">
+            <button class="btn btn-gray btn-icon" type="button" id="moreBtn" aria-label="更多操作" aria-haspopup="menu" aria-expanded="false" aria-controls="moreMenu"><svg width="20" height="20" aria-hidden="true"><use href="#i-ellipsis"/></svg></button>
+            <div class="menu align-end" role="menu" id="moreMenu" aria-labelledby="moreBtn">
+              <button role="menuitem" data-toast="已复制链接"><svg width="18" height="18" style="stroke-width:2" aria-hidden="true"><use href="#i-copy"/></svg>拷贝链接<span class="k">⌘C</span></button>
+              <button role="menuitem" data-toast="已打开共享"><svg width="18" height="18" style="stroke-width:2" aria-hidden="true"><use href="#i-share"/></svg>共享…</button>
+              <button role="menuitem" data-toast="已重命名"><svg width="18" height="18" style="stroke-width:2" aria-hidden="true"><use href="#i-pencil"/></svg>重命名</button>
+              <hr>
+              <button role="menuitem" class="danger" data-alert="1"><svg width="18" height="18" style="stroke-width:2" aria-hidden="true"><use href="#i-trash"/></svg>删除</button>
+            </div>
+          </div>
+        </div>
+        <p class="hig">依据 <code>menus.md › Organization</code>：常用项在前，破坏性操作单独成组放在最后。</p>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:20px">
+      <h3 class="panel-title">上下文菜单</h3>
+      <div class="ctx-target" id="ctxTarget" tabindex="0" aria-describedby="ctxHint">
+        <div class="ctx-note" id="ctxNote"><b id="ctxTitle">季度研究笔记</b><small>修改于 2026 年 12 月 3 日</small></div>
+        <p id="ctxHint" style="margin:14px 0 0;font-size:14px">桌面端右键，触屏长按，键盘按 Shift + F10。</p>
+      </div>
+      <div class="menu" role="menu" id="ctxMenu" aria-label="笔记操作" style="position:fixed">
+        <button role="menuitem" data-ctx="pin"><svg width="18" height="18" style="stroke-width:2" aria-hidden="true"><use href="#i-pin"/></svg>置顶</button>
+        <button role="menuitem" data-ctx="flag"><svg width="18" height="18" style="stroke-width:2" aria-hidden="true"><use href="#i-flag"/></svg><span id="ctxFlagLabel">标记</span></button>
+        <button role="menuitem" data-ctx="rename"><svg width="18" height="18" style="stroke-width:2" aria-hidden="true"><use href="#i-pencil"/></svg>重命名…</button>
+        <hr>
+        <button role="menuitem" class="danger" data-ctx="delete"><svg width="18" height="18" style="stroke-width:2" aria-hidden="true"><use href="#i-trash"/></svg>删除</button>
+      </div>
+      <p class="hig">依据 <code>context-menus.md › Best practices</code>：上下文菜单中的命令在主界面也可找到（见上方「更多操作」）。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TOGGLES ================= -->
+<section class="block" id="toggles">
+  <div class="wrap">
+    <p class="eyebrow">开关</p>
+    <h2 class="h-section">开与关，一眼就能分清。</h2>
+    <p class="lead">开关除了颜色，还带有“I / O”标记，色觉差异用户也能读出状态。按住时滑块会拉长，松开后弹回。</p>
+    <div class="grid g2">
+      <div class="panel" style="padding:8px 0">
+        <div class="setting-row"><div class="t"><b>自动下载更新</b><small>仅在无线局域网下</small></div><label class="switch"><input type="checkbox" checked aria-label="自动下载更新"><span class="track"><span class="knob"></span></span></label></div>
+        <div class="setting-row"><div class="t"><b>邮件摘要</b><small>每周一早上发送</small></div><label class="switch"><input type="checkbox" aria-label="邮件摘要"><span class="track"><span class="knob"></span></span></label></div>
+        <div class="setting-row"><div class="t"><b>强调色开关</b><small>使用蓝色而非绿色</small></div><label class="switch blue"><input type="checkbox" checked aria-label="强调色开关"><span class="track"><span class="knob"></span></span></label></div>
+        <div class="setting-row"><div class="t"><b>实验功能</b><small>需管理员开启</small></div><label class="switch"><input type="checkbox" disabled aria-label="实验功能（已停用）"><span class="track"><span class="knob"></span></span></label></div>
+      </div>
+      <div class="panel">
+        <h3 class="panel-title">复选框与单选</h3>
+        <div style="display:grid">
+          <label class="check"><input type="checkbox" checked> 包含图表</label>
+          <label class="check"><input type="checkbox"> 包含原始数据</label>
+        </div>
+        <div style="display:grid;margin-top:12px" role="radiogroup" aria-label="导出格式">
+          <label class="check"><input type="radio" name="fmt" checked> PDF</label>
+          <label class="check"><input type="radio" name="fmt"> Markdown</label>
+          <label class="check"><input type="radio" name="fmt"> HTML</label>
+        </div>
+        <p class="hig">依据 <code>toggles.md › Best practices</code>：避免只用颜色表达状态；<code>› Radio buttons</code>：互斥选项用单选。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ICONS ================= -->
+<section class="block" id="icons">
+  <div class="wrap">
+    <p class="eyebrow">图标展示</p>
+    <h2 class="h-section">同一套笔画，同一种语气。</h2>
+    <p class="lead">矢量线性图标，2 px 圆角端点，颜色跟随文字。可调整粗细与尺寸，点击复制名称。</p>
+    <div class="panel">
+      <div class="row" style="justify-content:space-between;margin-bottom:20px">
+        <div class="seg" id="iconWeight" role="group" aria-label="笔画粗细">
+          <span class="thumb" aria-hidden="true"></span>
+          <button type="button" data-w="1.3" aria-pressed="false">细</button>
+          <button type="button" data-w="1.8" aria-pressed="true">常规</button>
+          <button type="button" data-w="2.4" aria-pressed="false">粗</button>
+        </div>
+        <div class="seg" id="iconSize" role="group" aria-label="图标尺寸">
+          <span class="thumb" aria-hidden="true"></span>
+          <button type="button" data-s="0.8" aria-pressed="false">S</button>
+          <button type="button" data-s="1" aria-pressed="true">M</button>
+          <button type="button" data-s="1.3" aria-pressed="false">L</button>
+        </div>
+        <label class="check" style="min-height:32px"><input type="checkbox" id="iconTint"> 着色</label>
+      </div>
+      <div class="icon-grid" id="iconGrid"></div>
+      <p class="help" id="iconEmpty" hidden>没有匹配的图标，换个关键词试试。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MORE ================= -->
+<section class="block" id="more">
+  <div class="wrap">
+    <p class="eyebrow">其他交互组件</p>
+    <h2 class="h-section">小控件，同样讲究。</h2>
+    <p class="lead">分段控件、滑块、步进器、进度、标签页、折叠、评分、筛选标签。</p>
+    <div class="grid g3">
+      <div class="panel">
+        <h3 class="panel-title">分段控件</h3>
+        <div class="seg seg-lg" id="segDemo" role="tablist" aria-label="时间范围" style="width:100%">
+          <span class="thumb" aria-hidden="true"></span>
+          <button type="button" role="tab" aria-selected="true">日</button><button type="button" role="tab" aria-selected="false">周</button><button type="button" role="tab" aria-selected="false">月</button><button type="button" role="tab" aria-selected="false">年</button>
+        </div>
+        <p class="help" id="segOut" style="margin-top:12px">显示：今天</p>
+      </div>
+      <div class="panel">
+        <h3 class="panel-title">滑块</h3>
+        <div class="slider-wrap"><svg width="18" height="18" style="stroke-width:2;color:var(--label-3)" aria-hidden="true"><use href="#i-sun"/></svg>
+          <input class="rng" id="volRange" type="range" min="0" max="100" value="40" aria-label="亮度"><output id="volOut" style="min-width:36px;text-align:right;font-variant-numeric:tabular-nums;font-size:15px">40</output></div>
+      </div>
+      <div class="panel">
+        <h3 class="panel-title">步进器</h3>
+        <div class="row" style="justify-content:space-between"><span><span class="stepper-val" id="stepVal">2</span> <span style="color:var(--label-3);font-size:15px">位读者</span></span>
+          <div class="stepper"><button type="button" id="stepMinus" aria-label="减少">−</button><button type="button" id="stepPlus" aria-label="增加">+</button></div></div>
+      </div>
+      <div class="panel">
+        <h3 class="panel-title">进度</h3>
+        <div class="progress"><i id="progDemo" style="width:35%"></i></div>
+        <div class="row" style="margin-top:14px;justify-content:space-between">
+          <span class="row" style="gap:8px;font-size:15px;color:var(--label-2)"><span class="spinner" aria-hidden="true" id="spin"></span>同步中…</span>
+          <button class="btn btn-gray btn-sm" type="button" id="progBtn">推进</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h3 class="panel-title">评分</h3>
+        <div class="rating" id="rating" role="radiogroup" aria-label="评分"></div>
+        <p class="help" id="ratingOut">尚未评分</p>
+      </div>
+      <div class="panel">
+        <h3 class="panel-title">筛选标签</h3>
+        <div class="chips" id="chips">
+          <button class="chip-tag" type="button" aria-pressed="true">AI</button><button class="chip-tag" type="button" aria-pressed="false">银行</button><button class="chip-tag" type="button" aria-pressed="false">监管</button><button class="chip-tag" type="button" aria-pressed="false">量化</button><button class="chip-tag" type="button" aria-pressed="false">安全</button>
+        </div>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:20px">
+      <div class="panel tabs">
+        <div class="seg" role="tablist" aria-label="示例标签页" id="tabsDemo">
+          <span class="thumb" aria-hidden="true"></span>
+          <button type="button" role="tab" aria-selected="true" aria-controls="tp1" id="tb1">概览</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="tp2" id="tb2">规格</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="tp3" id="tb3">更新</button>
+        </div>
+        <div class="tabpanel" role="tabpanel" id="tp1" aria-labelledby="tb1"><p style="margin:0;color:var(--label-2)">本页所有组件均为原生 HTML、CSS 与少量 JavaScript，无框架依赖，单文件即可运行。</p></div>
+        <div class="tabpanel" role="tabpanel" id="tp2" aria-labelledby="tb2" hidden><p style="margin:0;color:var(--label-2)">间距基于 4 px 网格；圆角 6 / 10 / 14 / 20 / 28 px；触控目标默认 44 px。</p></div>
+        <div class="tabpanel" role="tabpanel" id="tp3" aria-labelledby="tb3" hidden><p style="margin:0;color:var(--label-2)">2026 年 12 月 3 日：首版发布，并按 Apple Design Skill 完成一轮审查。</p></div>
+      </div>
+      <div class="panel">
+        <details class="disc" open><summary>为什么默认跟随系统外观？<svg width="14" height="14" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div class="dc">HIG 不建议提供应用内的外观设置。本页保留切换是为了演示两套配色，但默认是「自动」，跟随系统。</div></details>
+        <details class="disc"><summary>减弱动态效果怎么处理？<svg width="14" height="14" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div class="dc">开启系统的“减弱动态效果”后，过渡与滚动入场动画全部关闭，仅保留加载指示。</div></details>
+        <details class="disc"><summary>玻璃材质用在哪里？<svg width="14" height="14" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div class="dc">只用于浮动的功能层：导航栏、菜单、警告框和轻提示，内容层不使用。</div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BEFORE / AFTER ================= -->
+<section class="block" id="compare">
+  <div class="wrap">
+    <p class="eyebrow">优化前 vs 优化后</p>
+    <h2 class="h-section">同一个设置卡片，改了七处。</h2>
+    <p class="lead">左边是常见的“能用但粗糙”的写法，右边按 HIG 修正。一键切换，或并排对照；橙色编号对应右侧的问题清单。</p>
+    <div class="panel">
+      <div class="ba-head">
+        <div class="seg seg-lg" id="baSeg" role="group" aria-label="对比视图">
+          <span class="thumb" aria-hidden="true"></span>
+          <button type="button" data-v="before" aria-pressed="false">优化前</button>
+          <button type="button" data-v="after" aria-pressed="true">优化后</button>
+          <button type="button" data-v="split" aria-pressed="false">并排</button>
+        </div>
+        <span class="help">快捷键：按 <kbd style="font-family:var(--mono);background:var(--fill);padding:1px 6px;border-radius:5px">B</kbd> 切换前后</span>
+      </div>
+      <div class="ba-stage">
+        <div class="ba-canvas" id="baCanvas" data-v="after" aria-live="polite"></div>
+        <aside class="ba-notes" aria-label="优化清单">
+          <ol>
+            <li><b>对比度</b>：副标题 <span class="num">#B0B0B0 / #FFF = 2.17:1</span> → 次要文字 <span class="num">#5E5E63 = 6.45:1</span>。</li>
+            <li><b>字号</b>：正文 10–12 px → 15–17 px，不低于 HIG 最小 11 pt。</li>
+            <li><b>触控目标</b>：14 × 14 px 色块、24 px 按钮 → 51 × 31 px 开关、44 px 按钮。</li>
+            <li><b>状态只靠颜色</b>：灰 / 绿方块 → 带 I / O 标记的开关。</li>
+            <li><b>主次混乱</b>：三个不同尺寸、不同圆角的按钮，红色删除最醒目 → 尺寸统一，用样式区分，主按钮非破坏性。</li>
+            <li><b>形状与阴影</b>：4 px 圆角 + 硬投影 → 20 px 圆角 + 两层柔和阴影，分组列表。</li>
+            <li><b>文案与反馈</b>：全大写英文标题、“Submit”、绿色小字 → 动词标签“保存更改”，反馈与按钮同名“已保存”。</li>
+          </ol>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REVIEW ================= -->
+<section class="block" id="review">
+  <div class="wrap">
+    <p class="eyebrow">UI 审查</p>
+    <h2 class="h-section">按 Apple Design Skill 审了一遍。</h2>
+    <p class="lead">在 Chromium 中以 1280 px 和 375 px、浅色和深色四种组合渲染整页，逐个计算文字对比度与触控尺寸，并点测全部交互。下面是审查发现的问题与修复，以及设计阶段就按规范落实的检查项。</p>
+    <div class="panel review" id="reviewList"></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap row">
+    <span>© 2026 Chao Pih · <a href="https://bi-chao.com/">chaos-for-agent</a></span>
+    <span>设计依据 Apple Human Interface Guidelines · 仅作学习演示</span>
+  </div>
+</footer>
+
+<!-- Overlays -->
+<div class="scrim" id="scrim"></div>
+<div class="alert" id="alert" role="alertdialog" aria-modal="true" aria-labelledby="alertT" aria-describedby="alertD" hidden>
+  <div class="c"><h3 id="alertT">删除这条笔记？</h3><p id="alertD">删除后无法恢复。</p></div>
+  <div class="acts"><button type="button" id="alertCancel">取消</button><button type="button" class="danger" id="alertOk">删除</button></div>
+</div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetT" hidden>
+  <div class="grabber" id="grabber" aria-hidden="true"></div>
+  <div class="sheet-head">
+    <button class="btn btn-plain btn-sm l" type="button" id="sheetCancel">取消</button>
+    <h3 id="sheetT">订阅更新</h3>
+    <button class="btn btn-plain btn-sm r" type="button" id="sheetDone" style="font-weight:700" disabled>订阅</button>
+  </div>
+  <div style="display:grid;gap:16px">
+    <div class="field"><label for="sEmail">电子邮件</label><input class="input" id="sEmail" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com"></div>
+    <div class="list" style="background:var(--fill-3)">
+      <div class="setting-row"><div class="t"><b>每周摘要</b></div><label class="switch"><input type="checkbox" checked aria-label="每周摘要"><span class="track"><span class="knob"></span></span></label></div>
+      <div class="setting-row"><div class="t"><b>新文章提醒</b></div><label class="switch"><input type="checkbox" aria-label="新文章提醒"><span class="track"><span class="knob"></span></span></label></div>
+    </div>
+    <p class="help">演示用表单，不会提交任何数据。</p>
+  </div>
+</div>
+<div class="toast-zone" id="toasts" aria-live="polite" role="status"></div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const root = document.documentElement;
+  const mql = matchMedia('(prefers-color-scheme: dark)');
+
+  /* ---------- Segmented control helper ---------- */
+  function placeThumb(seg) {
+    const t = seg.querySelector('.thumb');
+    const on = seg.querySelector('[aria-pressed="true"],[aria-selected="true"]');
+    if (!t || !on) return;
+    t.style.width = on.offsetWidth + 'px';
+    t.style.transform = `translateX(${on.offsetLeft - 2}px)`;
+  }
+  function initSeg(seg, onChange, attr = 'aria-pressed') {
+    const btns = $$('button', seg);
+    btns.forEach((b, i) => {
+      b.addEventListener('click', () => {
+        btns.forEach(x => x.setAttribute(attr, String(x === b)));
+        placeThumb(seg); onChange && onChange(b, i);
+      });
+      if (attr === 'aria-selected') {
+        b.tabIndex = b.getAttribute(attr) === 'true' ? 0 : -1;
+        b.addEventListener('keydown', e => {
+          if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+          const n = btns[(i + (e.key === 'ArrowRight' ? 1 : btns.length - 1)) % btns.length];
+          n.focus(); n.click();
+        });
+      }
+    });
+    if (attr === 'aria-selected') seg.addEventListener('click', () => btns.forEach(x => x.tabIndex = x.getAttribute(attr) === 'true' ? 0 : -1));
+    requestAnimationFrame(() => placeThumb(seg));
+  }
+  addEventListener('resize', () => $$('.seg').forEach(placeThumb));
+
+  /* ---------- Appearance ---------- */
+  const appSeg = $('#appearance');
+  function applyAppearance(mode) {
+    root.dataset.appearance = mode;
+    const theme = mode === 'auto' ? (mql.matches ? 'dark' : 'light') : mode;
+    root.dataset.theme = theme;
+    $$('button', appSeg).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === mode)));
+    placeThumb(appSeg);
+    renderColors();
+  }
+  initSeg(appSeg, b => { try { localStorage.setItem('sc-appearance', b.dataset.v); } catch (e) {} applyAppearance(b.dataset.v); });
+  mql.addEventListener('change', () => { if (root.dataset.appearance === 'auto') applyAppearance('auto'); });
+
+  /* ---------- Mobile drawer ---------- */
+  const drawer = $('#drawer'), menuBtn = $('#menuBtn');
+  function setDrawer(open) {
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? '关闭目录' : '打开目录');
+    if (open) { drawer.hidden = false; requestAnimationFrame(() => drawer.classList.add('open')); }
+    else { drawer.classList.remove('open'); setTimeout(() => { if (!drawer.classList.contains('open')) drawer.hidden = true; }, 260); }
+  }
+  menuBtn.addEventListener('click', () => setDrawer(menuBtn.getAttribute('aria-expanded') !== 'true'));
+  $$('a', drawer).forEach(a => a.addEventListener('click', () => setDrawer(false)));
+
+  /* ---------- Active nav link ---------- */
+  const navLinks = $$('.nav-links a');
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) navLinks.forEach(a => a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + e.target.id)));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  $$('section.block').forEach(s => io.observe(s));
+
+  /* ---------- Reveal ---------- */
+  const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  $$('section.block .panel, section.block .card.lift').forEach(el => { el.classList.add('reveal'); rv.observe(el); });
+
+  /* ---------- Toast ---------- */
+  function toast(msg, undo) {
+    const z = $('#toasts');
+    const t = document.createElement('div');
+    t.className = 'toast';
+    t.innerHTML = `<svg width="18" height="18" style="color:var(--green);stroke-width:3" aria-hidden="true"><use href="#i-check"/></svg><span></span>`;
+    t.querySelector('span').textContent = msg;
+    if (undo) { const u = document.createElement('button'); u.type = 'button'; u.textContent = '撤销'; u.onclick = () => { close(); toast('已撤销'); }; t.appendChild(u); }
+    z.appendChild(t);
+    let done = false;
+    function close() { if (done) return; done = true; t.classList.add('out'); setTimeout(() => t.remove(), 260); }
+    setTimeout(close, undo ? 4000 : 2200);
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-toast]');
+    if (b) toast(b.dataset.toast, b.dataset.undo);
+  });
+
+  /* ---------- Typography ---------- */
+  const TYPES = [
+    ['Large Title', 34, 41, 400, '研究，从一个好问题开始'],
+    ['Title 1', 28, 34, 400, '银行业的智能体时代'],
+    ['Title 2', 22, 28, 400, '三个值得关注的信号'],
+    ['Title 3', 20, 25, 400, '融资结构与金融稳定'],
+    ['Headline', 17, 22, 600, '核心摘要'],
+    ['Body', 17, 22, 400, '正文使用 17 px，行高约 1.3 至 1.5 倍，保证长段落的舒适阅读。'],
+    ['Callout', 16, 21, 400, '提示信息比正文略小，用于补充说明。'],
+    ['Subhead', 15, 20, 400, '小标题与列表中的次要信息'],
+    ['Footnote', 13, 18, 400, '脚注：数据截至 2026 年 12 月 3 日。'],
+    ['Caption 1', 12, 16, 400, '图注 · 来源：公开资料'],
+    ['Caption 2', 11, 13, 400, '最小字号 11 px，仅用于极次要标注'],
+  ];
+  const tl = $('#typeList');
+  TYPES.forEach(([n, s, l, w, txt]) => {
+    const r = document.createElement('div'); r.className = 'type-row';
+    r.innerHTML = `<span class="nm">${n}</span><span class="sample" style="font-size:calc(${s}px * var(--type-scale));line-height:${(l / s).toFixed(2)};font-weight:${w};${s >= 20 ? 'font-weight:' + (s >= 28 ? 700 : w === 400 && s >= 20 ? 600 : w) + ';letter-spacing:-.015em;' : ''}"></span><span class="sp">${s}/${l} · ${s >= 28 ? 'Bold' : s >= 20 ? 'Semibold' : w === 600 ? 'Semibold' : 'Regular'}</span>`;
+    r.querySelector('.sample').textContent = txt; tl.appendChild(r);
+  });
+
+  /* ---------- Range fill + type scale ---------- */
+  function fillRange(r) { const p = (r.value - r.min) / (r.max - r.min) * 100; r.style.setProperty('--v', p + '%'); }
+  $$('input.rng').forEach(r => { fillRange(r); r.addEventListener('input', () => fillRange(r)); });
+  const ts = $('#typeScale');
+  ts.addEventListener('input', () => {
+    root.style.setProperty('--type-scale', ts.value);
+    const pct = Math.round(ts.value * 100) + '%';
+    $('#typeScaleOut').textContent = pct; ts.setAttribute('aria-valuetext', pct);
+  });
+  $('#volRange').addEventListener('input', e => $('#volOut').textContent = e.target.value);
+
+  /* ---------- Colors ---------- */
+  const SYS = [
+    ['Red', '#FF3B30', '#FF453A'], ['Orange', '#FF9500', '#FF9F0A'], ['Yellow', '#FFCC00', '#FFD60A'], ['Green', '#34C759', '#30D158'],
+    ['Mint', '#00C7BE', '#63E6E2'], ['Teal', '#30B0C7', '#40C8E0'], ['Cyan', '#32ADE6', '#64D2FF'], ['Blue', '#007AFF', '#0A84FF'],
+    ['Indigo', '#5856D6', '#5E5CE6'], ['Purple', '#AF52DE', '#BF5AF2'], ['Pink', '#FF2D55', '#FF375F'], ['Brown', '#A2845E', '#AC8E68'], ['Gray', '#8E8E93', '#8E8E93'],
+  ];
+  const SEM = [['label', '主要文字'], ['label-2', '次要文字'], ['label-3', '三级文字'], ['bg', '背景'], ['bg-elevated', '抬升背景'], ['fill', '填充'], ['separator', '分隔线'], ['blue-text', '链接']];
+  function renderColors() {
+    const dark = root.dataset.theme === 'dark';
+    const sw = $('#swatches'); sw.innerHTML = '';
+    SYS.forEach(([n, l, d]) => {
+      const hex = dark ? d : l;
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'sw';
+      b.setAttribute('aria-label', `${n} ${hex}，点击复制`);
+      b.innerHTML = `<div class="chip" style="background:${hex}"></div><div class="info"><b>${n}</b><span>${hex}</span></div>`;
+      b.onclick = () => { navigator.clipboard?.writeText(hex).catch(() => {}); toast(`已复制 ${hex}`); };
+      sw.appendChild(b);
+    });
+    const se = $('#semantic'); se.innerHTML = '';
+    const cs = getComputedStyle(root);
+    SEM.forEach(([k, zh]) => {
+      const v = cs.getPropertyValue('--' + k).trim();
+      const d = document.createElement('div'); d.className = 'sem';
+      d.innerHTML = `<i style="background:var(--${k})"></i><div><b>${zh}</b><small>--${k} · ${v}</small></div>`;
+      se.appendChild(d);
+    });
+    updateContrast();
+  }
+  // 对比度
+  const CT_OPTS = [['label', '主要文字'], ['label-2', '次要文字'], ['label-3', '三级文字'], ['blue-text', '链接蓝'], ['blue', '系统蓝'], ['gray', '系统灰'], ['bg-elevated', '抬升背景'], ['bg', '页面背景']];
+  const fgSel = $('#ctFg'), bgSel = $('#ctBg');
+  CT_OPTS.forEach(([k, zh]) => { fgSel.add(new Option(zh, k)); bgSel.add(new Option(zh, k)); });
+  fgSel.value = 'label-3'; bgSel.value = 'bg-elevated';
+  function parseColor(str) {
+    const c = document.createElement('canvas').getContext('2d'); c.fillStyle = '#000'; c.fillStyle = str;
+    const v = c.fillStyle;
+    if (v.startsWith('#')) return [1, 3, 5].map(i => parseInt(v.slice(i, i + 2), 16)).concat(1);
+    const m = v.match(/[\d.]+/g).map(Number); return [m[0], m[1], m[2], m[3] ?? 1];
+  }
+  const lum = ([r, g, b]) => { const f = c => (c /= 255) <= .03928 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4); return .2126 * f(r) + .7152 * f(g) + .0722 * f(b); };
+  function blend(fg, bg) { const a = fg[3]; return [0, 1, 2].map(i => fg[i] * a + bg[i] * (1 - a)); }
+  function updateContrast() {
+    const cs = getComputedStyle(root);
+    const bg = parseColor(cs.getPropertyValue('--' + bgSel.value).trim());
+    const fg = blend(parseColor(cs.getPropertyValue('--' + fgSel.value).trim()), bg);
+    const L1 = lum(fg), L2 = lum(bg); const r = (Math.max(L1, L2) + .05) / (Math.min(L1, L2) + .05);
+    $('#ctPreview').style.cssText = `background:var(--${bgSel.value});color:var(--${fgSel.value})`;
+    $('#ctRatio').textContent = r.toFixed(2) + ':1';
+    const bd = $('#ctBadge');
+    bd.className = 'badge ' + (r >= 4.5 ? 'ok' : 'bad');
+    bd.textContent = r >= 7 ? 'AAA 通过' : r >= 4.5 ? 'AA 通过' : r >= 3 ? '仅大字通过' : '不通过';
+  }
+  fgSel.onchange = bgSel.onchange = updateContrast;
+
+  /* ---------- Button state matrix ---------- */
+  const st = $('#stateTable');
+  const STATES = [['默认', ''], ['悬停', 'is-hover'], ['按下', 'is-pressed'], ['停用', 'disabled'], ['加载中', 'loading']];
+  const STYLES = [['填充', 'btn-filled'], ['着色', 'btn-tinted'], ['灰色', 'btn-gray'], ['无边框', 'btn-plain'], ['破坏性', 'btn-tinted btn-destructive']];
+  st.innerHTML = '<span class="hd col"></span>' + STATES.map(s => `<span class="hd col">${s[0]}</span>`).join('');
+  STYLES.forEach(([zh, cls]) => {
+    st.insertAdjacentHTML('beforeend', `<span class="hd rowhd">${zh}</span>`);
+    STATES.forEach(([sz, sc]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = `btn btn-sm ${cls} ${sc === 'disabled' ? '' : sc}`;
+      b.textContent = cls.includes('destructive') ? '删除' : '继续';
+      if (sc === 'disabled') b.disabled = true;
+      if (sc === 'loading') b.setAttribute('aria-busy', 'true');
+      b.setAttribute('aria-label', `${zh}按钮，${sz}状态`);
+      st.appendChild(b);
+    });
+  });
+
+  /* ---------- Async button ---------- */
+  const ab = $('#asyncBtn'), bar = $('#asyncBar'), am = $('#asyncMsg');
+  ab.addEventListener('click', () => {
+    ab.classList.add('loading'); ab.setAttribute('aria-busy', 'true'); am.className = 'help'; am.textContent = '正在准备…';
+    let p = 0; bar.style.width = '0%';
+    const iv = setInterval(() => {
+      p = Math.min(100, p + 8 + Math.random() * 18); bar.style.width = p + '%';
+      if (p >= 100) {
+        clearInterval(iv); ab.classList.remove('loading'); ab.removeAttribute('aria-busy');
+        ab.textContent = '已下载'; ab.disabled = true; am.className = 'help ok'; am.textContent = '报告已下载（演示）。';
+        setTimeout(() => { ab.textContent = '下载报告'; ab.disabled = false; bar.style.width = '0%'; am.textContent = ''; }, 2600);
+      }
+    }, 220);
+  });
+
+  /* ---------- Selectable cards ---------- */
+  const plans = $$('#planGroup [role="radio"]');
+  plans.forEach((p, i) => {
+    p.tabIndex = p.getAttribute('aria-checked') === 'true' ? 0 : -1;
+    p.addEventListener('click', () => { plans.forEach(x => { x.setAttribute('aria-checked', String(x === p)); x.tabIndex = x === p ? 0 : -1; }); });
+    p.addEventListener('keydown', e => {
+      const k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!k) return; e.preventDefault();
+      const n = plans[(i + k + plans.length) % plans.length]; n.focus(); n.click();
+    });
+  });
+
+  /* ---------- Inputs ---------- */
+  const fName = $('#fName'), clr = $('#clearName');
+  fName.addEventListener('input', () => clr.hidden = !fName.value);
+  clr.addEventListener('click', () => { fName.value = ''; clr.hidden = true; fName.focus(); });
+  const fE = $('#fEmail'), fEH = $('#fEmailHelp');
+  fE.addEventListener('input', () => {
+    const v = fE.value.trim();
+    if (!v) { fE.removeAttribute('aria-invalid'); fEH.className = 'help'; fEH.textContent = '用于接收更新通知。'; return; }
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    fE.setAttribute('aria-invalid', String(!ok));
+    fEH.className = 'help ' + (ok ? 'ok' : 'err');
+    fEH.textContent = ok ? '✓ 格式正确' : (v.includes('@') ? '域名不完整，例如 example.com' : '缺少 @ 符号');
+  });
+  const pw = $('#fPw'), pwb = $('#pwBar'), pwh = $('#fPwHelp'), pwt = $('#pwToggle');
+  pw.addEventListener('input', () => {
+    const v = pw.value; let s = 0;
+    if (v.length >= 8) s++; if (/\d/.test(v)) s++; if (/[A-Z]/.test(v) && /[a-z]/.test(v)) s++; if (/[^\w]/.test(v)) s++;
+    const L = [['—', 0, 'var(--red)'], ['弱', 25, 'var(--red)'], ['一般', 50, 'var(--orange)'], ['良好', 75, 'var(--yellow)'], ['强', 100, 'var(--green)']][v ? Math.max(1, s) : 0];
+    pwb.style.width = L[1] + '%'; pwb.style.background = L[2]; pwh.textContent = '强度：' + L[0] + (v && v.length < 8 ? '（还差 ' + (8 - v.length) + ' 位）' : '');
+  });
+  pwt.addEventListener('click', () => {
+    const show = pw.type === 'password'; pw.type = show ? 'text' : 'password';
+    pwt.setAttribute('aria-pressed', String(show)); pwt.setAttribute('aria-label', show ? '隐藏密码' : '显示密码');
+    pwt.querySelector('use').setAttribute('href', show ? '#i-eyeoff' : '#i-eye');
+  });
+  const msg = $('#fMsg');
+  msg.addEventListener('input', () => $('#fMsgCount').textContent = `${msg.value.length} / 140`);
+  const otps = $$('#otp input');
+  otps.forEach((o, i) => {
+    o.addEventListener('input', () => { o.value = o.value.replace(/\D/g, ''); if (o.value && otps[i + 1]) otps[i + 1].focus(); if (otps.every(x => x.value)) toast('验证码已填写（演示）'); });
+    o.addEventListener('keydown', e => { if (e.key === 'Backspace' && !o.value && otps[i - 1]) otps[i - 1].focus(); });
+    o.addEventListener('paste', e => { const d = (e.clipboardData.getData('text') || '').replace(/\D/g, '').slice(0, 4); if (!d) return; e.preventDefault(); d.split('').forEach((c, j) => otps[j] && (otps[j].value = c)); otps[Math.min(d.length, 3)].focus(); });
+  });
+
+  /* ---------- Modal infra (focus trap, Esc, one at a time) ---------- */
+  const scrim = $('#scrim');
+  let active = null, lastFocus = null;
+  function openModal(el, focusEl) {
+    if (active) closeModal(true);
+    lastFocus = document.activeElement; active = el;
+    el.hidden = false; scrim.classList.add('open');
+    requestAnimationFrame(() => { el.classList.add('open'); (focusEl || el.querySelector('button,input')).focus(); });
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(instant) {
+    if (!active) return; const el = active; active = null;
+    el.classList.remove('open'); el.style.transform = ''; scrim.classList.remove('open'); document.body.style.overflow = '';
+    setTimeout(() => { if (!el.classList.contains('open')) el.hidden = true; }, instant ? 0 : 420);
+    lastFocus && lastFocus.focus && lastFocus.focus();
+  }
+  scrim.addEventListener('click', () => closeModal());
+  document.addEventListener('keydown', e => {
+    if (!active) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeModal(); }
+    if (e.key === 'Tab') {
+      const f = $$('button:not([disabled]),input:not([disabled]),[tabindex="0"]', active).filter(x => x.offsetParent !== null);
+      if (!f.length) return; const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  // Alert：默认焦点在“取消”，破坏性按钮非默认（alerts.md）
+  const alertEl = $('#alert');
+  document.addEventListener('click', e => { const b = e.target.closest('[data-alert]'); if (b) { closeMenus(); openModal(alertEl, $('#alertCancel')); } });
+  $('#alertCancel').onclick = () => closeModal();
+  $('#alertOk').onclick = () => { closeModal(); toast('已删除（演示）'); };
+  // Sheet：可拖动关闭；有未保存输入时先确认（modality.md › 避免数据丢失）
+  const sheet = $('#sheet'), sEmail = $('#sEmail'), sDone = $('#sheetDone');
+  $('#openSheet').onclick = () => openModal(sheet, sEmail);
+  sEmail.addEventListener('input', () => sDone.disabled = !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(sEmail.value.trim()));
+  function tryCloseSheet() { if (sEmail.value.trim() && !confirm('放弃填写的内容？')) return false; closeModal(); return true; }
+  $('#sheetCancel').onclick = tryCloseSheet;
+  sDone.onclick = () => { closeModal(); toast('已订阅（演示）'); sEmail.value = ''; sDone.disabled = true; };
+  let dy = 0, startY = null;
+  const grab = $('#grabber');
+  grab.addEventListener('pointerdown', e => { startY = e.clientY; sheet.classList.add('dragging'); grab.setPointerCapture(e.pointerId); });
+  grab.addEventListener('pointermove', e => { if (startY === null) return; dy = Math.max(0, e.clientY - startY); sheet.style.transform = `translate(-50%, ${dy}px)`; });
+  grab.addEventListener('pointerup', () => { sheet.classList.remove('dragging'); if (dy > 120) { if (!tryCloseSheet()) sheet.style.transform = ''; } else sheet.style.transform = ''; startY = null; dy = 0; });
+
+  /* ---------- Menus ---------- */
+  const menus = [];
+  function setupMenu(btn, menu, onPick) {
+    const items = () => $$('[role^="menuitem"]', menu);
+    function open() {
+      closeMenus(); menu.classList.add('open'); btn.setAttribute('aria-expanded', 'true');
+      const r = menu.getBoundingClientRect();
+      if (r.right > innerWidth - 12) menu.classList.add('align-end');
+      setTimeout(() => items()[0].focus(), 30);
+    }
+    function close(f) { menu.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); if (f) btn.focus(); }
+    menus.push(close);
+    btn.addEventListener('click', e => { e.stopPropagation(); menu.classList.contains('open') ? close() : open(); });
+    btn.addEventListener('keydown', e => { if (e.key === 'ArrowDown') { e.preventDefault(); open(); } });
+    menuKeys(menu, () => close(true));
+    menu.addEventListener('click', e => { const it = e.target.closest('[role^="menuitem"]'); if (it) { onPick && onPick(it); close(true); } });
+  }
+  function menuKeys(menu, close) {
+    menu.addEventListener('keydown', e => {
+      const its = $$('[role^="menuitem"]', menu); const i = its.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') { e.preventDefault(); its[(i + 1) % its.length].focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); its[(i - 1 + its.length) % its.length].focus(); }
+      else if (e.key === 'Home') { e.preventDefault(); its[0].focus(); }
+      else if (e.key === 'End') { e.preventDefault(); its[its.length - 1].focus(); }
+      else if (e.key === 'Escape' || e.key === 'Tab') { e.preventDefault(); close(); }
+    });
+    $$('[role^="menuitem"]', menu).forEach(x => x.tabIndex = -1);
+  }
+  function closeMenus() { menus.forEach(c => c()); }
+  document.addEventListener('click', e => { if (!e.target.closest('.menu')) closeMenus(); });
+  setupMenu($('#sortBtn'), $('#sortMenu'), it => {
+    $$('#sortMenu [role="menuitemcheckbox"]').forEach(x => x.setAttribute('aria-checked', String(x === it)));
+    $('#sortLabel').textContent = it.dataset.sort;
+  });
+  setupMenu($('#moreBtn'), $('#moreMenu'));
+
+  // Context menu
+  const ctxT = $('#ctxTarget'), ctxM = $('#ctxMenu'), note = $('#ctxNote');
+  let ctxFlag = false, pinned = false, lp;
+  function openCtx(x, y) {
+    closeMenus(); ctxM.classList.add('open');
+    const w = ctxM.offsetWidth, h = ctxM.offsetHeight;
+    ctxM.style.left = Math.min(x, innerWidth - w - 12) + 'px';
+    ctxM.style.top = Math.min(y, innerHeight - h - 12) + 'px';
+    setTimeout(() => $('[role="menuitem"]', ctxM).focus(), 30);
+  }
+  function closeCtx(f) { ctxM.classList.remove('open'); if (f) ctxT.focus(); }
+  menus.push(() => closeCtx());
+  menuKeys(ctxM, () => closeCtx(true));
+  ctxT.addEventListener('contextmenu', e => { e.preventDefault(); openCtx(e.clientX, e.clientY); });
+  ctxT.addEventListener('keydown', e => { if ((e.shiftKey && e.key === 'F10') || e.key === 'ContextMenu') { e.preventDefault(); const r = ctxT.getBoundingClientRect(); openCtx(r.left + r.width / 2 - 100, r.top + r.height / 2); } });
+  ctxT.addEventListener('touchstart', e => { const t = e.touches[0]; ctxT.classList.add('pressing'); lp = setTimeout(() => { ctxT.classList.remove('pressing'); navigator.vibrate && navigator.vibrate(10); openCtx(t.clientX, t.clientY); }, 480); }, { passive: true });
+  ['touchend', 'touchmove', 'touchcancel'].forEach(ev => ctxT.addEventListener(ev, () => { clearTimeout(lp); ctxT.classList.remove('pressing'); }, { passive: true }));
+  ctxM.addEventListener('click', e => {
+    const it = e.target.closest('[role="menuitem"]'); if (!it) return; const a = it.dataset.ctx; closeCtx(true);
+    if (a === 'flag') { ctxFlag = !ctxFlag; note.classList.toggle('flag', ctxFlag); $('#ctxFlagLabel').textContent = ctxFlag ? '取消标记' : '标记'; toast(ctxFlag ? '已标记' : '已取消标记'); }
+    if (a === 'pin') { pinned = !pinned; it.lastChild.textContent = pinned ? '取消置顶' : '置顶'; toast(pinned ? '已置顶' : '已取消置顶'); }
+    if (a === 'rename') { const n = prompt('新名称', $('#ctxTitle').textContent); if (n && n.trim()) { $('#ctxTitle').textContent = n.trim(); toast('已重命名'); } }
+    if (a === 'delete') openModal(alertEl, $('#alertCancel'));
+  });
+  addEventListener('scroll', () => closeCtx(), { passive: true });
+
+  /* ---------- Icons ---------- */
+  const ICONS = ['house', 'magnify', 'gear', 'bell', 'heart', 'star', 'share', 'trash', 'pencil', 'doc', 'folder', 'cloud', 'lock', 'person', 'chart', 'bolt', 'sun', 'moon', 'pin', 'flag', 'wifi', 'copy', 'eye', 'sparkles'];
+  const ig = $('#iconGrid');
+  ICONS.forEach(n => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'icon-cell'; b.dataset.name = n;
+    b.setAttribute('aria-label', `${n} 图标，点击复制名称`);
+    b.innerHTML = `<svg aria-hidden="true"><use href="#i-${n}"/></svg><span>${n}</span>`;
+    b.onclick = () => { navigator.clipboard?.writeText(n).catch(() => {}); toast(`已复制 “${n}”`); };
+    ig.appendChild(b);
+  });
+  initSeg($('#iconWeight'), b => ig.style.setProperty('--icon-weight', b.dataset.w));
+  initSeg($('#iconSize'), b => ig.style.setProperty('--icon-scale', b.dataset.s));
+  $('#iconTint').addEventListener('change', e => $$('.icon-cell', ig).forEach(c => c.classList.toggle('tinted', e.target.checked)));
+  $('#fSearch').addEventListener('input', e => {
+    const q = e.target.value.trim().toLowerCase(); let n = 0;
+    $$('.icon-cell', ig).forEach(c => { const m = !q || c.dataset.name.includes(q); c.hidden = !m; n += m; });
+    $('#iconEmpty').hidden = n > 0;
+  });
+
+  /* ---------- Misc ---------- */
+  const SEGT = ['今天', '本周', '本月', '今年'];
+  initSeg($('#segDemo'), (b, i) => $('#segOut').textContent = '显示：' + SEGT[i], 'aria-selected');
+  initSeg($('#tabsDemo'), b => $$('.tabs [role="tabpanel"]').forEach(p => p.hidden = p.id !== b.getAttribute('aria-controls')), 'aria-selected');
+  let sv = 2; const svEl = $('#stepVal'), sm = $('#stepMinus'), sp = $('#stepPlus');
+  function upd() { svEl.textContent = sv; sm.disabled = sv <= 0; sp.disabled = sv >= 10; }
+  sm.onclick = () => { sv--; upd(); }; sp.onclick = () => { sv++; upd(); }; upd();
+  const spin = $('#spin'); for (let i = 0; i < 8; i++) { const s = document.createElement('i'); s.style.transform = `rotate(${i * 45}deg)`; s.style.animationDelay = `${(i - 8) / 8}s`; spin.appendChild(s); }
+  let pg = 35; $('#progBtn').onclick = () => { pg = pg >= 100 ? 0 : Math.min(100, pg + 20); $('#progDemo').style.width = pg + '%'; if (pg === 100) toast('同步完成'); };
+  const rt = $('#rating'); let rv0 = 0;
+  for (let i = 1; i <= 5; i++) {
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', 'false'); b.setAttribute('aria-label', i + ' 星');
+    b.innerHTML = '<svg aria-hidden="true"><use href="#i-star"/></svg>';
+    b.onclick = () => { rv0 = i; $$('button', rt).forEach((x, j) => { x.classList.toggle('on', j < i); x.setAttribute('aria-checked', String(j === i - 1)); }); $('#ratingOut').textContent = `你给了 ${i} 星`; };
+    rt.appendChild(b);
+  }
+  $$('#chips .chip-tag').forEach(c => c.onclick = () => c.setAttribute('aria-pressed', String(c.getAttribute('aria-pressed') !== 'true')));
+
+  /* ---------- Before / After ---------- */
+  const canvas = $('#baCanvas');
+  function demoHTML(kind) {
+    if (kind === 'bad') return `<div class="demo bad"><div class="demo-card">
+      <h4>NOTIFICATION SETTINGS<span class="ba-mark">7</span></h4>
+      <p class="sub">Manage how you get notified about new posts<span class="ba-mark">1</span></p>
+      <div class="demo-row"><span>New articles<span class="ba-mark">2</span></span><button class="dot on" aria-label="New articles"></button></div>
+      <div class="demo-row"><span>Weekly digest</span><button class="dot" aria-label="Weekly digest"></button><span class="ba-mark">3</span></div>
+      <div class="demo-row"><span>Comments<span class="ba-mark">4</span></span><button class="dot on" aria-label="Comments"></button></div>
+      <input class="demo-input" placeholder="email address" aria-label="email">
+      <div class="demo-acts"><button class="a">Delete</button><button class="b">Submit</button><button class="c">cancel</button><span class="ba-mark">5</span></div>
+      <p class="demo-msg" hidden>ok!</p><span class="ba-mark">6</span>
+    </div></div>`;
+    return `<div class="demo good"><div class="demo-card">
+      <h4>通知</h4>
+      <p class="sub">选择何时收到新内容的提醒。</p>
+      <div class="demo-list">
+        <div class="demo-row"><span>新文章</span><label class="switch"><input type="checkbox" checked aria-label="新文章"><span class="track"><span class="knob"></span></span></label></div>
+        <div class="demo-row"><span>每周摘要</span><label class="switch"><input type="checkbox" aria-label="每周摘要"><span class="track"><span class="knob"></span></span></label></div>
+        <div class="demo-row"><span>评论回复</span><label class="switch"><input type="checkbox" checked aria-label="评论回复"><span class="track"><span class="knob"></span></span></label></div>
+      </div>
+      <div class="field" style="margin-bottom:20px"><label>电子邮件</label><input class="input" type="email" inputmode="email" placeholder="name@example.com" aria-label="电子邮件"></div>
+      <div class="demo-acts"><button class="btn btn-gray" type="button">取消</button><button class="btn btn-filled" type="button" data-save>保存更改</button></div>
+      <p class="demo-msg" aria-live="polite"></p>
+      <button class="btn btn-plain btn-destructive btn-sm demo-danger" type="button" data-alert="1">删除账户…</button>
+    </div></div>`;
+  }
+  function wire(scope) {
+    $$('.bad .dot', scope).forEach(d => d.onclick = () => d.classList.toggle('on'));
+    $$('.bad .demo-acts .b', scope).forEach(b => b.onclick = () => { const m = b.closest('.demo-card').querySelector('.demo-msg'); m.hidden = false; });
+    $$('[data-save]', scope).forEach(b => b.onclick = () => {
+      b.classList.add('loading');
+      setTimeout(() => { b.classList.remove('loading'); const m = b.closest('.demo-card').querySelector('.demo-msg'); m.innerHTML = '<span class="okdot"></span>已保存更改'; }, 700);
+    });
+  }
+  function renderBA(v) {
+    canvas.dataset.v = v;
+    if (v === 'split') canvas.innerHTML = `<div class="ba-split"><div><div class="ba-col-label">优化前</div>${demoHTML('bad')}</div><div class="good"><div class="ba-col-label">优化后</div>${demoHTML('good')}</div></div>`;
+    else canvas.innerHTML = demoHTML(v === 'before' ? 'bad' : 'good');
+    canvas.style.background = v === 'before' ? '#efefef' : '';
+    wire(canvas);
+  }
+  const baSeg = $('#baSeg');
+  initSeg(baSeg, b => renderBA(b.dataset.v));
+  renderBA('after');
+  document.addEventListener('keydown', e => {
+    if (e.key.toLowerCase() !== 'b' || e.metaKey || e.ctrlKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || active) return;
+    const next = canvas.dataset.v === 'before' ? 'after' : 'before';
+    $(`#baSeg [data-v="${next}"]`).click();
+  });
+
+  /* ---------- Review list ---------- */
+  const REVIEW = [
+    ['h', 'High', '桌面端仍显示移动端目录按钮', '实测 1280 px 下导航栏出现汉堡按钮，且被挤压到 22 × 44 px，低于 accessibility.md 的 28 pt 最小触控宽度。原因是 .btn 的 display 覆盖了隐藏规则。', '提高选择器优先级并设 flex: none，桌面端隐藏、移动端恢复 44 × 44 px。'],
+    ['h', 'High', '375 px 宽度下出现横向滚动', '实测页面宽 415 px，超出视口 40 px。两个原因：导航栏一行挤不下，以及收起状态的「更多操作」菜单仍占着视口右侧的布局空间。layout.md 要求布局随可用空间调整。', '480 px 以下只保留品牌图标（保留无障碍名称）；靠右的菜单改为右对齐展开，收起时设为不可见。复测 375 px 与 390 px 均无溢出。'],
+    ['m', 'Medium', '本应隐藏的元素仍然显示', '图标区“没有匹配的图标”提示和姓名框的清除按钮在初始状态就可见，因为组件的 display 样式盖过了 hidden 属性。', '全局加上 [hidden] { display: none !important }。'],
+    ['h', 'High', '提供了应用内外观开关', 'dark-mode.md › Best practices：“Avoid offering an app-specific appearance setting.” 与需求中的浅色 / 深色切换冲突。', '按需求保留切换，但默认「自动」并实时跟随系统；取舍写在页面「其他组件」里。'],
+    ['m', 'Medium', 'Hero 眉标层级被覆盖', '.hero p 把 13 px 的眉标放大成 21 px 浅灰字，和副标题抢层级。typography.md：用字号与字重建立清晰层级。', '收窄选择器，眉标恢复 13 px Semibold。'],
+    ['m', 'Medium', '对比区并排时按钮换行', '并排视图中“删除账户”“取消”“保存更改”挤成两行，破坏性按钮与主按钮相邻。buttons.md › Role：不要让破坏性操作处在主要位置。', '主次按钮等宽同行，“删除账户…”移到卡片底部并先弹出确认。'],
+    ['m', 'Medium', '成功与警示文字颜色无法稳定校验', '徽章和提示文字由 color-mix 推导，不同浏览器的计算结果不一致，深色下无法给出确定的对比度。', '改为固定色值：成功 #1F7A35（白底 5.39:1）、警示 #A84B00（5.72:1），深色各有一档。'],
+  ];
+  const PASSED = [
+    ['文字对比度', '全部可见文字在四种组合下实测达标。三级文字 #6E6E73 在白底 5.07:1、灰底 4.66:1；链接蓝改用 #0066CC（5.57:1），系统蓝 #007AFF 只有 4.02:1，仅用作按钮底色。'],
+    ['开关状态', 'toggles.md：不只靠颜色。轨道内有 I / O 标记。'],
+    ['警告框', '默认焦点在“取消”，删除用红色文字；Esc 关闭并归还焦点（alerts.md、modality.md）。'],
+    ['表单页', '有未保存输入时，拖动或取消会先确认（modality.md › 避免数据丢失）。'],
+    ['玻璃材质', '只用于导航栏、菜单、警告框和轻提示，内容层不用（liquid-glass.md）。'],
+    ['动效与透明度', '响应减弱动态效果与降低透明度设置（motion.md：Make motion optional）。'],
+    ['键盘', '菜单支持 ↑↓ / Home / End / Esc；上下文菜单支持 Shift + F10；分段控件和单选卡片支持方向键。'],
+  ];
+  $('#reviewList').innerHTML = REVIEW.map(([c, s, t, w, f]) => `<div class="finding"><span class="sev ${c}">${s}</span><div><b>${t}</b><p>${w}</p><p class="fix">${f}</p></div></div>`).join('')
+    + `<h3 class="panel-title" style="margin:28px 0 4px">设计阶段已落实</h3>` + PASSED.map(([t, d]) => `<div class="finding"><span class="sev l">通过</span><div><b>${t}</b><p>${d}</p></div></div>`).join('');
+
+  /* ---------- Init ---------- */
+  applyAppearance(root.dataset.appearance || 'auto');
+  $$('.seg').forEach(s => requestAnimationFrame(() => placeThumb(s)));
+  document.fonts && document.fonts.ready.then(() => $$('.seg').forEach(placeThumb));
+})();
+</script>
+</body>
+</html>
