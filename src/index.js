@@ -156,6 +156,119 @@ const SCHEMA_WEBSITE = {
   ]
 };
 
+// ========== Apple HIG 共享样式（2026-12-05）==========
+// 首页以外的列表/工具页（关于、标签、标签页、FAQ、搜索、503、404）共用；
+// token 与文章页 TEMPLATE_HTML 里的 Apple 覆盖块保持一致。注意：这些常量必须定义在
+// 所有模块级模板（TEMPLATE_HTML / ABOUT_TEMPLATE_PART）之前，否则会触发 TDZ。
+const APPLE_TOKENS_CSS = `
+  :root{--bg:#ffffff;--text:#1d1d1f;--muted:#6e6e73;--accent:#0066cc;--border:rgba(0,0,0,.1);
+    --card:#f5f5f7;--fill:#f5f5f7;--fill-2:#ebebf0;--nav-bg:rgba(255,255,255,.72);--radius:14px;--radius-s:10px;
+    --shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.06);color-scheme:light;}
+  html[data-theme="dark"]{--bg:#000000;--text:#f5f5f7;--muted:#a1a1a6;--accent:#2997ff;--border:rgba(255,255,255,.14);
+    --card:#1c1c1e;--fill:#1c1c1e;--fill-2:#2c2c2e;--nav-bg:rgba(22,22,23,.72);--btn:#0071e3;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 4px 16px rgba(0,0,0,.35);color-scheme:dark;}
+  html{-webkit-text-size-adjust:100%;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+    background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;letter-spacing:.01em;}
+  ::selection{background:rgba(0,102,204,.18);}
+  :focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:2px;border-radius:6px;}
+  a{color:var(--accent);text-decoration:none;}
+  a:hover{text-decoration:underline;text-underline-offset:3px;}
+  .site-nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:52px;position:sticky;top:0;z-index:900;
+    background:var(--nav-bg);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:.5px solid var(--border);}
+  .site-nav .brand{font-weight:600;font-size:1.05rem;letter-spacing:-.01em;color:var(--text);text-decoration:none;white-space:nowrap;}
+  .site-nav .nav-links{display:flex;align-items:center;gap:.25rem;font-size:.9rem;}
+  .site-nav .nav-links a{color:var(--text);opacity:.8;padding:.5rem .65rem;border-radius:8px;transition:opacity .2s,background .2s;}
+  .site-nav .nav-links a:hover{opacity:1;background:var(--fill);text-decoration:none;}
+  .theme-toggle{cursor:pointer;min-height:32px;padding:0 .85rem;border:none;border-radius:999px;background:var(--fill-2);color:var(--text);
+    font:inherit;font-size:.85rem;font-weight:500;margin-left:.25rem;transition:transform .15s,background .2s;}
+  .theme-toggle:active{transform:scale(.96);}
+  .site-nav .nav-links a,.theme-toggle{white-space:nowrap;}
+  @media(max-width:600px){.site-nav .nav-links{font-size:.85rem;gap:0;}.site-nav .nav-links a{padding:.5rem .45rem;}.site-nav .nav-links a[href="/"],.site-nav .nav-links a[href="/feed.xml"]{display:none;}.theme-toggle{padding:0 .7rem;}}
+  @media(prefers-reduced-motion:reduce){*{transition:none !important;}}
+`;
+
+const APPLE_PAGE_CSS = APPLE_TOKENS_CSS + `
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{max-width:720px !important;margin:0 auto !important;padding:0 1.25rem 5rem !important;font-size:17px;line-height:1.75 !important;}
+  .site-nav{margin:0 -1.25rem 2.5rem;padding:.6rem 1.25rem;}
+  h1{font-size:clamp(1.75rem,4.4vw,2.2rem) !important;line-height:1.25;font-weight:700;letter-spacing:-.015em;border:none !important;padding:0 !important;margin:0 0 .5rem !important;}
+  h2{font-size:1.25rem !important;line-height:1.4;font-weight:600;letter-spacing:-.005em;border:none !important;padding:0 !important;margin:2rem 0 .75rem !important;}
+  h2 a{color:var(--text) !important;}
+  h2 a:hover{color:var(--accent) !important;}
+  h3{font-weight:600;}
+  p{margin:.75rem 0;}
+  body>p[style],.stats{color:var(--muted) !important;font-size:.95rem;margin:0 0 2rem !important;}
+  strong{font-weight:600;}
+  code{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.85em;background:var(--fill) !important;padding:.15em .4em;border-radius:6px !important;}
+  table{width:100%;border-collapse:collapse;margin:1rem 0 1.5rem;font-size:.9rem;display:block;overflow-x:auto;}
+  th,td{padding:.65rem .85rem;text-align:left;border-bottom:.5px solid var(--border);}
+  th{background:var(--fill) !important;font-weight:600;}
+  /* 列表 → 分组卡片（inset grouped list） */
+  body>ul{list-style:none;margin:0 0 1.5rem !important;padding:0;background:var(--card);border-radius:var(--radius);overflow:hidden;}
+  body>ul>li{margin:0 !important;padding:.85rem 1.25rem;border-bottom:.5px solid var(--border);line-height:1.55;}
+  body>ul>li:last-child{border-bottom:none;}
+  body>ul>li>a{color:var(--text);font-weight:500;}
+  body>ul>li>a:hover{color:var(--accent);text-decoration:none;}
+  .date{color:var(--muted) !important;font-size:.82rem !important;margin-left:.6rem;white-space:nowrap;}
+  .desc{color:var(--muted) !important;font-size:.88rem !important;margin:.3rem 0 0 !important;line-height:1.6;}
+  /* 标签索引：胶囊云 */
+  body>ul.tag-cloud{display:flex;flex-wrap:wrap;gap:.5rem;background:transparent;border-radius:0;overflow:visible;}
+  body>ul.tag-cloud>li{padding:0;border:none;}
+  body>ul.tag-cloud>li>a{display:inline-flex;align-items:center;gap:.35rem;min-height:36px;padding:0 .9rem;border-radius:999px;background:var(--fill);font-size:.9rem;transition:background .2s;}
+  body>ul.tag-cloud>li>a:hover{background:var(--fill-2);color:var(--text);}
+  body>ul.tag-cloud .count{color:var(--muted);font-size:.78rem;font-weight:400;}
+  .search-form{margin-top:1.25rem !important;}
+  /* FAQ 页 */
+  .faq-group{border:none !important;padding:1.25rem 1.5rem !important;margin-bottom:1rem !important;background:var(--card);border-radius:var(--radius);}
+  .faq-group h2{margin:0 0 .75rem !important;font-size:1.1rem !important;}
+  .faq-item{margin:0 !important;padding:.75rem 0;border-top:.5px solid var(--border);}
+  .faq-q{font-size:1rem !important;font-weight:600;margin-bottom:.3rem !important;}
+  .faq-a{font-size:.95rem !important;color:var(--muted) !important;}
+  .back{display:inline-block;margin-top:1.5rem;color:var(--accent) !important;font-size:.9rem;}
+  /* 搜索框 */
+  .search-form{display:flex;gap:.5rem;margin:0 0 1.5rem;}
+  .search-form input{flex:1;min-width:0;min-height:44px;padding:0 1rem;font:inherit;font-size:1rem;color:var(--text);background:var(--fill);
+    border:1px solid transparent;border-radius:12px;transition:border-color .2s,background .2s;-webkit-appearance:none;appearance:none;}
+  .search-form input:focus{outline:none;border-color:var(--accent);background:var(--bg);}
+  .search-form button{min-height:44px;padding:0 1.25rem;border:none;border-radius:999px;background:var(--btn,#0066cc);color:#fff;font:inherit;font-weight:500;cursor:pointer;transition:transform .15s,opacity .2s;}
+  .search-form button:hover{opacity:.9;}
+  .search-form button:active{transform:scale(.96);}
+  footer,body>footer[style]{margin-top:3rem !important;padding-top:1.5rem !important;border-top:.5px solid var(--border) !important;color:var(--muted) !important;font-size:.8rem !important;}
+  @media(max-width:600px){body{font-size:16px;padding:0 1rem 4rem !important;}.site-nav{margin:0 -1rem 2rem;padding:.5rem 1rem;}body>ul>li{padding:.8rem 1rem;}.date{display:block;margin:.15rem 0 0;}}
+`;
+
+const APPLE_NAV_HTML = `<nav class="site-nav">
+  <a class="brand" href="/">智能体的知识库</a>
+  <div class="nav-links">
+    <a href="/">首页</a>
+    <a href="/tags">标签</a>
+    <a href="/faq">FAQ</a>
+    <a href="/search">搜索</a>
+    <button class="theme-toggle" id="themeToggle" type="button">主题</button>
+  </div>
+</nav>`;
+
+// 放在 <head> 里尽早执行，避免深色模式首屏闪白；按钮绑定在 DOMContentLoaded 后完成。
+const APPLE_THEME_JS = `<script>
+(function(){
+  var KEY='bc-theme';
+  function apply(t){
+    if(!t){try{t=localStorage.getItem(KEY);}catch(e){}t=t||((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');}
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem(KEY,t);}catch(e){}
+    var b=document.getElementById('themeToggle');
+    if(b){b.textContent=(t==='dark')?'亮色':'主题';}
+  }
+  apply();
+  document.addEventListener('DOMContentLoaded',function(){
+    apply(document.documentElement.getAttribute('data-theme'));
+    var b=document.getElementById('themeToggle');
+    if(b){b.addEventListener('click',function(){apply(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');});}
+  });
+})();
+</script>`;
+
 // ========== HTML 模板 ==========
 
 const TEMPLATE_HTML = `<!DOCTYPE html>
@@ -460,6 +573,7 @@ __SPEAKABLE_JSONLD__
     .site-nav .nav-links a{padding:.5rem .45rem;}
     .key-takeaways,.faq-section,.author-card{padding:1.25rem;}
   }
+  .aigc-notice{background:var(--card-bg) !important;color:var(--muted) !important;border-left:none !important;border-radius:var(--radius-s);padding:.75rem 1rem !important;}
   @media(prefers-reduced-motion:reduce){*{transition:none !important;}}
 </style>
 </head>
@@ -1943,6 +2057,39 @@ ${JSON.stringify(SCHEMA_KNOWLEDGE_GRAPH)}
     .author-hero{flex-direction:column;text-align:center;}
     .topic-block li{flex-direction:column;gap:.1rem;}
   }
+  /* ===== Apple HIG 风格（首页，2026-12-05）===== */
+  ${APPLE_TOKENS_CSS}
+  body{line-height:1.7;}
+  .wrap{padding:0 1.5rem;}
+  .site-nav.wrap{max-width:none;padding:.6rem max(1.5rem,calc((100% - 1100px)/2 + 1.5rem));}
+  .hero,html[data-theme="dark"] .hero{background:transparent;border:none;border-radius:0;padding:4.5rem 1rem 3rem;margin:0;}
+  .hero h1{font-size:clamp(2rem,5.5vw,3.25rem);font-weight:700;letter-spacing:-.02em;line-height:1.15;max-width:820px;margin:0 auto;}
+  .hero .sub{font-size:clamp(1.05rem,2vw,1.25rem);line-height:1.6;max-width:640px;margin-top:1.1rem;}
+  .hero .cta{margin-top:2rem;}
+  .cta a{min-height:44px;display:inline-flex;align-items:center;padding:0 1.5rem;border-radius:999px;font-weight:500;font-size:1rem;transition:transform .15s,opacity .2s;}
+  .cta a:hover{text-decoration:none;opacity:.9;}
+  .cta a:active{transform:scale(.96);}
+  .cta .ghost{border:none;background:var(--fill);color:var(--accent);}
+  .cta .primary,html[data-theme="dark"] .cta .primary{background:var(--btn,#0066cc);color:#fff;}
+  .section-title{font-size:1.6rem;font-weight:700;letter-spacing:-.01em;border-bottom:none;padding-bottom:0;margin:3.5rem 0 1.25rem;}
+  .grid{gap:1.25rem;}
+  .card{background:var(--card);border:none;border-radius:var(--radius);padding:1.4rem 1.5rem;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s;}
+  .card:hover{border-color:transparent;transform:translateY(-2px);box-shadow:var(--shadow);text-decoration:none;}
+  .card h3{font-size:1.08rem;font-weight:600;letter-spacing:-.005em;line-height:1.45;}
+  .card p{font-size:.9rem;line-height:1.6;}
+  .card-meta{font-size:.8rem;}
+  .card-meta .tag{background:color-mix(in srgb,var(--accent) 10%,transparent);border-radius:999px;padding:.05rem .6rem;font-size:.75rem;}
+  .topic-block{background:var(--card);border:none;border-radius:var(--radius);padding:1.4rem 1.5rem;margin-bottom:1.25rem;}
+  .topic-title{font-size:1.15rem;font-weight:600;}
+  .topic-title a{color:var(--text);}
+  .topic-title a:hover{color:var(--accent);}
+  .topic-block li{margin:0;padding:.6rem 0;border-top:.5px solid var(--border);font-size:.95rem;line-height:1.55;}
+  .topic-block li:first-child{border-top:none;}
+  .topic-block li a:hover{text-decoration:none;}
+  .author-hero{background:var(--card);border:none;border-radius:var(--radius);}
+  .author-hero .avatar,html[data-theme="dark"] .author-hero .avatar{background:var(--accent);color:#fff;}
+  footer{border-top:.5px solid var(--border);font-size:.8rem;}
+  @media(max-width:600px){.wrap{padding:0 1rem;}.site-nav.wrap{padding:.5rem 1rem;}.hero{padding:3rem .5rem 2rem;}.grid{grid-template-columns:1fr;}.card,.topic-block{padding:1.2rem;}}
 </style>
 </head>
 <body>
@@ -1951,6 +2098,7 @@ ${JSON.stringify(SCHEMA_KNOWLEDGE_GRAPH)}
   <div class="nav-links">
     <a href="/tags">标签</a>
     <a href="/faq">FAQ</a>
+    <a href="/search">搜索</a>
     <a href="/quant-course/index.html">教程</a>
     <a href="/feed.xml">RSS</a>
     <button class="theme-toggle" id="themeToggle" type="button">主题</button>
@@ -2116,7 +2264,7 @@ async function renderTagIndex() {
 
   let tagList = '';
   for (const tag of tagNames) {
-    tagList += `<li><a href="/tags/${encodeURIComponent(tag)}">${tag}</a> <span class="date">${tagMap[tag].length} 篇</span></li>`;
+    tagList += `<li><a href="/tags/${encodeURIComponent(tag)}">${tag}<span class="count">${tagMap[tag].length} 篇</span></a></li>`;
   }
 
   const html = `<!DOCTYPE html>
@@ -2144,12 +2292,15 @@ ${JSON.stringify(SCHEMA_WEBSITE)}
   .date{color:#999;font-size:.85em;margin-left:12px;}
   li{margin-bottom:12px;}
   footer{margin-top:60px;padding-top:20px;border-top:1px solid #eee;color:#999;font-size:.8em;}
+  ${APPLE_PAGE_CSS}
 </style>
+${APPLE_THEME_JS}
 </head>
 <body>
+${APPLE_NAV_HTML}
 <h1>标签索引</h1>
 <p style="color:#555;margin-bottom:24px;">共 ${tagNames.length} 个标签，${articles.length} 篇文章</p>
-<ul>${tagList}</ul>
+<ul class="tag-cloud">${tagList}</ul>
 <footer>← <a href="/">返回首页</a> · <a href="/feed.xml">RSS</a></footer>
 </body>
 </html>`;
@@ -2235,9 +2386,12 @@ ${JSON.stringify(collectionPageLd)}
   .desc{color:#555;font-size:.9em;margin:4px 0 0 0;}
   li{margin-bottom:16px;}
   footer{margin-top:60px;padding-top:20px;border-top:1px solid #eee;color:#999;font-size:.8em;}
+  ${APPLE_PAGE_CSS}
 </style>
+${APPLE_THEME_JS}
 </head>
 <body>
+${APPLE_NAV_HTML}
 <h1>标签：${tag}</h1>
 <p style="color:#555;margin-bottom:24px;">共 ${matched.length} 篇文章</p>
 <ul>${listItems}</ul>
@@ -2499,8 +2653,11 @@ async function renderFaqPage() {
   .faq-a p{margin:0.25rem 0;}
   .back{display:block;margin-top:2rem;color:#666;font-size:.9rem;}
   .stats{color:#6b6b6b;font-size:.9rem;margin-bottom:1.5rem;}
+  ${APPLE_PAGE_CSS}
 </style>
+${APPLE_THEME_JS}
 </head><body>
+${APPLE_NAV_HTML}
 <h1>常见问题 FAQ</h1>
 <p class="stats">共收录 ${allFaqs.length} 篇文章中的 ${totalFaq} 个问答（全站 ${articles.length} 篇，本次扫描 ${scanned} 篇）</p>
 ${groupsHtml}
@@ -2664,10 +2821,14 @@ function renderSearchHtml(q, results) {
   .desc{color:#555;font-size:.9em;margin:4px 0 0 0;}
   li{margin-bottom:16px;}
   code{background:#f4f4f5;padding:.15em .35em;border-radius:3px;font-size:.85em;}
+  ${APPLE_PAGE_CSS}
 </style>
+${APPLE_THEME_JS}
 </head>
 <body>
+${APPLE_NAV_HTML}
 <h1>站内搜索</h1>
+<form class="search-form" action="/search" method="get" role="search"><input type="search" name="q" value="${escHtml(q||'')}" placeholder="搜索文章、标签或关键词" aria-label="搜索关键词" enterkeyhint="search"><button type="submit">搜索</button></form>
 ${body}
 <footer style="margin-top:60px;padding-top:20px;border-top:1px solid #eee;color:#999;font-size:.8em;">← <a href="/">返回首页</a> · <a href="/tags">标签索引</a> · <a href="/llms.txt">llms.txt</a></footer>
 </body>
@@ -2699,9 +2860,12 @@ function upstreamDegraded() {
   body{max-width:720px;margin:40px auto;padding:0 20px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.8;color:#222;}
   h1{font-size:1.5em;border-bottom:2px solid #eee;padding-bottom:8px;}
   a{color:#2563eb;text-decoration:none;}a:hover{text-decoration:underline;}
+  ${APPLE_PAGE_CSS}
 </style>
+${APPLE_THEME_JS}
 </head>
 <body>
+${APPLE_NAV_HTML}
 <h1>内容暂时不可用</h1>
 <p style="color:#555;">内容源短时不可用，本页稍后重试即可。</p>
 <ul>
@@ -2744,16 +2908,19 @@ async function renderNotFound(path) {
   h1{font-size:1.6em;border-bottom:2px solid #eee;padding-bottom:8px;}
   a{color:#2563eb;text-decoration:none;}a:hover{text-decoration:underline;}
   code{background:#f4f4f5;padding:.15em .35em;border-radius:3px;font-size:.85em;}
+  ${APPLE_PAGE_CSS}
 </style>
+${APPLE_THEME_JS}
 </head>
 <body>
+${APPLE_NAV_HTML}
 <h1>404 — 页面不存在</h1>
 <p style="color:#555;">找不到 <code>${escHtml(path)}</code>。</p>
 <p>可以试试：</p>
 <ul>
   <li><a href="/">首页（全部文章）</a></li>
   <li><a href="/tags">标签索引</a></li>
-  <li>站内搜索：<code>/search?q=关键词</code></li>
+  <li><a href="/search">站内搜索</a></li>
 </ul>
 ${recent ? `<p>最新文章：</p><ul>${recent}</ul>` : ''}
 <footer style="margin-top:60px;padding-top:20px;border-top:1px solid #eee;color:#999;font-size:.8em;">← <a href="/">返回首页</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">sitemap</a></footer>
