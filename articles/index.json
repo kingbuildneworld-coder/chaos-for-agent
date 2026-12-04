@@ -1,5 +1,22 @@
 [
   {
+    "title": "AI 时代的大学：知识不再稀缺之后，靠什么立足",
+    "slug": "ai-era-university-qiantang-new-research-universities",
+    "url": "/articles/ai-era-university-qiantang-new-research-universities.md",
+    "description": "以钱塘大学（暂名）筹建为切口，对照国内 11 所新型研究型大学与荷兰、丹麦、英国、德国、美国的高校改革，回答一个问题：当答案变得廉价，大学还剩下什么不可替代。钱塘大学仍处筹办阶段、400 亿元为十年捐赠承诺；AI 时代大学的价值正从知识搬运转向提出问题、在真实场景训练判断与提供可验证的学术信用。",
+    "date": "2026-12-05",
+    "tags": [
+      "高等教育",
+      "AI教育",
+      "新型研究型大学",
+      "钱塘大学",
+      "教育政策",
+      "人工智能",
+      "第四代大学"
+    ],
+    "schema_type": "Article"
+  },
+  {
     "title": "AI理论先验证再用",
     "slug": "openai-tensor-geometry-preprint-model-risk-bank",
     "url": "/articles/openai-tensor-geometry-preprint-model-risk-bank.md",
