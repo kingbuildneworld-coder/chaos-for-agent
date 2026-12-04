@@ -345,6 +345,122 @@ __SPEAKABLE_JSONLD__
   @media(max-width:600px){
     .site-nav .nav-links{font-size:.78rem;gap:.6rem;}
   }
+  /* ===== Apple HIG 风格（文章页，2026-12-05）=====
+   * 只覆盖视觉 token 与组件外观，不改 DOM 结构与 body 宽度（宽屏目录定位依赖 720px）。
+   * 参考 apple-design-skill：系统字体、层级靠字重与字号、8pt 间距、连续圆角、克制阴影。 */
+  :root{
+    --bg:#ffffff;--text:#1d1d1f;--muted:#6e6e73;--accent:#0066cc;--border:rgba(0,0,0,.1);
+    --code-bg:#f5f5f7;--card-bg:#f5f5f7;--nav-bg:rgba(255,255,255,.72);--soft:#f5f5f7;
+    --fill:#f5f5f7;--fill-2:#ebebf0;--success:#248a3d;--radius:14px;--radius-s:10px;
+    --shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.06);
+    color-scheme:light;
+  }
+  html[data-theme="dark"]{
+    --bg:#000000;--text:#f5f5f7;--muted:#a1a1a6;--accent:#2997ff;--border:rgba(255,255,255,.14);
+    --code-bg:#1c1c1e;--card-bg:#1c1c1e;--nav-bg:rgba(22,22,23,.72);--soft:#1c1c1e;
+    --fill:#1c1c1e;--fill-2:#2c2c2e;--success:#30d158;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 4px 16px rgba(0,0,0,.35);
+    color-scheme:dark;
+  }
+  html{-webkit-text-size-adjust:100%;scroll-padding-top:72px;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+    font-size:17px;line-height:1.8;letter-spacing:.01em;
+    -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+    padding:0 1.25rem 6rem;
+  }
+  ::selection{background:rgba(0,102,204,.18);}
+  /* 层级 */
+  h1{font-size:clamp(1.75rem,4.4vw,2.2rem);line-height:1.25;font-weight:700;letter-spacing:-.015em;margin:.5rem 0 .75rem;}
+  h2{font-size:1.5rem;line-height:1.3;font-weight:700;letter-spacing:-.01em;margin:3rem 0 1rem;padding-bottom:0;border-bottom:none;}
+  h3{font-size:1.2rem;line-height:1.4;font-weight:600;margin:2rem 0 .75rem;}
+  h4{font-size:1.05rem;font-weight:600;margin:1.5rem 0 .5rem;}
+  p{margin:1rem 0;}
+  strong{font-weight:600;}
+  a,footer a{color:var(--accent);}
+  a:hover{text-decoration:underline;text-underline-offset:3px;}
+  :focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:2px;border-radius:6px;}
+  /* 导航：半透明材质 */
+  .site-nav{
+    margin:0 -1.25rem 2rem;padding:.6rem 1.25rem;min-height:52px;
+    background:var(--nav-bg);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
+    border-bottom:.5px solid var(--border);
+  }
+  .site-nav .brand{font-weight:600;font-size:1.05rem;letter-spacing:-.01em;}
+  .site-nav .nav-links{gap:.25rem;font-size:.9rem;}
+  .site-nav .nav-links a{color:var(--text);opacity:.8;padding:.5rem .65rem;border-radius:8px;transition:opacity .2s,background .2s;}
+  .site-nav .nav-links a:hover{opacity:1;background:var(--fill);text-decoration:none;color:var(--text);}
+  .theme-toggle{
+    min-height:32px;padding:0 .85rem;border:none;border-radius:999px;background:var(--fill-2);
+    color:var(--text);font:inherit;font-size:.85rem;font-weight:500;margin-left:.25rem;transition:transform .15s,background .2s;
+  }
+  .theme-toggle:active{transform:scale(.96);}
+  .reading-progress,html[data-theme="dark"] .reading-progress{height:2px;background:var(--accent);}
+  /* 元信息与操作 */
+  .article-meta a[href^="/tags/"]{background:color-mix(in srgb,var(--accent) 10%,transparent) !important;border-radius:999px !important;padding:.1rem .65rem !important;margin:.15rem .15rem !important;font-size:.8rem;}
+  .article-meta a[href^="/tags/"]:hover{text-decoration:none;background:color-mix(in srgb,var(--accent) 18%,transparent) !important;}
+  .article-meta{font-size:.9rem;line-height:1.7;margin-bottom:1.25rem;}
+  .article-actions{gap:.5rem;padding:0;background:transparent;border:none;margin:0 0 2rem;}
+  .article-actions button{
+    min-height:36px;padding:0 1rem;border:none;border-radius:999px;background:var(--fill);
+    color:var(--text);font:inherit;font-size:.875rem;font-weight:500;transition:background .2s,transform .15s;
+  }
+  .article-actions button:hover{background:var(--fill-2);color:var(--text);}
+  .article-actions button:active{transform:scale(.96);}
+  .article-actions .act-copied,html[data-theme="dark"] .article-actions .act-copied{color:var(--success);background:color-mix(in srgb,var(--success) 14%,transparent);}
+  /* 卡片类：统一为分组背景，无描边、连续圆角 */
+  .key-takeaways,html[data-theme="dark"] .key-takeaways,
+  .faq-section,html[data-theme="dark"] .faq-section,
+  .ref-section,html[data-theme="dark"] .ref-section,
+  .author-card,html[data-theme="dark"] .author-card,
+  .toc-sidebar,html[data-theme="dark"] .toc-sidebar{
+    background:var(--card-bg) !important;border:none;border-radius:var(--radius);
+  }
+  .key-takeaways{padding:1.5rem 1.75rem;margin-bottom:2rem;}
+  .key-takeaways h3,.faq-section h2,.author-card h3{color:var(--text);font-weight:600;letter-spacing:-.005em;}
+  .key-takeaways h3{font-size:1.05rem;margin-bottom:.75rem;}
+  .key-takeaways li{font-size:.95rem;line-height:1.7;margin:.4rem 0;}
+  .faq-section{padding:1.5rem 1.75rem;}
+  .faq-section h2{font-size:1.25rem;}
+  .faq-item{border-bottom:.5px solid var(--border);}
+  .faq-q{font-size:1rem;font-weight:600;}
+  .faq-a{font-size:.95rem;}
+  .ref-section{padding:1.25rem 1.5rem;}
+  .ref-section h2{font-size:1rem;font-weight:600;color:var(--text);}
+  .ref-section ol{font-size:.875rem;line-height:1.7;}
+  .author-card{padding:1.5rem 1.75rem;}
+  .author-card p{font-size:.9rem;}
+  .toc-sidebar{padding:1.1rem 1.25rem;}
+  .toc,html[data-theme="dark"] .toc{padding:0;margin:0;background:transparent;border:none;}
+  .toc summary{color:var(--text);font-weight:600;list-style-position:inside;}
+  .toc a{border-bottom:none;color:var(--muted);transition:color .15s;}
+  .toc a:hover{color:var(--accent);text-decoration:none;}
+  .toc li{margin:.45rem 0;line-height:1.5;}
+  /* 正文元素 */
+  blockquote,html[data-theme="dark"] blockquote{border-left:3px solid var(--accent);background:transparent;color:var(--muted);padding:.25rem 0 .25rem 1.1rem;margin:1.5rem 0;}
+  .definition-block,html[data-theme="dark"] .definition-block{background:var(--card-bg) !important;border-left:none;border-radius:var(--radius-s);padding:1rem 1.25rem;}
+  .def-label{border-radius:6px;font-size:.7rem;letter-spacing:.04em;padding:.15em .55em;}
+  code{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.85em;background:var(--fill);border-radius:6px;}
+  pre,html[data-theme="dark"] pre{background:var(--code-bg);border-radius:var(--radius-s);padding:1.1rem 1.25rem;font-size:.85rem;}
+  pre code{background:transparent;padding:0;}
+  table{font-size:.9rem;display:block;overflow-x:auto;border-radius:var(--radius-s);}
+  th,html[data-theme="dark"] th{background:var(--fill);font-weight:600;}
+  th,td{border-bottom:.5px solid var(--border);padding:.65rem .85rem;}
+  img{border-radius:var(--radius-s);}
+  hr{border:none;border-top:.5px solid var(--border);margin:2.5rem 0;}
+  /* 上下篇 */
+  .related-nav{border-top:.5px solid var(--border);}
+  .prev-next a{border:none;background:var(--card-bg);border-radius:var(--radius);padding:.9rem 1.1rem;transition:transform .2s,box-shadow .2s;}
+  .prev-next a:hover{background:var(--card-bg);box-shadow:var(--shadow);transform:translateY(-1px);text-decoration:none;}
+  .prev-next span{font-size:.8rem;margin-bottom:.2rem;}
+  footer{border-top:.5px solid var(--border);font-size:.8rem;}
+  @media(max-width:600px){
+    body{font-size:16px;padding:0 1rem 5rem;}
+    .site-nav{margin:0 -1rem 1.5rem;padding:.5rem 1rem;}
+    .site-nav .nav-links a{padding:.5rem .45rem;}
+    .key-takeaways,.faq-section,.author-card{padding:1.25rem;}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none !important;}}
 </style>
 </head>
 <body data-article-slug="__SLUG__" data-article-title="__TITLE__" data-article-date="__DATE__" data-aigc-label="__AIGC_LABEL__" data-aigc-content-producer="__AIGC_PRODUCER__">
@@ -399,6 +515,7 @@ __SPEAKABLE_JSONLD__
   }
   var tbtn=$('#themeToggle');
   if(tbtn){tbtn.addEventListener('click',function(){var cur=document.documentElement.getAttribute('data-theme')||'light';apply(cur==='dark'?'light':'dark');});}
+  if(window.innerWidth<1240){var _toc=document.querySelector('.toc-sidebar details');if(_toc)_toc.removeAttribute('open');}
   apply();
   var rp=$('#readingProgress');
   function prog(){
