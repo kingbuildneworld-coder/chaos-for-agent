@@ -27,6 +27,20 @@
     <category term="第四代大学"/>
   </entry>
   <entry>
+    <id>https://bi-chao.com/articles/anthropic-1000-agents-long-horizon-verification-interpretability</id>
+    <title>1,000 个 Agent 28.7 小时证完费马大定理之后：长任务的正确性怎么判断、过程怎么看懂、结果是否有效——解读 Anthropic 多智能体长任务实践</title>
+    <updated>2026-12-05T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/anthropic-1000-agents-long-horizon-verification-interpretability" rel="alternate" type="text/html"/>
+    <summary>2026 年 11 月 9 日，Anthropic 披露 1 个主 Agent 和 999 个助手在 28.7 小时内用 Lean 完成费马大定理的形式化证明，协作只靠 Git 和一个 Postgres 数据库。本文归纳其中可迁移的长任务实践，回答四个问题：正确性怎么判断，过程能否解释，怎样看懂过程，结果是否有效。最后讨论银行没有 Lean 内核时，怎样自建判定器和证据包。</summary>
+    <category term="Anthropic"/>
+    <category term="多智能体"/>
+    <category term="长任务Agent"/>
+    <category term="AI验证"/>
+    <category term="可解释性"/>
+    <category term="Harness"/>
+    <category term="银行AI治理"/>
+  </entry>
+  <entry>
     <id>https://bi-chao.com/articles/minimax-m4-technical-report-compute-constrained-scaling</id>
     <title>MiniMax-M4 技术报告深度解读：算力受约束时，2.74T 参数的开源模型怎么做到前沿——稀疏注意力、SSD 存 KV、28 个专家蒸馏，以及对银行的启示</title>
     <updated>2026-12-05T00:00:00Z</updated>
