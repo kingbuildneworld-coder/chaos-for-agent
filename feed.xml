@@ -27,6 +27,20 @@
     <category term="第四代大学"/>
   </entry>
   <entry>
+    <id>https://bi-chao.com/articles/minimax-m4-technical-report-compute-constrained-scaling</id>
+    <title>MiniMax-M4 技术报告深度解读：算力受约束时，2.74T 参数的开源模型怎么做到前沿——稀疏注意力、SSD 存 KV、28 个专家蒸馏，以及对银行的启示</title>
+    <updated>2026-12-05T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/minimax-m4-technical-report-compute-constrained-scaling" rel="alternate" type="text/html"/>
+    <summary>MiniMax 于 2026 年 12 月公开 78 页 M4 技术报告。模型总参数 2.74T、激活 66B、上下文 1M，在华为昇腾 950DT 上部署，在 30 项基准中有 27 项居开源第一，权重尚未发布。本文拆解 MSA2 稀疏注意力、MFlashKV、28 个专家与 MOPD 蒸馏，核对评测里的强项、短板和口径，并讨论银行自主可控部署可以借鉴什么。</summary>
+    <category term="MiniMax"/>
+    <category term="开源大模型"/>
+    <category term="稀疏注意力"/>
+    <category term="强化学习"/>
+    <category term="国产算力"/>
+    <category term="模型蒸馏"/>
+    <category term="银行大模型"/>
+  </entry>
+  <entry>
     <id>https://bi-chao.com/articles/openai-tensor-geometry-preprint-model-risk-bank</id>
     <title>AI理论先验证再用</title>
     <updated>2026-12-03T00:00:00Z</updated>

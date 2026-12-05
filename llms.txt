@@ -12,12 +12,16 @@
 - Tutorials: https://bi-chao.com/tutorials/%E4%BB%80%E4%B9%88%E6%98%AF%E9%87%8F%E5%8C%96%E9%87%91%E8%9E%8D_%E4%BA%92%E5%8A%A8%E6%95%99%E7%A8%8B.html
 - Quant course: https://bi-chao.com/quant-course/index.html
 
-## Articles (303)
+## Articles (304)
 
 - [AI 时代的大学：知识不再稀缺之后，靠什么立足](https://bi-chao.com/articles/ai-era-university-qiantang-new-research-universities)
   - Description: 以钱塘大学（暂名）筹建为切口，对照国内 11 所新型研究型大学与荷兰、丹麦、英国、德国、美国的高校改革，回答一个问题：当答案变得廉价，大学还剩下什么不可替代。钱塘大学仍处筹办阶段、400 亿元为十年捐赠承诺；AI 时代大学的价值正从知识搬运转向提出问题、在真实场景训练判断与提供可验证的学术信用。
   - Date: 2026-12-05
   - Tags: 高等教育, AI教育, 新型研究型大学, 钱塘大学, 教育政策, 人工智能, 第四代大学
+- [MiniMax-M4 技术报告深度解读：算力受约束时，2.74T 参数的开源模型怎么做到前沿——稀疏注意力、SSD 存 KV、28 个专家蒸馏，以及对银行的启示](https://bi-chao.com/articles/minimax-m4-technical-report-compute-constrained-scaling)
+  - Description: MiniMax 于 2026 年 12 月公开 78 页 M4 技术报告。模型总参数 2.74T、激活 66B、上下文 1M，在华为昇腾 950DT 上部署，在 30 项基准中有 27 项居开源第一，权重尚未发布。本文拆解 MSA2 稀疏注意力、MFlashKV、28 个专家与 MOPD 蒸馏，核对评测里的强项、短板和口径，并讨论银行自主可控部署可以借鉴什么。
+  - Date: 2026-12-05
+  - Tags: MiniMax, 开源大模型, 稀疏注意力, 强化学习, 国产算力, 模型蒸馏, 银行大模型
 - [AI理论先验证再用](https://bi-chao.com/articles/openai-tensor-geometry-preprint-model-risk-bank)
   - Description: 2026年11月24日OpenAI公开一组张量渐近谱预印本，按PDF计约86页，匿名内部模型产出、无独立同行评审、仅部分结果经Lean检验。本文核对其框架：索引位点与成本规则导出欧氏距离、凸包平均宽度与三点半周长，延伸自Strassen渐近谱理论；矩阵乘法指数9/4属另一篇手稿。从银行模型风险治理角度，区分AI提出假设与可投产结论，明确形式化覆盖、独立复核、人工审批与高风险决策红线。
   - Date: 2026-12-03
