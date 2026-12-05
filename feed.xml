@@ -3,7 +3,7 @@
   <id>https://bi-chao.com/</id>
   <title>chaos-for-agent — Chao Pih 的知识库</title>
   <subtitle>Agent-First 内容写作、AI大模型、银行业数字化转型深度文章</subtitle>
-  <updated>2026-12-05T00:00:00Z</updated>
+  <updated>2026-12-06T00:00:00Z</updated>
   <link href="https://bi-chao.com/" rel="alternate" type="text/html"/>
   <link href="https://bi-chao.com/feed.xml" rel="self" type="application/atom+xml"/>
   <author>
@@ -12,6 +12,20 @@
   <generator uri="https://bi-chao.com/">chaos-for-agent</generator>
   <rights>CC BY-NC-ND 4.0</rights>
 
+  <entry>
+    <id>https://bi-chao.com/articles/ai-cryptanalysis-how-anthropic-openai-found-weaknesses-possible-paths</id>
+    <title>AI 是怎么找到密码学弱点的？深度拆解 Anthropic 与 OpenAI 的联合声明，还原可能的技术路径</title>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/ai-cryptanalysis-how-anthropic-openai-found-weaknesses-possible-paths" rel="alternate" type="text/html"/>
+    <summary>Anthropic 与 OpenAI 联合声明确认各自在测试未发布模型时发现了在用密码学的弱点。声明不讲方法，本文结合同一批模型已公开的 HAWK、AES、格密码成果，还原 AI 做密码分析的框架、人机分工、成本与验证方式，再推断这次弱点的可能技术路径。</summary>
+    <category term="Anthropic"/>
+    <category term="OpenAI"/>
+    <category term="AI密码分析"/>
+    <category term="后量子密码"/>
+    <category term="格密码"/>
+    <category term="AI安全"/>
+    <category term="银行AI治理"/>
+  </entry>
   <entry>
     <id>https://bi-chao.com/articles/ai-era-university-qiantang-new-research-universities</id>
     <title>AI 时代的大学：知识不再稀缺之后，靠什么立足</title>

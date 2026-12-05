@@ -1,5 +1,22 @@
 [
   {
+    "title": "AI 是怎么找到密码学弱点的？深度拆解 Anthropic 与 OpenAI 的联合声明，还原可能的技术路径",
+    "slug": "ai-cryptanalysis-how-anthropic-openai-found-weaknesses-possible-paths",
+    "url": "/articles/ai-cryptanalysis-how-anthropic-openai-found-weaknesses-possible-paths.md",
+    "description": "Anthropic 与 OpenAI 联合声明确认各自在测试未发布模型时发现了在用密码学的弱点。声明不讲方法，本文结合同一批模型已公开的 HAWK、AES、格密码成果，还原 AI 做密码分析的框架、人机分工、成本与验证方式，再推断这次弱点的可能技术路径。",
+    "date": "2026-12-06",
+    "tags": [
+      "Anthropic",
+      "OpenAI",
+      "AI密码分析",
+      "后量子密码",
+      "格密码",
+      "AI安全",
+      "银行AI治理"
+    ],
+    "schema_type": "Article"
+  },
+  {
     "title": "AI 时代的大学：知识不再稀缺之后，靠什么立足",
     "slug": "ai-era-university-qiantang-new-research-universities",
     "url": "/articles/ai-era-university-qiantang-new-research-universities.md",

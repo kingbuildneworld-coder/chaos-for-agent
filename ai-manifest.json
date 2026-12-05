@@ -8,7 +8,7 @@
   },
   "content": {
     "format": "Markdown with YAML front matter",
-    "total_articles": 305,
+    "total_articles": 306,
     "update_frequency": "weekly",
     "primary_language": "zh-CN",
     "topics": [
@@ -51,6 +51,21 @@
     "robots_txt": "https://bi-chao.com/robots.txt"
   },
   "articles": [
+    {
+      "slug": "ai-cryptanalysis-how-anthropic-openai-found-weaknesses-possible-paths",
+      "title": "AI 是怎么找到密码学弱点的？深度拆解 Anthropic 与 OpenAI 的联合声明，还原可能的技术路径",
+      "date": "2026-12-06",
+      "description": "Anthropic 与 OpenAI 联合声明确认各自在测试未发布模型时发现了在用密码学的弱点。声明不讲方法，本文结合同一批模型已公开的 HAWK、AES、格密码成果，还原 AI 做密码分析的框架、人机分工、成本与验证方式，再推断这次弱点的可能技术路径。",
+      "tags": [
+        "Anthropic",
+        "OpenAI",
+        "AI密码分析",
+        "后量子密码",
+        "格密码",
+        "AI安全",
+        "银行AI治理"
+      ]
+    },
     {
       "slug": "ai-era-university-qiantang-new-research-universities",
       "title": "AI 时代的大学：知识不再稀缺之后，靠什么立足",
@@ -4978,7 +4993,7 @@
     }
   ],
   "license": "CC BY-NC-ND 4.0",
-  "last_updated": "2026-12-05",
+  "last_updated": "2026-12-06",
   "version": "1.1",
-  "total_articles": 305
+  "total_articles": 306
 }

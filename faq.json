@@ -1,10 +1,34 @@
 {
   "generated_from": "src/index.js (Worker) + articles/*.md",
-  "updated": "2026-12-05",
-  "scanned_articles": 305,
-  "articles_with_faq": 126,
-  "total_questions": 574,
+  "updated": "2026-12-06",
+  "scanned_articles": 306,
+  "articles_with_faq": 127,
+  "total_questions": 578,
   "items": [
+    {
+      "slug": "ai-cryptanalysis-how-anthropic-openai-found-weaknesses-possible-paths",
+      "title": "AI 是怎么找到密码学弱点的？深度拆解 Anthropic 与 OpenAI 的联合声明，还原可能的技术路径",
+      "url": "https://bi-chao.com/articles/ai-cryptanalysis-how-anthropic-openai-found-weaknesses-possible-paths",
+      "date": "2026-12-06",
+      "faqs": [
+        {
+          "question": "这次 AI 发现的弱点，具体是哪种密码？",
+          "answer": "联合声明没有公开。它只说是「当前在用的部分密码学」，弱点在底层数学里、一直存在，且与 Anthropic 的格密码论文无关。外界有人猜测与 RSA 或椭圆曲线密码有关，但那是推测，不是官方确认。本文第三节给出的可能路径同样是基于公开材料的推断。"
+        },
+        {
+          "question": "我的网银和聊天记录现在危险吗？",
+          "answer": "按美国政府（NSA、CISA）和两家公司的一致评估，没有即时和广泛的威胁。引发比特币抛售的那波恐慌，主要来自社交媒体的猜测，而非官方文件。"
+        },
+        {
+          "question": "AI 到底是怎么找到这些弱点的？",
+          "answer": "这次的方法没公开。但同一批模型 7 月以来公开过做法：把模型放进一个带 Python、数学工具和沙箱的普通 Agent 框架里，跑大量子 Agent 提假设、用工具做客观裁判、人只负责选题和鼓励。一次新发现大约一周、约 10 万美元 API 费用。"
+        },
+        {
+          "question": "这是不是说明后量子密码也不安全了？",
+          "answer": "恰恰相反。NSA 和多位密码学家都强调，这些发现是加速迁移后量子密码的理由。即便是 11 月那批针对格密码的理论结果，在现实参数下也「慢到不实用」，不影响今天部署后量子标准的决定。"
+        }
+      ]
+    },
     {
       "slug": "anthropic-1000-agents-long-horizon-verification-interpretability",
       "title": "1,000 个 Agent 28.7 小时证完费马大定理之后：长任务的正确性怎么判断、过程怎么看懂、结果是否有效——解读 Anthropic 多智能体长任务实践",
