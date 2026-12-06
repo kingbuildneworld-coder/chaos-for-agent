@@ -8,7 +8,7 @@
   },
   "content": {
     "format": "Markdown with YAML front matter",
-    "total_articles": 308,
+    "total_articles": 309,
     "update_frequency": "weekly",
     "primary_language": "zh-CN",
     "topics": [
@@ -94,6 +94,21 @@
         "生成式AI",
         "智能体AI",
         "监管科技"
+      ]
+    },
+    {
+      "slug": "what-should-humans-learn-in-the-ai-era-how-to-learn",
+      "title": "AI 什么都会了，人还该学什么？——从元学习、知识论到人机互补，重写一份 AI 时代的学习清单",
+      "date": "2026-12-06",
+      "description": "AI 时代人类该学什么、怎么学？本文从元认知与元学习、知识论、人类学习科学与学徒制、人机互补四个角度，结合 PNAS 高中数学实验、BCG「锯齿前沿」实验与 2026 年多项认知卸载研究，给出一份分层学习清单和七条可执行的学习方法。",
+      "tags": [
+        "AI与教育",
+        "元学习",
+        "元认知",
+        "知识论",
+        "学习科学",
+        "人机协作",
+        "认知卸载"
       ]
     },
     {
@@ -5025,5 +5040,5 @@
   "license": "CC BY-NC-ND 4.0",
   "last_updated": "2026-12-06",
   "version": "1.1",
-  "total_articles": 308
+  "total_articles": 309
 }

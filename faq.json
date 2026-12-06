@@ -1,9 +1,9 @@
 {
   "generated_from": "src/index.js (Worker) + articles/*.md",
   "updated": "2026-12-06",
-  "scanned_articles": 308,
-  "articles_with_faq": 129,
-  "total_questions": 586,
+  "scanned_articles": 309,
+  "articles_with_faq": 130,
+  "total_questions": 590,
   "items": [
     {
       "slug": "ai-cryptanalysis-how-anthropic-openai-found-weaknesses-possible-paths",
@@ -74,6 +74,30 @@
         {
           "question": "想持续迭代，工程上最该先建什么？",
           "answer": "评测集加上线监控的闭环。像管软件一样给大模型建多维评测（成功率、事实性、检索接地、拒答、提示注入抵抗等），上线后持续监控漂移，用重大变更事件触发复核，而不是固定频率。"
+        }
+      ]
+    },
+    {
+      "slug": "what-should-humans-learn-in-the-ai-era-how-to-learn",
+      "title": "AI 什么都会了，人还该学什么？——从元学习、知识论到人机互补，重写一份 AI 时代的学习清单",
+      "url": "https://bi-chao.com/articles/what-should-humans-learn-in-the-ai-era-how-to-learn",
+      "date": "2026-12-06",
+      "faqs": [
+        {
+          "question": "AI 时代还需要学基础知识吗？",
+          "answer": "需要，而且更需要。判断 AI 输出是否正确，前提是你有足够的领域基础。BCG 实验中，AI 在能力边界外让顾问正确率下降 19 个百分点，且错误答案看起来更有说服力，没有基础的人很难识破。"
+        },
+        {
+          "question": "用 AI 学习会让人变笨吗？",
+          "answer": "取决于用法。PNAS 实验中，直接给答案的 AI 让学生闭卷成绩下降 17%；只给提示的护栏版 AI 基本消除了负面影响。多项 2026 年研究显示，AI 在结构化引导下是认知放大器，在无引导使用下是认知替代品。"
+        },
+        {
+          "question": "什么是 AI 时代最重要的能力？",
+          "answer": "元认知——知道自己是否真的懂了。研究发现 AI 会放大元认知差异：元认知强的学习者借 AI 持续提升，元认知弱的学习者则倾向于认知外包。"
+        },
+        {
+          "question": "普通人怎么用 AI 学习才有效？",
+          "answer": "先自己尝试再问 AI；要求 AI 给提示而不是答案；定期在不用 AI 的情况下自测；让 AI 出题和挑错；对关键结论追溯原始来源。"
         }
       ]
     },
