@@ -12,12 +12,16 @@
 - Tutorials: https://bi-chao.com/tutorials/%E4%BB%80%E4%B9%88%E6%98%AF%E9%87%8F%E5%8C%96%E9%87%91%E8%9E%8D_%E4%BA%92%E5%8A%A8%E6%95%99%E7%A8%8B.html
 - Quant course: https://bi-chao.com/quant-course/index.html
 
-## Articles (310)
+## Articles (311)
 
 - [医疗 Agent 的「组件生态」能搬进银行吗？——借鉴 Sage-Med-Harness，论风控专用 harness 替代传统风控平台的可行性与路径](https://bi-chao.com/articles/sage-med-harness-bank-risk-control-harness-replace-platform-path)
   - Description: 风控专用 harness 能否替代银行原有风控平台？本文拆解 2026 年 12 月发布的 Sage-Med-Harness：上万组件的生态、准入审计卡、能力图谱、独立评估与版本化沉淀，结合银行风控与资产保全场景，给出六层架构、可行性判断与分四阶段的三年迁移路径。
   - Date: 2026-12-07
   - Tags: 银行风控, 资产保全, AI Agent, Harness, 模型风险管理, Sage-Med-Harness
+- [视频模型不再「编故事」，开始当渲染器了——拆解 340 余篇论文的生成式渲染综述：谁决定画面里发生什么？](https://bi-chao.com/articles/video-models-as-generative-renderers-survey)
+  - Description: 2026 年 12 月发布的 82 页综述《Video Models as Generative Renderers》梳理 340 余篇论文、对比 72 个系统，提出视频生成正从开放式内容发明转向忠实的条件渲染。本文拆解它的规格阶梯 T0–T3b、三大驱动领域、注入路径、评测与端到端路线之争，并给出对产业的判断。
+  - Date: 2026-12-07
+  - Tags: 视频生成, 生成式渲染, 世界模型, 综述解读, AI游戏, 具身智能
 - [AI 是怎么找到密码学弱点的？深度拆解 Anthropic 与 OpenAI 的联合声明，还原可能的技术路径](https://bi-chao.com/articles/ai-cryptanalysis-how-anthropic-openai-found-weaknesses-possible-paths)
   - Description: Anthropic 与 OpenAI 联合声明确认各自在测试未发布模型时发现了在用密码学的弱点。声明不讲方法，本文结合同一批模型已公开的 HAWK、AES、格密码成果，还原 AI 做密码分析的框架、人机分工、成本与验证方式，再推断这次弱点的可能技术路径。
   - Date: 2026-12-06

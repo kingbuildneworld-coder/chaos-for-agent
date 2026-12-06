@@ -1,9 +1,9 @@
 {
   "generated_from": "src/index.js (Worker) + articles/*.md",
   "updated": "2026-12-07",
-  "scanned_articles": 310,
-  "articles_with_faq": 131,
-  "total_questions": 594,
+  "scanned_articles": 311,
+  "articles_with_faq": 132,
+  "total_questions": 598,
   "items": [
     {
       "slug": "sage-med-harness-bank-risk-control-harness-replace-platform-path",
@@ -26,6 +26,30 @@
         {
           "question": "最大的风险是什么？",
           "answer": "一是错误被包装得更有说服力，二是外部文书带来的提示注入和数据泄露，三是组件供应链风险，四是 agent 自我迭代绕过变更审批。对策是证据链、最小权限、默认不准入，以及沙箱内修订加人工门控。"
+        }
+      ]
+    },
+    {
+      "slug": "video-models-as-generative-renderers-survey",
+      "title": "视频模型不再「编故事」，开始当渲染器了——拆解 340 余篇论文的生成式渲染综述：谁决定画面里发生什么？",
+      "url": "https://bi-chao.com/articles/video-models-as-generative-renderers-survey",
+      "date": "2026-12-07",
+      "faqs": [
+        {
+          "question": "什么是生成式渲染器？",
+          "answer": "指这样使用的视频模型：内容和事件由上游（提示词、参考素材、游戏引擎、模拟器等）事先确定，视频模型只负责忠实保留这些规格，并补全其余视觉细节。它对应传统图形学里的渲染环节。"
+        },
+        {
+          "question": "T3a 和 T3b 有什么区别？",
+          "answer": "两者都接收外部构造、逐帧对齐的结构。T3a 的结构在采样前已整体固定，例如一段做好的白模动画；T3b 的结构在生成过程中流式到达，例如游戏引擎实时推进的状态。区别与推理速度无关。"
+        },
+        {
+          "question": "端到端视频模型会被淘汰吗？",
+          "answer": "不会。综述认为在需要持久状态、物理正确和交互的任务上，目前的证据支持渲染器路线；但在角色一致即可的创意项目里，T1–T2 往往就够用。端到端路线能否回归，主要看代理构建成本这一条，目前仍未定论。"
+        },
+        {
+          "question": "这篇综述的资源在哪里看？",
+          "answer": "项目页 genrender-hub.github.io 提供交互式规格阶梯、演化路线图、72 个系统的对比矩阵和 347 篇可检索文献；GitHub 清单附 CSV/JSON 数据，并通过 issue 和 PR 持续更新。"
         }
       ]
     },

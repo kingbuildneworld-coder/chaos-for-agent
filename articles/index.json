@@ -16,6 +16,22 @@
     "schema_type": "Article"
   },
   {
+    "title": "视频模型不再「编故事」，开始当渲染器了——拆解 340 余篇论文的生成式渲染综述：谁决定画面里发生什么？",
+    "slug": "video-models-as-generative-renderers-survey",
+    "url": "/articles/video-models-as-generative-renderers-survey.md",
+    "description": "2026 年 12 月发布的 82 页综述《Video Models as Generative Renderers》梳理 340 余篇论文、对比 72 个系统，提出视频生成正从开放式内容发明转向忠实的条件渲染。本文拆解它的规格阶梯 T0–T3b、三大驱动领域、注入路径、评测与端到端路线之争，并给出对产业的判断。",
+    "date": "2026-12-07",
+    "tags": [
+      "视频生成",
+      "生成式渲染",
+      "世界模型",
+      "综述解读",
+      "AI游戏",
+      "具身智能"
+    ],
+    "schema_type": "Article"
+  },
+  {
     "title": "AI 是怎么找到密码学弱点的？深度拆解 Anthropic 与 OpenAI 的联合声明，还原可能的技术路径",
     "slug": "ai-cryptanalysis-how-anthropic-openai-found-weaknesses-possible-paths",
     "url": "/articles/ai-cryptanalysis-how-anthropic-openai-found-weaknesses-possible-paths.md",
