@@ -27,6 +27,20 @@
     <category term="银行AI治理"/>
   </entry>
   <entry>
+    <id>https://bi-chao.com/articles/overseas-ai-llm-bank-risk-models-how-to-deploy</id>
+    <title>国外能用大模型搭银行风控平台吗？全球监管口径、真实落地案例与持续迭代路线图</title>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/overseas-ai-llm-bank-risk-models-how-to-deploy" rel="alternate" type="text/html"/>
+    <summary>综述美、欧、英、新、港 2026 年最新监管口径：大模型能不能进银行风控？答案是能，但分两类治理——传统风控模型沿用模型风险管理框架，生成式与智能体 AI 走新的责任与生命周期框架。本文梳理各法域规则、汇丰摩根大通星展等真实落地案例，再给出从立项到持续迭代的八步落地路线图。</summary>
+    <category term="银行风控"/>
+    <category term="大模型"/>
+    <category term="AI治理"/>
+    <category term="模型风险管理"/>
+    <category term="生成式AI"/>
+    <category term="智能体AI"/>
+    <category term="监管科技"/>
+  </entry>
+  <entry>
     <id>https://bi-chao.com/articles/ai-era-university-qiantang-new-research-universities</id>
     <title>AI 时代的大学：知识不再稀缺之后，靠什么立足</title>
     <updated>2026-12-05T00:00:00Z</updated>

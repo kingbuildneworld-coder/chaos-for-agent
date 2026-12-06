@@ -17,6 +17,23 @@
     "schema_type": "Article"
   },
   {
+    "title": "国外能用大模型搭银行风控平台吗？全球监管口径、真实落地案例与持续迭代路线图",
+    "slug": "overseas-ai-llm-bank-risk-models-how-to-deploy",
+    "url": "/articles/overseas-ai-llm-bank-risk-models-how-to-deploy.md",
+    "description": "综述美、欧、英、新、港 2026 年最新监管口径：大模型能不能进银行风控？答案是能，但分两类治理——传统风控模型沿用模型风险管理框架，生成式与智能体 AI 走新的责任与生命周期框架。本文梳理各法域规则、汇丰摩根大通星展等真实落地案例，再给出从立项到持续迭代的八步落地路线图。",
+    "date": "2026-12-06",
+    "tags": [
+      "银行风控",
+      "大模型",
+      "AI治理",
+      "模型风险管理",
+      "生成式AI",
+      "智能体AI",
+      "监管科技"
+    ],
+    "schema_type": "Article"
+  },
+  {
     "title": "AI 时代的大学：知识不再稀缺之后，靠什么立足",
     "slug": "ai-era-university-qiantang-new-research-universities",
     "url": "/articles/ai-era-university-qiantang-new-research-universities.md",

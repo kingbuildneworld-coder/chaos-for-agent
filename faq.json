@@ -1,9 +1,9 @@
 {
   "generated_from": "src/index.js (Worker) + articles/*.md",
   "updated": "2026-12-06",
-  "scanned_articles": 306,
-  "articles_with_faq": 127,
-  "total_questions": 578,
+  "scanned_articles": 307,
+  "articles_with_faq": 128,
+  "total_questions": 582,
   "items": [
     {
       "slug": "ai-cryptanalysis-how-anthropic-openai-found-weaknesses-possible-paths",
@@ -26,6 +26,30 @@
         {
           "question": "这是不是说明后量子密码也不安全了？",
           "answer": "恰恰相反。NSA 和多位密码学家都强调，这些发现是加速迁移后量子密码的理由。即便是 11 月那批针对格密码的理论结果，在现实参数下也「慢到不实用」，不影响今天部署后量子标准的决定。"
+        }
+      ]
+    },
+    {
+      "slug": "overseas-ai-llm-bank-risk-models-how-to-deploy",
+      "title": "国外能用大模型搭银行风控平台吗？全球监管口径、真实落地案例与持续迭代路线图",
+      "url": "https://bi-chao.com/articles/overseas-ai-llm-bank-risk-models-how-to-deploy",
+      "date": "2026-12-06",
+      "faqs": [
+        {
+          "question": "国外监管禁止银行用大模型做风控吗？",
+          "answer": "没有。美、欧、英、新加坡、香港都不禁止，欧元区近九成重要银行已在用生成式 AI。监管做的是把治理分成两条线：传统模型走模型风险管理框架，生成式与智能体 AI 走新的 AI 治理框架。"
+        },
+        {
+          "question": "美国把生成式 AI 移出模型风险管理，是不是就不用管了？",
+          "answer": "不是。2026 年 4 月 SR 26-2 把生成式和智能体 AI 移出 MRM 范围，但要求银行用自有治理框架来管，并在 11 月发布了专门的检查框架（Bulletin 2026-54）。这是把责任交给银行，不是豁免。"
+        },
+        {
+          "question": "用大模型做信贷决策，合规上最大的硬约束是什么？",
+          "answer": "可解释性和「拒贷理由」。欧盟 AI 法案把对自然人的信用评分列为高风险，美国 Reg B 要求对每次拒贷给出具体理由。模型必须能对每个不利决定说清为什么。"
+        },
+        {
+          "question": "想持续迭代，工程上最该先建什么？",
+          "answer": "评测集加上线监控的闭环。像管软件一样给大模型建多维评测（成功率、事实性、检索接地、拒答、提示注入抵抗等），上线后持续监控漂移，用重大变更事件触发复核，而不是固定频率。"
         }
       ]
     },
