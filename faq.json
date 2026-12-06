@@ -1,9 +1,9 @@
 {
   "generated_from": "src/index.js (Worker) + articles/*.md",
   "updated": "2026-12-06",
-  "scanned_articles": 307,
-  "articles_with_faq": 128,
-  "total_questions": 582,
+  "scanned_articles": 308,
+  "articles_with_faq": 129,
+  "total_questions": 586,
   "items": [
     {
       "slug": "ai-cryptanalysis-how-anthropic-openai-found-weaknesses-possible-paths",
@@ -26,6 +26,30 @@
         {
           "question": "这是不是说明后量子密码也不安全了？",
           "answer": "恰恰相反。NSA 和多位密码学家都强调，这些发现是加速迁移后量子密码的理由。即便是 11 月那批针对格密码的理论结果，在现实参数下也「慢到不实用」，不影响今天部署后量子标准的决定。"
+        }
+      ]
+    },
+    {
+      "slug": "can-ai-fully-automate-bank-risk-model-building-estimation-updating",
+      "title": "给了基础数据，银行风控建模、参数估计和模型更新能全交给 AI 吗？——技术上已接近，监管上必须留人",
+      "url": "https://bi-chao.com/articles/can-ai-fully-automate-bank-risk-model-building-estimation-updating",
+      "date": "2026-12-06",
+      "faqs": [
+        {
+          "question": "参数估计这一步是不是最难自动化的？",
+          "answer": "恰恰相反。逻辑回归、梯度提升的参数估计和超参数搜索，AutoML 早已解决。真正难、也最决定模型质量的是上游的样本定义、数据口径和特征选择，以及下游的校准与独立验证。"
+        },
+        {
+          "question": "有没有银行已经让 AI 自动刷新风控模型？",
+          "answer": "有生产实证。2026 年 ACL 工业论文 ACRM 在一家大型金融科技机构生产环境运行 3 个月、6 个场景，自动完成 18 次信用模型刷新，其中 4 次仍需人类针对性输入。"
+        },
+        {
+          "question": "为什么不能让一个 AI 开发、另一个 AI 验证？",
+          "answer": "监管要求有效挑战来自有足够独立性的人。两个 AI 可能共享相似的训练偏差与盲点，难以视为独立；而且验证结论需要有人对外承担解释和责任。"
+        },
+        {
+          "question": "AI 自动更新模型，监管最担心什么？",
+          "answer": "悄悄漂移。英国 PRA 要求对动态模型的累积重大变更做平行结果分析；欧洲央行要求排序或分布显著变化即视为重大变更，且不得把重大变更拆成多个小变更来规避审批。"
         }
       ]
     },

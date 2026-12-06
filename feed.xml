@@ -27,6 +27,20 @@
     <category term="银行AI治理"/>
   </entry>
   <entry>
+    <id>https://bi-chao.com/articles/can-ai-fully-automate-bank-risk-model-building-estimation-updating</id>
+    <title>给了基础数据，银行风控建模、参数估计和模型更新能全交给 AI 吗？——技术上已接近，监管上必须留人</title>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/can-ai-fully-automate-bank-risk-model-building-estimation-updating" rel="alternate" type="text/html"/>
+    <summary>银行风控模型的建模、参数估计和模型更新能否在给定基础数据后全交给 AI？本文拆解三个环节各自能自动化到什么程度，引用 ACRM 多智能体自动刷新信用模型的生产实证，以及 PRA、ECB、FSB、美国 SR 26-2 对自动更新与独立验证的要求，结论是执行可以高度自动化，但开发、验证、审批三权必须分立并留人。</summary>
+    <category term="银行风控"/>
+    <category term="模型风险管理"/>
+    <category term="信用风险模型"/>
+    <category term="智能体AI"/>
+    <category term="参数估计"/>
+    <category term="模型验证"/>
+    <category term="AI治理"/>
+  </entry>
+  <entry>
     <id>https://bi-chao.com/articles/overseas-ai-llm-bank-risk-models-how-to-deploy</id>
     <title>国外能用大模型搭银行风控平台吗？全球监管口径、真实落地案例与持续迭代路线图</title>
     <updated>2026-12-06T00:00:00Z</updated>
