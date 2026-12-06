@@ -1,10 +1,34 @@
 {
   "generated_from": "src/index.js (Worker) + articles/*.md",
-  "updated": "2026-12-06",
-  "scanned_articles": 309,
-  "articles_with_faq": 130,
-  "total_questions": 590,
+  "updated": "2026-12-07",
+  "scanned_articles": 310,
+  "articles_with_faq": 131,
+  "total_questions": 594,
   "items": [
+    {
+      "slug": "sage-med-harness-bank-risk-control-harness-replace-platform-path",
+      "title": "医疗 Agent 的「组件生态」能搬进银行吗？——借鉴 Sage-Med-Harness，论风控专用 harness 替代传统风控平台的可行性与路径",
+      "url": "https://bi-chao.com/articles/sage-med-harness-bank-risk-control-harness-replace-platform-path",
+      "date": "2026-12-07",
+      "faqs": [
+        {
+          "question": "Sage-Med-Harness 是什么？",
+          "answer": "这是 2026 年 12 月 1 日发布在 arXiv 上的开源框架（2612.02356v1）。它把 10,857 个医学组件标准化并审计，用关系图谱按任务即时组装医疗 agent，再经独立评估器门控，通过验证的配置入库复用。"
+        },
+        {
+          "question": "风控 harness 能直接替换原有风控平台吗？",
+          "answer": "不建议。实时审批、反欺诈要求毫秒级响应、确定性和可复现；资本计量模型的重大变更还需要监管批准。更稳妥的做法是先在资产保全、贷后排查等场景旁路试点，再逐步接管流程编排层，原决策引擎作为受控组件保留。"
+        },
+        {
+          "question": "为什么先从资产保全切入？",
+          "answer": "资产保全以文书准备、财产线索汇总和清收策略为主，实时性要求低，结果可以用回收率、回收周期等指标量化，而且全部输出都能先经人工复核，试错成本最低。"
+        },
+        {
+          "question": "最大的风险是什么？",
+          "answer": "一是错误被包装得更有说服力，二是外部文书带来的提示注入和数据泄露，三是组件供应链风险，四是 agent 自我迭代绕过变更审批。对策是证据链、最小权限、默认不准入，以及沙箱内修订加人工门控。"
+        }
+      ]
+    },
     {
       "slug": "ai-cryptanalysis-how-anthropic-openai-found-weaknesses-possible-paths",
       "title": "AI 是怎么找到密码学弱点的？深度拆解 Anthropic 与 OpenAI 的联合声明，还原可能的技术路径",

@@ -8,7 +8,7 @@
   },
   "content": {
     "format": "Markdown with YAML front matter",
-    "total_articles": 309,
+    "total_articles": 310,
     "update_frequency": "weekly",
     "primary_language": "zh-CN",
     "topics": [
@@ -51,6 +51,20 @@
     "robots_txt": "https://bi-chao.com/robots.txt"
   },
   "articles": [
+    {
+      "slug": "sage-med-harness-bank-risk-control-harness-replace-platform-path",
+      "title": "医疗 Agent 的「组件生态」能搬进银行吗？——借鉴 Sage-Med-Harness，论风控专用 harness 替代传统风控平台的可行性与路径",
+      "date": "2026-12-07",
+      "description": "风控专用 harness 能否替代银行原有风控平台？本文拆解 2026 年 12 月发布的 Sage-Med-Harness：上万组件的生态、准入审计卡、能力图谱、独立评估与版本化沉淀，结合银行风控与资产保全场景，给出六层架构、可行性判断与分四阶段的三年迁移路径。",
+      "tags": [
+        "银行风控",
+        "资产保全",
+        "AI Agent",
+        "Harness",
+        "模型风险管理",
+        "Sage-Med-Harness"
+      ]
+    },
     {
       "slug": "ai-cryptanalysis-how-anthropic-openai-found-weaknesses-possible-paths",
       "title": "AI 是怎么找到密码学弱点的？深度拆解 Anthropic 与 OpenAI 的联合声明，还原可能的技术路径",
@@ -5038,7 +5052,7 @@
     }
   ],
   "license": "CC BY-NC-ND 4.0",
-  "last_updated": "2026-12-06",
+  "last_updated": "2026-12-07",
   "version": "1.1",
-  "total_articles": 309
+  "total_articles": 310
 }
