@@ -12,8 +12,12 @@
 - Tutorials: https://bi-chao.com/tutorials/%E4%BB%80%E4%B9%88%E6%98%AF%E9%87%8F%E5%8C%96%E9%87%91%E8%9E%8D_%E4%BA%92%E5%8A%A8%E6%95%99%E7%A8%8B.html
 - Quant course: https://bi-chao.com/quant-course/index.html
 
-## Articles (312)
+## Articles (313)
 
+- [用文件夹代替编排框架：深度拆解 icm-architect——8.7k 星的 Agent Skill 如何把「目录结构」变成智能体架构](https://bi-chao.com/articles/icm-architect-folder-structure-as-agent-architecture)
+  - Description: icm-architect 是一个开源 Agent Skill，能把任意流程设计成 ICM 工作区，或把现有文件夹重构成 ICM 工作区：编号文件夹承担顺序，层级承担上下文范围，Markdown 承载状态。本文拆解它的十条不变量、三种原语、五种形态、构建与重构两种模式、走查测试和脚本，核对背后论文的证据强弱，并讨论它适合与不适合的场景。
+  - Date: 2026-12-08
+  - Tags: 智能体架构, 上下文工程, Agent Skills, ICM, 工作流编排, 开源项目
 - [纳德拉《智能的两条前沿》深读：银行风控不缺最强的模型，缺的是自己的「成本-结果前沿」](https://bi-chao.com/articles/nadella-two-frontiers-of-intelligence-bank-risk-control)
   - Description: 微软 CEO 纳德拉 2026 年 12 月 6 日发表长文《The Two Frontiers of Intelligence》，提出「任务值多少智能就用多少」的成本-结果前沿。本文拆解其论点、案例与疑点，并落到银行风控：分层路由、以业务结果为准的评测、模型可替换与监管变更管理的张力，以及一份分五步的落地路径。
   - Date: 2026-12-07

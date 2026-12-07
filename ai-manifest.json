@@ -8,7 +8,7 @@
   },
   "content": {
     "format": "Markdown with YAML front matter",
-    "total_articles": 312,
+    "total_articles": 313,
     "update_frequency": "weekly",
     "primary_language": "zh-CN",
     "topics": [
@@ -51,6 +51,20 @@
     "robots_txt": "https://bi-chao.com/robots.txt"
   },
   "articles": [
+    {
+      "slug": "icm-architect-folder-structure-as-agent-architecture",
+      "title": "用文件夹代替编排框架：深度拆解 icm-architect——8.7k 星的 Agent Skill 如何把「目录结构」变成智能体架构",
+      "date": "2026-12-08",
+      "description": "icm-architect 是一个开源 Agent Skill，能把任意流程设计成 ICM 工作区，或把现有文件夹重构成 ICM 工作区：编号文件夹承担顺序，层级承担上下文范围，Markdown 承载状态。本文拆解它的十条不变量、三种原语、五种形态、构建与重构两种模式、走查测试和脚本，核对背后论文的证据强弱，并讨论它适合与不适合的场景。",
+      "tags": [
+        "智能体架构",
+        "上下文工程",
+        "Agent Skills",
+        "ICM",
+        "工作流编排",
+        "开源项目"
+      ]
+    },
     {
       "slug": "nadella-two-frontiers-of-intelligence-bank-risk-control",
       "title": "纳德拉《智能的两条前沿》深读：银行风控不缺最强的模型，缺的是自己的「成本-结果前沿」",
@@ -5081,7 +5095,7 @@
     }
   ],
   "license": "CC BY-NC-ND 4.0",
-  "last_updated": "2026-12-07",
+  "last_updated": "2026-12-08",
   "version": "1.1",
-  "total_articles": 312
+  "total_articles": 313
 }
