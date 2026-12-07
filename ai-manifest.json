@@ -8,7 +8,7 @@
   },
   "content": {
     "format": "Markdown with YAML front matter",
-    "total_articles": 311,
+    "total_articles": 312,
     "update_frequency": "weekly",
     "primary_language": "zh-CN",
     "topics": [
@@ -51,6 +51,21 @@
     "robots_txt": "https://bi-chao.com/robots.txt"
   },
   "articles": [
+    {
+      "slug": "nadella-two-frontiers-of-intelligence-bank-risk-control",
+      "title": "纳德拉《智能的两条前沿》深读：银行风控不缺最强的模型，缺的是自己的「成本-结果前沿」",
+      "date": "2026-12-07",
+      "description": "微软 CEO 纳德拉 2026 年 12 月 6 日发表长文《The Two Frontiers of Intelligence》，提出「任务值多少智能就用多少」的成本-结果前沿。本文拆解其论点、案例与疑点，并落到银行风控：分层路由、以业务结果为准的评测、模型可替换与监管变更管理的张力，以及一份分五步的落地路径。",
+      "tags": [
+        "银行风控",
+        "企业AI战略",
+        "模型路由",
+        "AI评测",
+        "模型风险管理",
+        "微软",
+        "纳德拉"
+      ]
+    },
     {
       "slug": "sage-med-harness-bank-risk-control-harness-replace-platform-path",
       "title": "医疗 Agent 的「组件生态」能搬进银行吗？——借鉴 Sage-Med-Harness，论风控专用 harness 替代传统风控平台的可行性与路径",
@@ -5068,5 +5083,5 @@
   "license": "CC BY-NC-ND 4.0",
   "last_updated": "2026-12-07",
   "version": "1.1",
-  "total_articles": 311
+  "total_articles": 312
 }

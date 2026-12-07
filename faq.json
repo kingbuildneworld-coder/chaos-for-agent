@@ -1,10 +1,34 @@
 {
   "generated_from": "src/index.js (Worker) + articles/*.md",
   "updated": "2026-12-07",
-  "scanned_articles": 311,
-  "articles_with_faq": 132,
-  "total_questions": 598,
+  "scanned_articles": 312,
+  "articles_with_faq": 133,
+  "total_questions": 602,
   "items": [
+    {
+      "slug": "nadella-two-frontiers-of-intelligence-bank-risk-control",
+      "title": "纳德拉《智能的两条前沿》深读：银行风控不缺最强的模型，缺的是自己的「成本-结果前沿」",
+      "url": "https://bi-chao.com/articles/nadella-two-frontiers-of-intelligence-bank-risk-control",
+      "date": "2026-12-07",
+      "faqs": [
+        {
+          "question": "《The Two Frontiers of Intelligence》是微软的官方报告吗？",
+          "answer": "不是。它是微软董事长兼 CEO 纳德拉 2026 年 12 月 6 日在个人博客 sn scratchpad、X 和 LinkedIn 发表的署名长文，提出「构建智能」与「用智能构建」两条前沿，重点讨论后者，即成本-结果前沿。"
+        },
+        {
+          "question": "什么是成本-结果前沿？",
+          "answer": "指在给定结果下把成本降到最低、在给定成本下把结果做到最好的边界。纳德拉借用斯蒂格勒的信息经济学，主张给每个任务匹配合适水平的智能，而不是处处用最强模型。"
+        },
+        {
+          "question": "银行风控应该全面换成大模型吗？",
+          "answer": "不应该。规则引擎、评分卡和决策模型在标准化案件上更便宜、更可解释，也更稳定。大模型适合投入到结果分化大、利害高的灰区案件，以及授信报告、告警调查、贷后排查等非结构化信息密集的环节，并保留人工审批。"
+        },
+        {
+          "question": "频繁换模型和监管要求冲突吗？",
+          "answer": "有张力，但可以化解。按决策影响分级治理：直接影响授信、定价、资本的组件替换视为重大变更，走独立验证；辅助环节在预先登记的评测集上达标并留有平行运行记录后可以替换。自动化的评测流水线本身就是验证证据。"
+        }
+      ]
+    },
     {
       "slug": "sage-med-harness-bank-risk-control-harness-replace-platform-path",
       "title": "医疗 Agent 的「组件生态」能搬进银行吗？——借鉴 Sage-Med-Harness，论风控专用 harness 替代传统风控平台的可行性与路径",
