@@ -1,10 +1,34 @@
 {
   "generated_from": "src/index.js (Worker) + articles/*.md",
   "updated": "2026-12-08",
-  "scanned_articles": 313,
-  "articles_with_faq": 134,
-  "total_questions": 606,
+  "scanned_articles": 314,
+  "articles_with_faq": 135,
+  "total_questions": 610,
   "items": [
+    {
+      "slug": "finance-last-exam-v1-technical-report-deep-dive",
+      "title": "Finance Last Exam v1.0 技术报告深读：最强 Agent 只拿 38.3 分，金融 AI 的瓶颈不是算力，而是「判断」与「一票否决」",
+      "url": "https://bi-chao.com/articles/finance-last-exam-v1-technical-report-deep-dive",
+      "date": "2026-12-08",
+      "faqs": [
+        {
+          "question": "Finance Last Exam 和普通金融问答基准有什么区别？",
+          "answer": "它考的是能交给 MD 或投委会审阅的完整交付物，比如联动的 Excel 模型、备忘录和演示文稿，而不是问答。任务在最多 587 个文件的「污染」数据室里离线完成，并设有 89 道红线一票否决。"
+        },
+        {
+          "question": "为什么最强模型只有 38.3 分？",
+          "answer": "38.3 分是 Claude Opus 5.5 在简短指令下的门控得分。不计红线时它有 59.4 分，但只要有一位评委发现任何一道红线失败，比如粘贴静态数字、三表不平或用错数据源，这位评委对这次运行就给零分。8 个模型都因此掉了 19.8 到 24.8 分。"
+        },
+        {
+          "question": "MiniMax 自己出题又评测自家模型，结果可信吗？",
+          "answer": "报告用 Anthropic、OpenAI、Google 三家模型组成陪审团，没有 MiniMax 模型当评委，并承诺评测集不进入内部训练。但完整任务包不公开，评测由出题方运行，评分标准也在被评测模型上迭代过，所以 M4 的相对排名尤其需要第三方复现。"
+        },
+        {
+          "question": "这对银行用 AI Agent 有什么启示？",
+          "answer": "笔者认为有三点最直接：先定义一票否决的红线，再看平均分；把信息源优先级写成 Agent 的固定规则；在多轮更新和情景切换环节保留人工复核。报告里多步任务第二阶段的大面积清零说明，这类场景是当前 Agent 最脆弱的地方。"
+        }
+      ]
+    },
     {
       "slug": "icm-architect-folder-structure-as-agent-architecture",
       "title": "用文件夹代替编排框架：深度拆解 icm-architect——8.7k 星的 Agent Skill 如何把「目录结构」变成智能体架构",

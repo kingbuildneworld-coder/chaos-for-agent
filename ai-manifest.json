@@ -8,7 +8,7 @@
   },
   "content": {
     "format": "Markdown with YAML front matter",
-    "total_articles": 313,
+    "total_articles": 314,
     "update_frequency": "weekly",
     "primary_language": "zh-CN",
     "topics": [
@@ -51,6 +51,20 @@
     "robots_txt": "https://bi-chao.com/robots.txt"
   },
   "articles": [
+    {
+      "slug": "finance-last-exam-v1-technical-report-deep-dive",
+      "title": "Finance Last Exam v1.0 技术报告深读：最强 Agent 只拿 38.3 分，金融 AI 的瓶颈不是算力，而是「判断」与「一票否决」",
+      "date": "2026-12-08",
+      "description": "MiniMax 联合约 40 位资深从业者发布 Finance Last Exam v1.0：28 个长周期金融任务，1,346 项原子检查，其中 89 道红线门槛。在 MD 式简短指令下，8 个前沿模型无一达到 40 分。本文拆解它的任务设计、双轨评分和陪审团评审方法，梳理五类失败机制，评估证据强弱和利益冲突，并讨论对银行风控的启示。",
+      "tags": [
+        "金融AI",
+        "Agent评测",
+        "基准测试",
+        "MiniMax",
+        "风险管理",
+        "大模型"
+      ]
+    },
     {
       "slug": "icm-architect-folder-structure-as-agent-architecture",
       "title": "用文件夹代替编排框架：深度拆解 icm-architect——8.7k 星的 Agent Skill 如何把「目录结构」变成智能体架构",
@@ -5097,5 +5111,5 @@
   "license": "CC BY-NC-ND 4.0",
   "last_updated": "2026-12-08",
   "version": "1.1",
-  "total_articles": 313
+  "total_articles": 314
 }
