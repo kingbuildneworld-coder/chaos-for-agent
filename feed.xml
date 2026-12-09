@@ -3,7 +3,7 @@
   <id>https://bi-chao.com/</id>
   <title>chaos-for-agent — Chao Pih 的知识库</title>
   <subtitle>Agent-First 内容写作、AI大模型、银行业数字化转型深度文章</subtitle>
-  <updated>2026-12-08T00:00:00Z</updated>
+  <updated>2026-12-09T00:00:00Z</updated>
   <link href="https://bi-chao.com/" rel="alternate" type="text/html"/>
   <link href="https://bi-chao.com/feed.xml" rel="self" type="application/atom+xml"/>
   <author>
@@ -12,6 +12,19 @@
   <generator uri="https://bi-chao.com/">chaos-for-agent</generator>
   <rights>CC BY-NC-ND 4.0</rights>
 
+  <entry>
+    <id>https://bi-chao.com/articles/hf-training-agents-course-bank-risk-control</id>
+    <title>银行风控要不要自己训练 Agent？读 Hugging Face《Training Agents》课程：SFT 提分 0.24，但纠错能力下降了</title>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/hf-training-agents-course-bank-risk-control" rel="alternate" type="text/html"/>
+    <summary>Hugging Face 推出《Training Agents》课程，讲解如何用 SFT、蒸馏和强化学习把小模型训练成 Agent。本文通读已发布的第 0 至 2 单元：SFT 让 1.7B 模型得分从 0.480 升到 0.719，但出错后的修复率下降，通用数学能力也降了 4.2 分。结合这些实测数据，本文讨论银行风控场景何时值得自训小模型，以及怎么评测。</summary>
+    <category term="Agent训练"/>
+    <category term="后训练"/>
+    <category term="SFT"/>
+    <category term="银行风控"/>
+    <category term="模型风险管理"/>
+    <category term="Hugging Face"/>
+  </entry>
   <entry>
     <id>https://bi-chao.com/articles/finance-last-exam-v1-technical-report-deep-dive</id>
     <title>Finance Last Exam v1.0 技术报告深读：最强 Agent 只拿 38.3 分，金融 AI 的瓶颈不是算力，而是「判断」与「一票否决」</title>

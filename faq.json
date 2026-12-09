@@ -1,10 +1,34 @@
 {
   "generated_from": "src/index.js (Worker) + articles/*.md",
-  "updated": "2026-12-08",
-  "scanned_articles": 314,
-  "articles_with_faq": 135,
-  "total_questions": 610,
+  "updated": "2026-12-09",
+  "scanned_articles": 315,
+  "articles_with_faq": 136,
+  "total_questions": 614,
   "items": [
+    {
+      "slug": "hf-training-agents-course-bank-risk-control",
+      "title": "银行风控要不要自己训练 Agent？读 Hugging Face《Training Agents》课程：SFT 提分 0.24，但纠错能力下降了",
+      "url": "https://bi-chao.com/articles/hf-training-agents-course-bank-risk-control",
+      "date": "2026-12-09",
+      "faqs": [
+        {
+          "question": "银行风控什么时候值得自己训练 Agent 模型？",
+          "answer": "按课程的标准，三种情况值得考虑：数据不能离开本地、调用量大到按 token 计费成本过高、任务足够窄。笔者认为风控里还应加一条：结果可以用历史复核结论或规则核验，否则很难造出可靠的训练数据，也很难验证效果。"
+        },
+        {
+          "question": "SFT 训练 Agent 的效果有多大？",
+          "answer": "在课程实验里，用 1,380 条 Qwen3-32B 的成功轨迹训练 Qwen3-1.7B，编程题得分从 0.480 升到 0.719，提升 0.239，95% 区间为 [+0.194, +0.283]，补上了与老师模型约 60% 的差距。"
+        },
+        {
+          "question": "SFT 有什么副作用？",
+          "answer": "课程测到两个：一是出错后的恢复率从 25.7% 至 32.6% 降到 13.2% 至 22.2%，因为训练轨迹里只有 4.7% 出现过报错；二是在没训练过的 GSM8K 数学题上下降 0.042，区间完全在 0 以下。"
+        },
+        {
+          "question": "怎么判断训练后的 Agent 真的变好了？",
+          "answer": "在同一套运行框架、同一批任务里与基座模型配对比较，每个任务多次运行，用 bootstrap 求差异的 95% 区间，区间全部在 0 以上才算显著。课程实测，两次独立评测相差 0.05 以内都可能只是噪声。"
+        }
+      ]
+    },
     {
       "slug": "finance-last-exam-v1-technical-report-deep-dive",
       "title": "Finance Last Exam v1.0 技术报告深读：最强 Agent 只拿 38.3 分，金融 AI 的瓶颈不是算力，而是「判断」与「一票否决」",

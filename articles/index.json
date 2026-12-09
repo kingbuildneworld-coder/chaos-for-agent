@@ -1,5 +1,21 @@
 [
   {
+    "title": "银行风控要不要自己训练 Agent？读 Hugging Face《Training Agents》课程：SFT 提分 0.24，但纠错能力下降了",
+    "slug": "hf-training-agents-course-bank-risk-control",
+    "url": "/articles/hf-training-agents-course-bank-risk-control.md",
+    "description": "Hugging Face 推出《Training Agents》课程，讲解如何用 SFT、蒸馏和强化学习把小模型训练成 Agent。本文通读已发布的第 0 至 2 单元：SFT 让 1.7B 模型得分从 0.480 升到 0.719，但出错后的修复率下降，通用数学能力也降了 4.2 分。结合这些实测数据，本文讨论银行风控场景何时值得自训小模型，以及怎么评测。",
+    "date": "2026-12-09",
+    "tags": [
+      "Agent训练",
+      "后训练",
+      "SFT",
+      "银行风控",
+      "模型风险管理",
+      "Hugging Face"
+    ],
+    "schema_type": "Article"
+  },
+  {
     "title": "Finance Last Exam v1.0 技术报告深读：最强 Agent 只拿 38.3 分，金融 AI 的瓶颈不是算力，而是「判断」与「一票否决」",
     "slug": "finance-last-exam-v1-technical-report-deep-dive",
     "url": "/articles/finance-last-exam-v1-technical-report-deep-dive.md",
