@@ -8,7 +8,7 @@
   },
   "content": {
     "format": "Markdown with YAML front matter",
-    "total_articles": 315,
+    "total_articles": 317,
     "update_frequency": "weekly",
     "primary_language": "zh-CN",
     "topics": [
@@ -91,6 +91,21 @@
         "ICM",
         "工作流编排",
         "开源项目"
+      ]
+    },
+    {
+      "slug": "pbqp-rumor-complexity-bank-crypto-risk",
+      "title": "P=BQP 传言核查",
+      "date": "2026-12-08",
+      "description": "2026 年 12 月 4 日 Shkreli 爆料称 OpenAI 已证明 P=BQP 并秘报情报部门，次日遭 OpenAI 研究人员公开否认；7 日爆料方改口，称成果来自一名 OpenAI 关联但非雇员的数学家，至今无证明文本公开。本文梳理 P、BPP、BQP 层级关系，区分已查证事实、单方自述与媒体演绎：传统公钥承压，LWE、格与哈希等后量子方案不直接失守，并附银行三层处置风控清单。",
+      "tags": [
+        "P=BQP",
+        "复杂度理论",
+        "后量子密码",
+        "AI密码风险",
+        "银行风险管理",
+        "密码敏捷",
+        "AI治理"
       ]
     },
     {
@@ -194,6 +209,21 @@
         "学习科学",
         "人机协作",
         "认知卸载"
+      ]
+    },
+    {
+      "slug": "agent-identity-audit-trail-bank-governance",
+      "title": "智能体问责先留痕",
+      "date": "2026-12-05",
+      "description": "智能体进入银行风控、营销、客服与运营后，问责前提是身份、授权与决策留痕可被独立重建。本文对照金融监管总局AI指导意见的留痕、人工复核与定期审计要求，结合NIST智能体身份授权标准方向、一份IETF治理验证草案与一篇多智能体审计架构预印本，区分现行监管要求与前瞻提案，梳理身份台账、证据链字段、三道线RACI问责、第三方智能体外包风控等银行落地清单。",
+      "tags": [
+        "智能体",
+        "AI治理",
+        "模型风险",
+        "审计留痕",
+        "身份与授权",
+        "风险管理",
+        "银行数字化转型"
       ]
     },
     {
@@ -5125,5 +5155,5 @@
   "license": "CC BY-NC-ND 4.0",
   "last_updated": "2026-12-09",
   "version": "1.1",
-  "total_articles": 315
+  "total_articles": 317
 }

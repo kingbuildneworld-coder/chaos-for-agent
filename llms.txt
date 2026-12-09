@@ -12,7 +12,7 @@
 - Tutorials: https://bi-chao.com/tutorials/%E4%BB%80%E4%B9%88%E6%98%AF%E9%87%8F%E5%8C%96%E9%87%91%E8%9E%8D_%E4%BA%92%E5%8A%A8%E6%95%99%E7%A8%8B.html
 - Quant course: https://bi-chao.com/quant-course/index.html
 
-## Articles (315)
+## Articles (317)
 
 - [银行风控要不要自己训练 Agent？读 Hugging Face《Training Agents》课程：SFT 提分 0.24，但纠错能力下降了](https://bi-chao.com/articles/hf-training-agents-course-bank-risk-control)
   - Description: Hugging Face 推出《Training Agents》课程，讲解如何用 SFT、蒸馏和强化学习把小模型训练成 Agent。本文通读已发布的第 0 至 2 单元：SFT 让 1.7B 模型得分从 0.480 升到 0.719，但出错后的修复率下降，通用数学能力也降了 4.2 分。结合这些实测数据，本文讨论银行风控场景何时值得自训小模型，以及怎么评测。
@@ -26,6 +26,10 @@
   - Description: icm-architect 是一个开源 Agent Skill，能把任意流程设计成 ICM 工作区，或把现有文件夹重构成 ICM 工作区：编号文件夹承担顺序，层级承担上下文范围，Markdown 承载状态。本文拆解它的十条不变量、三种原语、五种形态、构建与重构两种模式、走查测试和脚本，核对背后论文的证据强弱，并讨论它适合与不适合的场景。
   - Date: 2026-12-08
   - Tags: 智能体架构, 上下文工程, Agent Skills, ICM, 工作流编排, 开源项目
+- [P=BQP 传言核查](https://bi-chao.com/articles/pbqp-rumor-complexity-bank-crypto-risk)
+  - Description: 2026 年 12 月 4 日 Shkreli 爆料称 OpenAI 已证明 P=BQP 并秘报情报部门，次日遭 OpenAI 研究人员公开否认；7 日爆料方改口，称成果来自一名 OpenAI 关联但非雇员的数学家，至今无证明文本公开。本文梳理 P、BPP、BQP 层级关系，区分已查证事实、单方自述与媒体演绎：传统公钥承压，LWE、格与哈希等后量子方案不直接失守，并附银行三层处置风控清单。
+  - Date: 2026-12-08
+  - Tags: P=BQP, 复杂度理论, 后量子密码, AI密码风险, 银行风险管理, 密码敏捷, AI治理
 - [纳德拉《智能的两条前沿》深读：银行风控不缺最强的模型，缺的是自己的「成本-结果前沿」](https://bi-chao.com/articles/nadella-two-frontiers-of-intelligence-bank-risk-control)
   - Description: 微软 CEO 纳德拉 2026 年 12 月 6 日发表长文《The Two Frontiers of Intelligence》，提出「任务值多少智能就用多少」的成本-结果前沿。本文拆解其论点、案例与疑点，并落到银行风控：分层路由、以业务结果为准的评测、模型可替换与监管变更管理的张力，以及一份分五步的落地路径。
   - Date: 2026-12-07
@@ -54,6 +58,10 @@
   - Description: AI 时代人类该学什么、怎么学？本文从元认知与元学习、知识论、人类学习科学与学徒制、人机互补四个角度，结合 PNAS 高中数学实验、BCG「锯齿前沿」实验与 2026 年多项认知卸载研究，给出一份分层学习清单和七条可执行的学习方法。
   - Date: 2026-12-06
   - Tags: AI与教育, 元学习, 元认知, 知识论, 学习科学, 人机协作, 认知卸载
+- [智能体问责先留痕](https://bi-chao.com/articles/agent-identity-audit-trail-bank-governance)
+  - Description: 智能体进入银行风控、营销、客服与运营后，问责前提是身份、授权与决策留痕可被独立重建。本文对照金融监管总局AI指导意见的留痕、人工复核与定期审计要求，结合NIST智能体身份授权标准方向、一份IETF治理验证草案与一篇多智能体审计架构预印本，区分现行监管要求与前瞻提案，梳理身份台账、证据链字段、三道线RACI问责、第三方智能体外包风控等银行落地清单。
+  - Date: 2026-12-05
+  - Tags: 智能体, AI治理, 模型风险, 审计留痕, 身份与授权, 风险管理, 银行数字化转型
 - [AI 时代的大学：知识不再稀缺之后，靠什么立足](https://bi-chao.com/articles/ai-era-university-qiantang-new-research-universities)
   - Description: 以钱塘大学（暂名）筹建为切口，对照国内 11 所新型研究型大学与荷兰、丹麦、英国、德国、美国的高校改革，回答一个问题：当答案变得廉价，大学还剩下什么不可替代。钱塘大学仍处筹办阶段、400 亿元为十年捐赠承诺；AI 时代大学的价值正从知识搬运转向提出问题、在真实场景训练判断与提供可验证的学术信用。
   - Date: 2026-12-05
@@ -1276,12 +1284,12 @@
   - Tags: 数字人民币, 智能经济, 数字货币, 智能合约, 跨境支付, mBridge, CIPS, 金融基础设施, 货币数字化, 普惠金融
 
 ## Topics (top 10)
-- AI治理: 75 articles → https://bi-chao.com/tags/AI%E6%B2%BB%E7%90%86
-- 智能体: 75 articles → https://bi-chao.com/tags/%E6%99%BA%E8%83%BD%E4%BD%93
+- AI治理: 77 articles → https://bi-chao.com/tags/AI%E6%B2%BB%E7%90%86
+- 智能体: 76 articles → https://bi-chao.com/tags/%E6%99%BA%E8%83%BD%E4%BD%93
 - 金融科技: 61 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%A7%91%E6%8A%80
 - 银行AI: 45 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8CAI
 - 大模型: 44 articles → https://bi-chao.com/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B
-- 风险管理: 37 articles → https://bi-chao.com/tags/%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
+- 风险管理: 38 articles → https://bi-chao.com/tags/%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
 - 模型风险管理: 29 articles → https://bi-chao.com/tags/%E6%A8%A1%E5%9E%8B%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
 - 银行风控: 25 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8C%E9%A3%8E%E6%8E%A7
 - AI安全: 24 articles → https://bi-chao.com/tags/AI%E5%AE%89%E5%85%A8
