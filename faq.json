@@ -1,9 +1,9 @@
 {
   "generated_from": "src/index.js (Worker) + articles/*.md",
   "updated": "2026-12-09",
-  "scanned_articles": 317,
-  "articles_with_faq": 136,
-  "total_questions": 614,
+  "scanned_articles": 318,
+  "articles_with_faq": 137,
+  "total_questions": 618,
   "items": [
     {
       "slug": "hf-training-agents-course-bank-risk-control",
@@ -26,6 +26,30 @@
         {
           "question": "怎么判断训练后的 Agent 真的变好了？",
           "answer": "在同一套运行框架、同一批任务里与基座模型配对比较，每个任务多次运行，用 bootstrap 求差异的 95% 区间，区间全部在 0 以上才算显著。课程实测，两次独立评测相差 0.05 以内都可能只是噪声。"
+        }
+      ]
+    },
+    {
+      "slug": "unhobbling-agent-harnesses-bank-risk-control",
+      "title": "Anthropic《Unhobbling agent harnesses》深读：模型变强以后，银行风控 Agent 该拆掉哪些「护栏」、必须留下哪些",
+      "url": "https://bi-chao.com/articles/unhobbling-agent-harnesses-bank-risk-control",
+      "date": "2026-12-09",
+      "faqs": [
+        {
+          "question": "什么是 Agent 运行框架的「反模式」？",
+          "answer": "指那些原本为弥补旧模型短板而加入、但对新模型不再有帮助的结构，比如重复核验指令、逐步审查、强制委派、过小的 token 预算和 IMPORTANT 式强调词。Anthropic 的自测显示，这些结构单项让成本上升 11% 至 89%，准确率没有提高。"
+        },
+        {
+          "question": "银行风控 Agent 能直接照搬「少加结构」的建议吗？",
+          "answer": "不能完全照搬。笔者认为要区分能力补丁和制度边界：前者可以随模型升级复评、删除；审批权限、双人复核、执行边界的窄工具、硬性限额和留痕属于制度要求，必须保留。原文的指南本身也写明要保留必需的审批和执行边界的窄工具。"
+        },
+        {
+          "question": "为什么 token 预算太小会有问题？",
+          "answer": "在 Anthropic 的实验里，12 张工单一个班次给 6,000 token 并显示倒计时，模型虽然没被强制，却提前收工，后五张工单只解决了 41%；预算为 40,000 token 时是 100%。在风控里，这可能变成后段客户被静默遗漏。"
+        },
+        {
+          "question": "Anthropic 给了什么工具来查这些问题？",
+          "answer": "claude-api skill 里的 prompt-audit 和 harness-audit 两个命令，分别审查提示和运行框架代码。在 Anthropic 自己植入反模式的基准里，审计平均把单张工单成本降低约 23%，准确率提高约 0.8 个百分点，原文说明这只是示意性结果。"
         }
       ]
     },

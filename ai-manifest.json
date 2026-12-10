@@ -8,7 +8,7 @@
   },
   "content": {
     "format": "Markdown with YAML front matter",
-    "total_articles": 317,
+    "total_articles": 318,
     "update_frequency": "weekly",
     "primary_language": "zh-CN",
     "topics": [
@@ -63,6 +63,20 @@
         "银行风控",
         "模型风险管理",
         "Hugging Face"
+      ]
+    },
+    {
+      "slug": "unhobbling-agent-harnesses-bank-risk-control",
+      "title": "Anthropic《Unhobbling agent harnesses》深读：模型变强以后，银行风控 Agent 该拆掉哪些「护栏」、必须留下哪些",
+      "date": "2026-12-09",
+      "description": "Anthropic 在 2026-12-08 发文，列出拖累前沿模型的运行框架反模式：重复核验、逐步审查、强制委派、过小预算、IMPORTANT 式强调词。文中自测显示，这些做法单项让成本上升 11% 至 89%，准确率却没有提高。本文梳理全文，并逐条区分银行风控里哪些结构可以拆、哪些属于合规边界必须保留。",
+      "tags": [
+        "Agent Harness",
+        "Claude",
+        "上下文工程",
+        "银行风控",
+        "模型风险管理",
+        "提示工程"
       ]
     },
     {
@@ -5155,5 +5169,5 @@
   "license": "CC BY-NC-ND 4.0",
   "last_updated": "2026-12-09",
   "version": "1.1",
-  "total_articles": 317
+  "total_articles": 318
 }

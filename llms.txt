@@ -12,12 +12,16 @@
 - Tutorials: https://bi-chao.com/tutorials/%E4%BB%80%E4%B9%88%E6%98%AF%E9%87%8F%E5%8C%96%E9%87%91%E8%9E%8D_%E4%BA%92%E5%8A%A8%E6%95%99%E7%A8%8B.html
 - Quant course: https://bi-chao.com/quant-course/index.html
 
-## Articles (317)
+## Articles (318)
 
 - [银行风控要不要自己训练 Agent？读 Hugging Face《Training Agents》课程：SFT 提分 0.24，但纠错能力下降了](https://bi-chao.com/articles/hf-training-agents-course-bank-risk-control)
   - Description: Hugging Face 推出《Training Agents》课程，讲解如何用 SFT、蒸馏和强化学习把小模型训练成 Agent。本文通读已发布的第 0 至 2 单元：SFT 让 1.7B 模型得分从 0.480 升到 0.719，但出错后的修复率下降，通用数学能力也降了 4.2 分。结合这些实测数据，本文讨论银行风控场景何时值得自训小模型，以及怎么评测。
   - Date: 2026-12-09
   - Tags: Agent训练, 后训练, SFT, 银行风控, 模型风险管理, Hugging Face
+- [Anthropic《Unhobbling agent harnesses》深读：模型变强以后，银行风控 Agent 该拆掉哪些「护栏」、必须留下哪些](https://bi-chao.com/articles/unhobbling-agent-harnesses-bank-risk-control)
+  - Description: Anthropic 在 2026-12-08 发文，列出拖累前沿模型的运行框架反模式：重复核验、逐步审查、强制委派、过小预算、IMPORTANT 式强调词。文中自测显示，这些做法单项让成本上升 11% 至 89%，准确率却没有提高。本文梳理全文，并逐条区分银行风控里哪些结构可以拆、哪些属于合规边界必须保留。
+  - Date: 2026-12-09
+  - Tags: Agent Harness, Claude, 上下文工程, 银行风控, 模型风险管理, 提示工程
 - [Finance Last Exam v1.0 技术报告深读：最强 Agent 只拿 38.3 分，金融 AI 的瓶颈不是算力，而是「判断」与「一票否决」](https://bi-chao.com/articles/finance-last-exam-v1-technical-report-deep-dive)
   - Description: MiniMax 联合约 40 位资深从业者发布 Finance Last Exam v1.0：28 个长周期金融任务，1,346 项原子检查，其中 89 道红线门槛。在 MD 式简短指令下，8 个前沿模型无一达到 40 分。本文拆解它的任务设计、双轨评分和陪审团评审方法，梳理五类失败机制，评估证据强弱和利益冲突，并讨论对银行风控的启示。
   - Date: 2026-12-08
@@ -1290,8 +1294,8 @@
 - 银行AI: 45 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8CAI
 - 大模型: 44 articles → https://bi-chao.com/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B
 - 风险管理: 38 articles → https://bi-chao.com/tags/%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
-- 模型风险管理: 29 articles → https://bi-chao.com/tags/%E6%A8%A1%E5%9E%8B%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
-- 银行风控: 25 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8C%E9%A3%8E%E6%8E%A7
+- 模型风险管理: 30 articles → https://bi-chao.com/tags/%E6%A8%A1%E5%9E%8B%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
+- 银行风控: 26 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8C%E9%A3%8E%E6%8E%A7
 - AI安全: 24 articles → https://bi-chao.com/tags/AI%E5%AE%89%E5%85%A8
 - 人工智能: 24 articles → https://bi-chao.com/tags/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD
 
