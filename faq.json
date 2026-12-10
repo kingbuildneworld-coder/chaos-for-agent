@@ -1,10 +1,34 @@
 {
   "generated_from": "src/index.js (Worker) + articles/*.md",
-  "updated": "2026-12-09",
-  "scanned_articles": 318,
-  "articles_with_faq": 137,
-  "total_questions": 618,
+  "updated": "2026-12-10",
+  "scanned_articles": 319,
+  "articles_with_faq": 138,
+  "total_questions": 622,
   "items": [
+    {
+      "slug": "limit-embedding-retrieval-limits-bank-rag",
+      "title": "LIMIT 论文深读（arXiv:2508.21038）：单向量检索有数学上限，银行 RAG 的组合条件查询该怎么防",
+      "url": "https://bi-chao.com/articles/limit-embedding-retrieval-limits-bank-rag",
+      "date": "2026-12-10",
+      "faqs": [
+        {
+          "question": "arXiv:2508.21038 的核心结论是什么？",
+          "answer": "嵌入维度固定时，能被查询取回的 top-k 文档组合数量有上限，语料和组合条件一多，总有一些组合检索不出来。论文用理论证明、在测试集上直接优化向量的实验和 LIMIT 数据集三层证据支撑这一点。"
+        },
+        {
+          "question": "银行 RAG 还能用向量检索吗？",
+          "answer": "能用，但不应只用。笔者建议向量检索负责第一阶段召回，结构化条件交给数据库或元数据过滤，再配合 BM25 混合检索和重排序模型；对多条件组合查询，单独评测漏检率。"
+        },
+        {
+          "question": "换一个分数更高的嵌入模型能解决吗？",
+          "answer": "论文显示不一定。BEIR 与 LIMIT 成绩没有明显相关性，Qwen3 Embed 的 BEIR 是 62.76，在六个模型里最高，但 LIMIT Recall@100 只有 4.8%。同分布微调也只把 Recall@10 提到 2.8%。"
+        },
+        {
+          "question": "BM25 在 LIMIT 上表现最好，是不是该回到关键词检索？",
+          "answer": "不是。把词替换成同义词后，BM25 下降超过 89%，低于多数单向量模型。论文的结论是各类方案都有取舍，混合检索加重排序更稳妥。"
+        }
+      ]
+    },
     {
       "slug": "hf-training-agents-course-bank-risk-control",
       "title": "银行风控要不要自己训练 Agent？读 Hugging Face《Training Agents》课程：SFT 提分 0.24，但纠错能力下降了",

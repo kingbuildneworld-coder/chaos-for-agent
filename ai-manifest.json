@@ -8,7 +8,7 @@
   },
   "content": {
     "format": "Markdown with YAML front matter",
-    "total_articles": 318,
+    "total_articles": 319,
     "update_frequency": "weekly",
     "primary_language": "zh-CN",
     "topics": [
@@ -51,6 +51,20 @@
     "robots_txt": "https://bi-chao.com/robots.txt"
   },
   "articles": [
+    {
+      "slug": "limit-embedding-retrieval-limits-bank-rag",
+      "title": "LIMIT 论文深读（arXiv:2508.21038）：单向量检索有数学上限，银行 RAG 的组合条件查询该怎么防",
+      "date": "2026-12-10",
+      "description": "Google DeepMind 的 LIMIT 论文（ICLR 2026）证明：嵌入维度固定时，有些 top-k 文档组合不论怎么提问都检索不出来。在只问「谁喜欢 X」的简单数据集上，最好的单向量模型 Recall@100 只有 18.9%，BM25 是 93.6%。本文梳理论文证据，并分析它对银行 RAG、制度检索、反洗钱与授信尽调的影响。",
+      "tags": [
+        "RAG",
+        "向量检索",
+        "Embedding",
+        "银行风控",
+        "混合检索",
+        "模型风险管理"
+      ]
+    },
     {
       "slug": "hf-training-agents-course-bank-risk-control",
       "title": "银行风控要不要自己训练 Agent？读 Hugging Face《Training Agents》课程：SFT 提分 0.24，但纠错能力下降了",
@@ -5167,7 +5181,7 @@
     }
   ],
   "license": "CC BY-NC-ND 4.0",
-  "last_updated": "2026-12-09",
+  "last_updated": "2026-12-10",
   "version": "1.1",
-  "total_articles": 318
+  "total_articles": 319
 }
