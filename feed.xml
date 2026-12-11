@@ -3,7 +3,7 @@
   <id>https://bi-chao.com/</id>
   <title>chaos-for-agent — Chao Pih 的知识库</title>
   <subtitle>Agent-First 内容写作、AI大模型、银行业数字化转型深度文章</subtitle>
-  <updated>2026-12-10T00:00:00Z</updated>
+  <updated>2026-12-11T00:00:00Z</updated>
   <link href="https://bi-chao.com/" rel="alternate" type="text/html"/>
   <link href="https://bi-chao.com/feed.xml" rel="self" type="application/atom+xml"/>
   <author>
@@ -12,6 +12,20 @@
   <generator uri="https://bi-chao.com/">chaos-for-agent</generator>
   <rights>CC BY-NC-ND 4.0</rights>
 
+  <entry>
+    <id>https://bi-chao.com/articles/bis-anchoring-trust-money-beyond-stablecoins-bank</id>
+    <title>法币信任锚不可替代</title>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/bis-anchoring-trust-money-beyond-stablecoins-bank" rel="alternate" type="text/html"/>
+    <summary>基于国际清算银行《2026年年度经济报告》第三章及2026年6月23日新闻稿，梳理现代货币在计价单位、单一性、弹性流动性、互操作性与金融诚信上的信任架构，拆解稳定币在平价兑付、储备与流动性、跨账本互通上的结构性缺口，区分BIS已查证结论与笔者延伸判断，并给出银行业务边界、风险监测与合规代币化创新清单。</summary>
+    <category term="国际清算银行"/>
+    <category term="稳定币"/>
+    <category term="货币体系"/>
+    <category term="代币化"/>
+    <category term="银行风险管理"/>
+    <category term="金融监管"/>
+    <category term="数字金融"/>
+  </entry>
   <entry>
     <id>https://bi-chao.com/articles/limit-embedding-retrieval-limits-bank-rag</id>
     <title>LIMIT 论文深读（arXiv:2508.21038）：单向量检索有数学上限，银行 RAG 的组合条件查询该怎么防</title>

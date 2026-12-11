@@ -8,7 +8,7 @@
   },
   "content": {
     "format": "Markdown with YAML front matter",
-    "total_articles": 320,
+    "total_articles": 321,
     "update_frequency": "weekly",
     "primary_language": "zh-CN",
     "topics": [
@@ -51,6 +51,21 @@
     "robots_txt": "https://bi-chao.com/robots.txt"
   },
   "articles": [
+    {
+      "slug": "bis-anchoring-trust-money-beyond-stablecoins-bank",
+      "title": "法币信任锚不可替代",
+      "date": "2026-12-11",
+      "description": "基于国际清算银行《2026年年度经济报告》第三章及2026年6月23日新闻稿，梳理现代货币在计价单位、单一性、弹性流动性、互操作性与金融诚信上的信任架构，拆解稳定币在平价兑付、储备与流动性、跨账本互通上的结构性缺口，区分BIS已查证结论与笔者延伸判断，并给出银行业务边界、风险监测与合规代币化创新清单。",
+      "tags": [
+        "国际清算银行",
+        "稳定币",
+        "货币体系",
+        "代币化",
+        "银行风险管理",
+        "金融监管",
+        "数字金融"
+      ]
+    },
     {
       "slug": "limit-embedding-retrieval-limits-bank-rag",
       "title": "LIMIT 论文深读（arXiv:2508.21038）：单向量检索有数学上限，银行 RAG 的组合条件查询该怎么防",
@@ -5195,7 +5210,7 @@
     }
   ],
   "license": "CC BY-NC-ND 4.0",
-  "last_updated": "2026-12-10",
+  "last_updated": "2026-12-11",
   "version": "1.1",
-  "total_articles": 320
+  "total_articles": 321
 }

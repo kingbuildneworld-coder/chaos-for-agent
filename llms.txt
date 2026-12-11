@@ -12,8 +12,12 @@
 - Tutorials: https://bi-chao.com/tutorials/%E4%BB%80%E4%B9%88%E6%98%AF%E9%87%8F%E5%8C%96%E9%87%91%E8%9E%8D_%E4%BA%92%E5%8A%A8%E6%95%99%E7%A8%8B.html
 - Quant course: https://bi-chao.com/quant-course/index.html
 
-## Articles (320)
+## Articles (321)
 
+- [法币信任锚不可替代](https://bi-chao.com/articles/bis-anchoring-trust-money-beyond-stablecoins-bank)
+  - Description: 基于国际清算银行《2026年年度经济报告》第三章及2026年6月23日新闻稿，梳理现代货币在计价单位、单一性、弹性流动性、互操作性与金融诚信上的信任架构，拆解稳定币在平价兑付、储备与流动性、跨账本互通上的结构性缺口，区分BIS已查证结论与笔者延伸判断，并给出银行业务边界、风险监测与合规代币化创新清单。
+  - Date: 2026-12-11
+  - Tags: 国际清算银行, 稳定币, 货币体系, 代币化, 银行风险管理, 金融监管, 数字金融
 - [LIMIT 论文深读（arXiv:2508.21038）：单向量检索有数学上限，银行 RAG 的组合条件查询该怎么防](https://bi-chao.com/articles/limit-embedding-retrieval-limits-bank-rag)
   - Description: Google DeepMind 的 LIMIT 论文（ICLR 2026）证明：嵌入维度固定时，有些 top-k 文档组合不论怎么提问都检索不出来。在只问「谁喜欢 X」的简单数据集上，最好的单向量模型 Recall@100 只有 18.9%，BM25 是 93.6%。本文梳理论文证据，并分析它对银行 RAG、制度检索、反洗钱与授信尽调的影响。
   - Date: 2026-12-10
@@ -1304,8 +1308,8 @@
 - 风险管理: 38 articles → https://bi-chao.com/tags/%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
 - 模型风险管理: 32 articles → https://bi-chao.com/tags/%E6%A8%A1%E5%9E%8B%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
 - 银行风控: 28 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8C%E9%A3%8E%E6%8E%A7
+- 金融监管: 25 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%9B%91%E7%AE%A1
 - AI安全: 24 articles → https://bi-chao.com/tags/AI%E5%AE%89%E5%85%A8
-- 人工智能: 24 articles → https://bi-chao.com/tags/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD
 
 ## For AI Agents
 - Markdown 原文：文章 URL 后加 `.md`（如 https://bi-chao.com/articles/<slug>.md），或发送 `Accept: text/markdown`
