@@ -8,7 +8,7 @@
   },
   "content": {
     "format": "Markdown with YAML front matter",
-    "total_articles": 319,
+    "total_articles": 320,
     "update_frequency": "weekly",
     "primary_language": "zh-CN",
     "topics": [
@@ -63,6 +63,20 @@
         "银行风控",
         "混合检索",
         "模型风险管理"
+      ]
+    },
+    {
+      "slug": "session-level-risk-certificate-rephrase-abstention-bank",
+      "title": "风险证书要按会话算",
+      "date": "2026-12-10",
+      "description": "arXiv 论文 SeRC 指出：模型在低置信度时拒答，用户换个说法反复追问并保留第一个给出的答案，会让按单次查询签发的风险证书失效，五次重试内实际错误风险可达认证水平的两到近三倍。本文核验该论文及金融基础模型不确定性量化综述、口头置信度与小模型可认证放权研究，讨论银行客服、授信预审、适当性问答等场景如何把风险控制证书从查询级改到会话级，并给出重试上限、人工兜底与会话留痕清单。",
+      "tags": [
+        "模型风险管理",
+        "不确定性量化",
+        "选择性回答",
+        "保形风险控制",
+        "银行风控",
+        "置信度校准"
       ]
     },
     {
@@ -5183,5 +5197,5 @@
   "license": "CC BY-NC-ND 4.0",
   "last_updated": "2026-12-10",
   "version": "1.1",
-  "total_articles": 319
+  "total_articles": 320
 }

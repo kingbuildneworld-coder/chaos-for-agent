@@ -1,9 +1,9 @@
 {
   "generated_from": "src/index.js (Worker) + articles/*.md",
   "updated": "2026-12-10",
-  "scanned_articles": 319,
-  "articles_with_faq": 138,
-  "total_questions": 622,
+  "scanned_articles": 320,
+  "articles_with_faq": 139,
+  "total_questions": 625,
   "items": [
     {
       "slug": "limit-embedding-retrieval-limits-bank-rag",
@@ -26,6 +26,26 @@
         {
           "question": "BM25 在 LIMIT 上表现最好，是不是该回到关键词检索？",
           "answer": "不是。把词替换成同义词后，BM25 下降超过 89%，低于多数单向量模型。论文的结论是各类方案都有取舍，混合检索加重排序更稳妥。"
+        }
+      ]
+    },
+    {
+      "slug": "session-level-risk-certificate-rephrase-abstention-bank",
+      "title": "风险证书要按会话算",
+      "url": "https://bi-chao.com/articles/session-level-risk-certificate-rephrase-abstention-bank",
+      "date": "2026-12-10",
+      "faqs": [
+        {
+          "question": "现有的模型验证报告是不是都作废了？",
+          "answer": "不是作废，而是要补会话级口径。单次查询证书在客户不重试、各请求近似独立的场景下仍然成立；需要补充的是“拒答—重试—首答交付”这一链路的风险度量和证书边界，尤其在对客、涉及资金或适当性判断的触点。"
+        },
+        {
+          "question": "拒答转人工会不会让成本失控？",
+          "answer": "SeRC 的实验显示，在同等首答率下，会话级规则比裸置信度的无记忆规则覆盖更多会话，说明风险与覆盖率可以权衡，而不是简单等于全部转人工。阈值和重试上限应按场景风险预算设定，高风险场景从严，低风险场景保留更多自助空间。"
+        },
+        {
+          "question": "这个结论对内网私有化小模型适用吗？",
+          "answer": "适用，而且小模型往往更需要可认证放权。不确定性控制问题不会因为数据不出内网而消失；可认证放权研究显示，小模型即使校准误差很低，可认证自主的范围也可能很窄，内网部署应按风险预算逐项认证，而不是按参数规模或校准分数推断安全边界。"
         }
       ]
     },
