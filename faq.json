@@ -1,10 +1,34 @@
 {
   "generated_from": "src/index.js (Worker) + articles/*.md",
-  "updated": "2026-12-11",
-  "scanned_articles": 321,
-  "articles_with_faq": 139,
-  "total_questions": 625,
+  "updated": "2026-12-14",
+  "scanned_articles": 322,
+  "articles_with_faq": 140,
+  "total_questions": 629,
   "items": [
+    {
+      "slug": "jepa-survey-embeddings",
+      "title": "JEPA 综述：从 I-JEPA 到 V-JEPA 2.1、LeJEPA、VL-JEPA，「在嵌入空间里预测」到底学到了什么样的表示",
+      "url": "https://bi-chao.com/articles/jepa-survey-embeddings",
+      "date": "2026-12-14",
+      "faqs": [
+        {
+          "question": "JEPA 和 MAE 的根本区别是什么？",
+          "answer": "MAE 在像素空间重建被遮挡的部分，必须对所有细节负责；JEPA 在嵌入空间预测被遮挡部分的表示，可以忽略不可预测的细节。理论分析显示 JEPA 偏向优先学习高影响力的抽象特征。"
+        },
+        {
+          "question": "JEPA 为什么会塌缩，现在怎么解决？",
+          "answer": "损失只要求预测嵌入接近目标嵌入，把所有输入映射到同一点就能让损失为零。早期用 EMA 目标编码器和停止梯度；LeJEPA 证明理想分布是各向同性高斯，用 SIGReg 正则项替代这些技巧，只需一个超参数。"
+        },
+        {
+          "question": "V-JEPA 2 真的能控制机器人吗？",
+          "answer": "论文报告，用不到 62 小时无标注机器人视频后训练出的 V-JEPA 2-AC，在两个实验室的 Franka 机械臂上零样本完成抓取与放置，依靠图像目标规划，没有在这些环境采集数据或使用任务奖励。V-JEPA 2.1 又把真实机器人抓取成功率提高了 20 个百分点。"
+        },
+        {
+          "question": "JEPA 嵌入能直接用来做 RAG 检索吗？",
+          "answer": "笔者认为不宜直接替代。JEPA 嵌入刻意丢弃不可预测的细节，而检索常依赖精确细节；同时单向量嵌入的维度上限依然存在。它更适合做世界状态表示和跨模态对齐。"
+        }
+      ]
+    },
     {
       "slug": "limit-embedding-retrieval-limits-bank-rag",
       "title": "LIMIT 论文深读（arXiv:2508.21038）：单向量检索有数学上限，银行 RAG 的组合条件查询该怎么防",
