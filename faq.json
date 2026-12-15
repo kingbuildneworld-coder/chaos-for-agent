@@ -1,10 +1,34 @@
 {
   "generated_from": "src/index.js (Worker) + articles/*.md",
-  "updated": "2026-12-14",
-  "scanned_articles": 322,
-  "articles_with_faq": 140,
-  "total_questions": 629,
+  "updated": "2026-12-15",
+  "scanned_articles": 323,
+  "articles_with_faq": 141,
+  "total_questions": 633,
   "items": [
+    {
+      "slug": "junhan-sun-intact-sadl-solved-jepa-claim-review",
+      "title": "「彻底解决 JEPA」之前：深读孙俊涵的 INTACT 与 SADL，两篇预印本到底解决了什么",
+      "url": "https://bi-chao.com/articles/junhan-sun-intact-sadl-solved-jepa-claim-review",
+      "date": "2026-12-15",
+      "faqs": [
+        {
+          "question": "孙俊涵「彻底解决 JEPA」的新成果公开了吗？",
+          "answer": "截至 2026 年 12 月 15 日没有。第三方追踪站核对作者的 X、GitHub、ZJU3DV、Hugging Face 和 arXiv，均未发现与该声明对应的新论文、代码或权重。已公开的是此前的 INTACT 与 SADL。"
+        },
+        {
+          "question": "SADL 是怎么防止表征塌缩的？",
+          "answer": "它发现 BatchNorm 投影层会抹掉编码器里所有样本共享的分量，输出端正则因此管不到它。SADL 比较输出端需要的样本差异和编码器能提供的差异，只在供给不足时直接约束编码器，不加参数、不改架构。"
+        },
+        {
+          "question": "INTACT 为什么能去掉规划搜索？",
+          "answer": "它在训练世界模型时，用同一个共享算子同时学「局部状态变化对应什么动作」和「到达目标需要什么动作」。部署时直接把目标画面映射成动作，不再像 CEM 那样评估约 9,000 个候选，规划侧延迟降低约 300 倍。"
+        },
+        {
+          "question": "LeCun 的回复算背书吗？",
+          "answer": "不算。他回复 👀，次日在回应批评者时说「他在贡献，结果拭目以待」，这是关注和对贡献者的维护，没有评价新声明本身。"
+        }
+      ]
+    },
     {
       "slug": "jepa-survey-embeddings",
       "title": "JEPA 综述：从 I-JEPA 到 V-JEPA 2.1、LeJEPA、VL-JEPA，「在嵌入空间里预测」到底学到了什么样的表示",

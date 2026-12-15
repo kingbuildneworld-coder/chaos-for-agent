@@ -8,7 +8,7 @@
   },
   "content": {
     "format": "Markdown with YAML front matter",
-    "total_articles": 322,
+    "total_articles": 323,
     "update_frequency": "weekly",
     "primary_language": "zh-CN",
     "topics": [
@@ -51,6 +51,20 @@
     "robots_txt": "https://bi-chao.com/robots.txt"
   },
   "articles": [
+    {
+      "slug": "junhan-sun-intact-sadl-solved-jepa-claim-review",
+      "title": "「彻底解决 JEPA」之前：深读孙俊涵的 INTACT 与 SADL，两篇预印本到底解决了什么",
+      "date": "2026-12-15",
+      "description": "浙大博一孙俊涵 2026 年 12 月 13 日称已「彻底解决 JEPA」，LeCun 回复 👀。新成果尚未公开，本文深读他已公开的两篇预印本：INTACT 用共享的意图到动作算子去掉规划搜索，SADL 从编码器供需几何解释并修复表征塌缩，并逐项对照「彻底解决」的说法。",
+      "tags": [
+        "JEPA",
+        "表征塌缩",
+        "世界模型",
+        "机器人控制",
+        "论文深读",
+        "Yann LeCun"
+      ]
+    },
     {
       "slug": "jepa-survey-embeddings",
       "title": "JEPA 综述：从 I-JEPA 到 V-JEPA 2.1、LeJEPA、VL-JEPA，「在嵌入空间里预测」到底学到了什么样的表示",
@@ -5224,7 +5238,7 @@
     }
   ],
   "license": "CC BY-NC-ND 4.0",
-  "last_updated": "2026-12-14",
+  "last_updated": "2026-12-15",
   "version": "1.1",
-  "total_articles": 322
+  "total_articles": 323
 }
