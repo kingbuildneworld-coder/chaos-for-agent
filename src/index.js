@@ -269,6 +269,130 @@ const APPLE_THEME_JS = `<script>
 })();
 </script>`;
 
+// ========== 全站语音朗读（Web Speech API，浏览器本地合成，无后端、无第三方） ==========
+// 由 fetch 入口统一注入到所有 HTML 响应的 </body> 之前，见 injectTts()。
+// 选取正文：article > main > body；跳过导航、目录、摘要框、FAQ 重复区、参考文献、页脚等。
+// 长文本按句切成 ≤120 字的小段逐段合成，规避 Chrome/Android 长句被截断的问题。
+const TTS_WIDGET = `<style id="bc-tts-style">
+#bc-tts{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:1000;display:flex;align-items:center;gap:6px;
+  font:500 14px/1 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;}
+#bc-tts button,#bc-tts select{height:40px;border:none;border-radius:999px;cursor:pointer;font:inherit;color:#fff;background:#0071e3;padding:0 14px;
+  box-shadow:0 4px 16px rgba(0,0,0,.18);-webkit-appearance:none;appearance:none;transition:transform .15s,opacity .2s;}
+#bc-tts button:active{transform:scale(.95);}
+#bc-tts .bc-tts-sec{background:rgba(29,29,31,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);}
+#bc-tts select{padding:0 10px;}
+#bc-tts .bc-tts-info{background:rgba(29,29,31,.82);color:#fff;border-radius:999px;padding:0 12px;height:40px;display:flex;align-items:center;font-size:12px;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 4px 16px rgba(0,0,0,.18);}
+#bc-tts [hidden]{display:none !important;}
+.bc-tts-reading{background:rgba(0,113,227,.12) !important;border-radius:6px;box-shadow:0 0 0 4px rgba(0,113,227,.12);transition:background .2s;}
+@media print{#bc-tts{display:none !important;}}
+</style>
+<div id="bc-tts" role="region" aria-label="语音朗读" hidden>
+  <span class="bc-tts-info" id="bcTtsInfo" hidden></span>
+  <select class="bc-tts-sec" id="bcTtsRate" aria-label="朗读语速" hidden>
+    <option value="0.8">0.8×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option>
+  </select>
+  <button type="button" class="bc-tts-sec" id="bcTtsStop" aria-label="停止朗读" hidden>停止</button>
+  <button type="button" id="bcTtsPlay" aria-label="朗读本页">朗读</button>
+</div>
+<script>
+(function(){
+  var S=window.speechSynthesis;
+  if(!S||typeof SpeechSynthesisUtterance==='undefined')return;
+  var box=document.getElementById('bc-tts');if(!box)return;
+  var play=document.getElementById('bcTtsPlay'),stop=document.getElementById('bcTtsStop'),rateSel=document.getElementById('bcTtsRate'),info=document.getElementById('bcTtsInfo');
+  var SKIP='nav,header.site-header,footer,script,style,noscript,pre,code,svg,button,select,form,.site-nav,.toc,.toc-sidebar,.key-takeaways,.faq-section,.ref-section,.author-card,.article-actions,.article-meta,.related-nav,.reading-progress,#bc-tts,[aria-hidden="true"]';
+  var BLOCKS='h1,h2,h3,h4,h5,p,li,blockquote,dt,dd,figcaption,td,th';
+  var KEY='bc-tts-rate',queue=[],idx=0,state='idle',voice=null,cur=null;
+  try{var r=localStorage.getItem(KEY);if(r)rateSel.value=r;}catch(e){}
+  function pickVoice(){
+    var vs=S.getVoices()||[];
+    voice=vs.filter(function(v){return /^zh[-_](CN|Hans)/i.test(v.lang);})[0]||vs.filter(function(v){return /^zh/i.test(v.lang);})[0]||null;
+  }
+  pickVoice();if('onvoiceschanged' in S)S.onvoiceschanged=pickVoice;
+  function root(){return document.querySelector('article')||document.querySelector('main')||document.body;}
+  function split(t){
+    var out=[],parts=t.match(/[^。！？；!?;\\n]+[。！？；!?;]*|\\n/g)||[t],buf='';
+    parts.forEach(function(s){s=s.trim();if(!s)return;
+      while(s.length>120){out.push(s.slice(0,120));s=s.slice(120);}
+      if((buf+s).length>120){if(buf)out.push(buf);buf=s;}else{buf+=s;}
+    });
+    if(buf)out.push(buf);return out;
+  }
+  function build(){
+    var q=[],seen=[];
+    root().querySelectorAll(BLOCKS).forEach(function(el){
+      if(el.closest(SKIP))return;
+      for(var i=0;i<seen.length;i++){if(seen[i].contains(el))return;}
+      if(el.tagName==='LI'&&el.querySelector('p'))return;
+      var t=(el.innerText||el.textContent||'').replace(/\\s+/g,' ').trim();
+      if(!t||!/[\\u4e00-\\u9fa5A-Za-z0-9]/.test(t))return;
+      seen.push(el);
+      split(t).forEach(function(c){q.push({el:el,text:c});});
+    });
+    return q;
+  }
+  function mark(el){
+    document.querySelectorAll('.bc-tts-reading').forEach(function(n){n.classList.remove('bc-tts-reading');});
+    if(!el)return;el.classList.add('bc-tts-reading');
+    var r=el.getBoundingClientRect();
+    if(r.top<70||r.bottom>window.innerHeight-80){el.scrollIntoView({behavior:'smooth',block:'center'});}
+  }
+  function ui(){
+    var on=state!=='idle';
+    play.textContent=state==='playing'?'暂停':(state==='paused'?'继续':'朗读');
+    play.setAttribute('aria-label',state==='playing'?'暂停朗读':(state==='paused'?'继续朗读':'朗读本页'));
+    stop.hidden=!on;rateSel.hidden=!on;info.hidden=!on;
+    if(on)info.textContent=Math.min(idx+1,queue.length)+' / '+queue.length;
+  }
+  function speak(){
+    if(idx>=queue.length){reset();return;}
+    var item=queue[idx],u=new SpeechSynthesisUtterance(item.text);
+    u.lang=(voice&&voice.lang)||'zh-CN';if(voice)u.voice=voice;
+    u.rate=parseFloat(rateSel.value)||1;
+    u.onend=function(){if(cur!==u||state!=='playing')return;idx++;speak();};
+    u.onerror=function(e){if(cur!==u||(e&&(e.error==='interrupted'||e.error==='canceled')))return;idx++;speak();};
+    cur=u;mark(item.el);ui();S.speak(u);
+  }
+  function reset(){state='idle';idx=0;cur=null;S.cancel();mark(null);ui();}
+  play.addEventListener('click',function(){
+    if(state==='playing'){state='paused';S.pause();
+      // 部分 Android 浏览器 pause() 无效：取消当前段，继续时从本段重读
+      setTimeout(function(){if(state==='paused'&&S.speaking&&!S.paused){cur=null;S.cancel();}},250);
+      ui();return;}
+    if(state==='paused'){state='playing';if(S.paused&&cur){S.resume();ui();}else{S.cancel();speak();}return;}
+    queue=build();if(!queue.length)return;
+    S.cancel();idx=0;state='playing';speak();
+  });
+  stop.addEventListener('click',reset);
+  rateSel.addEventListener('change',function(){
+    try{localStorage.setItem(KEY,rateSel.value);}catch(e){}
+    if(state==='playing'){cur=null;S.cancel();speak();}
+  });
+  window.addEventListener('pagehide',function(){S.cancel();});
+  box.hidden=false;
+})();
+</script>`;
+
+// 给所有 HTML 响应注入朗读组件（只处理含 </body> 的 text/html，且不重复注入）
+async function injectTts(resp) {
+  try {
+    const ct = resp.headers.get('Content-Type') || '';
+    if (!/^text\/html/i.test(ct) || resp.status === 304 || !resp.body) return resp;
+    const html = await resp.text();
+    const i = html.lastIndexOf('</body>');
+    if (i < 0 || html.includes('id="bc-tts"')) {
+      return new Response(html, { status: resp.status, statusText: resp.statusText, headers: resp.headers });
+    }
+    const out = html.slice(0, i) + TTS_WIDGET + '\n' + html.slice(i);
+    const h = new Headers(resp.headers);
+    h.delete('Content-Length');
+    return new Response(out, { status: resp.status, statusText: resp.statusText, headers: h });
+  } catch (_) {
+    return resp;
+  }
+}
+
 // ========== HTML 模板 ==========
 
 const TEMPLATE_HTML = `<!DOCTYPE html>
@@ -2936,6 +3060,13 @@ ${recent ? `<p>最新文章：</p><ul>${recent}</ul>` : ''}
 
 export default {
   async fetch(request, env, ctx) {
+    const resp = await handleRequest(request, env, ctx);
+    return injectTts(resp);
+  }
+};
+
+async function handleRequest(request, env, ctx) {
+  {
     const url = new URL(request.url);
     const p = url.pathname;
 
@@ -2995,4 +3126,4 @@ export default {
 
     return renderNotFound(p);
   }
-};
+}
