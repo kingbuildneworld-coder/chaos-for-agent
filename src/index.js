@@ -303,7 +303,8 @@ const TTS_WIDGET = `<style id="bc-tts-style">
   var play=document.getElementById('bcTtsPlay'),stop=document.getElementById('bcTtsStop'),rateSel=document.getElementById('bcTtsRate'),info=document.getElementById('bcTtsInfo');
   var SKIP='nav,header.site-header,footer,script,style,noscript,pre,code,svg,button,select,form,.site-nav,.toc,.toc-sidebar,.key-takeaways,.faq-section,.ref-section,.author-card,.article-actions,.article-meta,.related-nav,.reading-progress,#bc-tts,[aria-hidden="true"]';
   var BLOCKS='h1,h2,h3,h4,h5,p,li,blockquote,dt,dd,figcaption,td,th';
-  var KEY='bc-tts-rate',queue=[],idx=0,state='idle',voice=null,cur=null;
+  var KEY='bc-tts-rate',queue=[],idx=0,state='idle',voice=null,cur=null,fails=0,nt=null;
+  function notice(m){info.hidden=false;info.textContent=m;clearTimeout(nt);nt=setTimeout(function(){if(state==='idle')info.hidden=true;},5000);}
   try{var r=localStorage.getItem(KEY);if(r)rateSel.value=r;}catch(e){}
   function pickVoice(){
     var vs=S.getVoices()||[];
@@ -350,8 +351,13 @@ const TTS_WIDGET = `<style id="bc-tts-style">
     var item=queue[idx],u=new SpeechSynthesisUtterance(item.text);
     u.lang=(voice&&voice.lang)||'zh-CN';if(voice)u.voice=voice;
     u.rate=parseFloat(rateSel.value)||1;
-    u.onend=function(){if(cur!==u||state!=='playing')return;idx++;speak();};
-    u.onerror=function(e){if(cur!==u||(e&&(e.error==='interrupted'||e.error==='canceled')))return;idx++;speak();};
+    var done=false;
+    u.onstart=function(){fails=0;};
+    u.onend=function(){if(done||cur!==u||state!=='playing')return;done=true;idx++;speak();};
+    u.onerror=function(e){if(done||cur!==u||(e&&(e.error==='interrupted'||e.error==='canceled')))return;done=true;
+      // 连续失败（常见于没有安装语音包的浏览器）：停下并提示，而不是瞬间跳完全文
+      if(++fails>=2){reset();notice('当前浏览器没有可用的语音，请换用 Chrome、Safari 或系统自带浏览器');return;}
+      idx++;speak();};
     cur=u;mark(item.el);ui();S.speak(u);
   }
   function reset(){state='idle';idx=0;cur=null;S.cancel();mark(null);ui();}
@@ -361,8 +367,8 @@ const TTS_WIDGET = `<style id="bc-tts-style">
       setTimeout(function(){if(state==='paused'&&S.speaking&&!S.paused){cur=null;S.cancel();}},250);
       ui();return;}
     if(state==='paused'){state='playing';if(S.paused&&cur){S.resume();ui();}else{S.cancel();speak();}return;}
-    queue=build();if(!queue.length)return;
-    S.cancel();idx=0;state='playing';speak();
+    queue=build();if(!queue.length){notice('本页没有可朗读的正文');return;}
+    S.cancel();idx=0;fails=0;state='playing';speak();
   });
   stop.addEventListener('click',reset);
   rateSel.addEventListener('change',function(){
