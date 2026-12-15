@@ -1,5 +1,21 @@
 [
   {
+    "title": "「奇点前夕」的账单：Brockman 在《财富》Brainstorm AI 的七个话题，与银行业的 2027",
+    "slug": "brockman-fortune-brainstorm-ai-singularity-pqc-bank",
+    "url": "/articles/brockman-fortune-brainstorm-ai-singularity-pqc-bank.md",
+    "description": "OpenAI 总裁 Greg Brockman 2026 年 12 月 8 日在《财富》Brainstorm AI 闭幕对谈中，谈了奇点前夕、2027 年上半年完成后量子密码迁移、政府协同与能力管控、人类掌控与对齐、二进制扫描网络安全服务、2027 年 IPO 和个人智能体 Dots。本文逐项核对原话，并对照 G7、BaFin、金管局与国内银行实践，给出银行的应对清单。",
+    "date": "2026-12-15",
+    "tags": [
+      "OpenAI",
+      "后量子密码",
+      "网络安全",
+      "AI治理",
+      "个人智能体",
+      "银行业数字化转型"
+    ],
+    "schema_type": "Article"
+  },
+  {
     "title": "「彻底解决 JEPA」之前：深读孙俊涵的 INTACT 与 SADL，两篇预印本到底解决了什么",
     "slug": "junhan-sun-intact-sadl-solved-jepa-claim-review",
     "url": "/articles/junhan-sun-intact-sadl-solved-jepa-claim-review.md",

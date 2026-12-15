@@ -1,10 +1,34 @@
 {
   "generated_from": "src/index.js (Worker) + articles/*.md",
   "updated": "2026-12-15",
-  "scanned_articles": 323,
-  "articles_with_faq": 141,
-  "total_questions": 633,
+  "scanned_articles": 324,
+  "articles_with_faq": 142,
+  "total_questions": 637,
   "items": [
+    {
+      "slug": "brockman-fortune-brainstorm-ai-singularity-pqc-bank",
+      "title": "「奇点前夕」的账单：Brockman 在《财富》Brainstorm AI 的七个话题，与银行业的 2027",
+      "url": "https://bi-chao.com/articles/brockman-fortune-brainstorm-ai-singularity-pqc-bank",
+      "date": "2026-12-15",
+      "faqs": [
+        {
+          "question": "Brockman 说所有公司都应在 2027 年上半年完成后量子迁移吗？",
+          "answer": "没有这么绝对。主持人问 OpenAI 的 2027 年上半年目标是否适用于每家公司，他答「大体上我会这么考虑」。对银行而言，监管给出的节点是 2027 年年中前完成路线图（BaFin、FINMA），关键系统 2030—2032 年完成迁移（G7 建议）。"
+        },
+        {
+          "question": "OpenAI 的二进制扫描服务是什么？",
+          "answer": "用 GPT-6.2 Cyber 直接分析设备固件这类编译后的程序找漏洞，而不只是看源代码。Brockman 现场演示模型几小时内攻破一台旅行路由器并生成补丁修复。OpenAI 称已与戴尔、思科、英伟达等伙伴合作，价格和上线时间尚未公布。"
+        },
+        {
+          "question": "「宁可不造超级智能也不交出控制权」对银行有什么实际意义？",
+          "answer": "Brockman 强调这不等于「人在回路」，而是有人对结果负责。对银行而言，更直接的启示是：AI 辅助的决策要对应到具名责任人；模型的推理日志会越来越不可靠，控制应更多依靠结果抽检、红队测试和上线前的风险论证。"
+        },
+        {
+          "question": "OpenAI 的财务数据可靠吗？",
+          "answer": "12 亿周活、3.3 亿健康用途用户和约 20 亿美元广告年化是 Brockman 本人给出的。约 500 亿美元年化收入和约 450 亿美元现金消耗来自《华尔街日报》和 The Information 的报道，Brockman 在对谈中没有确认。"
+        }
+      ]
+    },
     {
       "slug": "junhan-sun-intact-sadl-solved-jepa-claim-review",
       "title": "「彻底解决 JEPA」之前：深读孙俊涵的 INTACT 与 SADL，两篇预印本到底解决了什么",
