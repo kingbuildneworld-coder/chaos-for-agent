@@ -1,10 +1,34 @@
 {
   "generated_from": "src/index.js (Worker) + articles/*.md",
-  "updated": "2026-12-16",
-  "scanned_articles": 326,
-  "articles_with_faq": 144,
-  "total_questions": 645,
+  "updated": "2026-12-17",
+  "scanned_articles": 327,
+  "articles_with_faq": 145,
+  "total_questions": 649,
   "items": [
+    {
+      "slug": "bank-cryptographic-risk-enterprise-risk-management",
+      "title": "密码安全风险在银行全面风险管理中的地位：从「技术合规项」到「信任底座风险」，以及该怎样加强",
+      "url": "https://bi-chao.com/articles/bank-cryptographic-risk-enterprise-risk-management",
+      "date": "2026-12-17",
+      "faqs": [
+        {
+          "question": "密码安全风险属于哪类风险？",
+          "answer": "按《银行保险机构操作风险管理办法》，信息科技系统问题导致的损失属于操作风险，而操作风险是全面风险管理的组成部分。笔者认为，由于密码失效具有共因、潜伏和外溢特征，治理上应把它当作横跨各类风险的基础设施型风险因子，单独看敞口、集中度和期限。"
+        },
+        {
+          "question": "通过了商用密码应用安全性评估，是不是就够了？",
+          "answer": "不够。密评检验的是某一时点的合规性、正确性和有效性，是监管底线。算法过时、证书临期、密钥轮换逾期、凭证被盗都会在两次评估之间发生，需要清单、指标和持续监测来覆盖。"
+        },
+        {
+          "question": "银行现在最紧迫的密码工作是什么？",
+          "answer": "短期是排查对外服务的证书链。浏览器和操作系统厂商计划在 2027 年 2 月至 3 月停止信任部分 P-256 证书，直接影响网站和应用能否访问。中期是建立密码资产清单和董事会认可的迁移路线图。"
+        },
+        {
+          "question": "口令问题和「密码学」问题为什么要放在一起管？",
+          "answer": "二者都是「证明你是谁」的机制。Verizon 2026 年报告显示，按整个入侵过程统计，凭证滥用出现在 39% 的泄露事件中。把口令、凭证和密钥放进同一套清单和指标，才能看清身份层的真实敞口。"
+        }
+      ]
+    },
     {
       "slug": "how-anthropic-teams-use-claude-code-deep-read",
       "title": "细读《Anthropic 团队如何使用 Claude Code》：十个团队的用法、几处对不上的数字，以及一年半后瓶颈去了哪里",

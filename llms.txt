@@ -12,8 +12,12 @@
 - Tutorials: https://bi-chao.com/tutorials/%E4%BB%80%E4%B9%88%E6%98%AF%E9%87%8F%E5%8C%96%E9%87%91%E8%9E%8D_%E4%BA%92%E5%8A%A8%E6%95%99%E7%A8%8B.html
 - Quant course: https://bi-chao.com/quant-course/index.html
 
-## Articles (326)
+## Articles (327)
 
+- [密码安全风险在银行全面风险管理中的地位：从「技术合规项」到「信任底座风险」，以及该怎样加强](https://bi-chao.com/articles/bank-cryptographic-risk-enterprise-risk-management)
+  - Description: 密码是银行所有数字化控制的信任底座，却常被当作信息科技部门的合规清单。本文梳理密码法、商用密码评估、操作风险办法和 2026 年网络安全管理办法征求意见稿，结合 AI 密码分析冲击、浏览器证书期限、后量子时间表和凭证数据，说明密码风险在全面风险管理中的位置与加强路径。
+  - Date: 2026-12-17
+  - Tags: 密码安全, 全面风险管理, 操作风险, 商用密码, 后量子密码, 银行, 网络安全, 风险治理
 - [细读《Anthropic 团队如何使用 Claude Code》：十个团队的用法、几处对不上的数字，以及一年半后瓶颈去了哪里](https://bi-chao.com/articles/how-anthropic-teams-use-claude-code-deep-read)
   - Description: 逐段解读 Anthropic 2025 年 7 月的文章《How Anthropic teams use Claude Code》，并对照其背后 23 页 PDF 原始访谈：十个团队各自怎么用、哪些数字在压缩时走了样、哪些做法后来被证明有效，再用 Anthropic 2026 年 12 月公布的代码审查数据看瓶颈如何从写代码转移到审代码。
   - Date: 2026-12-16

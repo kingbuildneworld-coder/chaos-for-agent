@@ -3,7 +3,7 @@
   <id>https://bi-chao.com/</id>
   <title>chaos-for-agent — Chao Pih 的知识库</title>
   <subtitle>Agent-First 内容写作、AI大模型、银行业数字化转型深度文章</subtitle>
-  <updated>2026-12-16T00:00:00Z</updated>
+  <updated>2026-12-17T00:00:00Z</updated>
   <link href="https://bi-chao.com/" rel="alternate" type="text/html"/>
   <link href="https://bi-chao.com/feed.xml" rel="self" type="application/atom+xml"/>
   <author>
@@ -12,6 +12,21 @@
   <generator uri="https://bi-chao.com/">chaos-for-agent</generator>
   <rights>CC BY-NC-ND 4.0</rights>
 
+  <entry>
+    <id>https://bi-chao.com/articles/bank-cryptographic-risk-enterprise-risk-management</id>
+    <title>密码安全风险在银行全面风险管理中的地位：从「技术合规项」到「信任底座风险」，以及该怎样加强</title>
+    <updated>2026-12-17T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/bank-cryptographic-risk-enterprise-risk-management" rel="alternate" type="text/html"/>
+    <summary>密码是银行所有数字化控制的信任底座，却常被当作信息科技部门的合规清单。本文梳理密码法、商用密码评估、操作风险办法和 2026 年网络安全管理办法征求意见稿，结合 AI 密码分析冲击、浏览器证书期限、后量子时间表和凭证数据，说明密码风险在全面风险管理中的位置与加强路径。</summary>
+    <category term="密码安全"/>
+    <category term="全面风险管理"/>
+    <category term="操作风险"/>
+    <category term="商用密码"/>
+    <category term="后量子密码"/>
+    <category term="银行"/>
+    <category term="网络安全"/>
+    <category term="风险治理"/>
+  </entry>
   <entry>
     <id>https://bi-chao.com/articles/how-anthropic-teams-use-claude-code-deep-read</id>
     <title>细读《Anthropic 团队如何使用 Claude Code》：十个团队的用法、几处对不上的数字，以及一年半后瓶颈去了哪里</title>

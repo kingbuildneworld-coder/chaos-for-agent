@@ -1,5 +1,23 @@
 [
   {
+    "title": "密码安全风险在银行全面风险管理中的地位：从「技术合规项」到「信任底座风险」，以及该怎样加强",
+    "slug": "bank-cryptographic-risk-enterprise-risk-management",
+    "url": "/articles/bank-cryptographic-risk-enterprise-risk-management.md",
+    "description": "密码是银行所有数字化控制的信任底座，却常被当作信息科技部门的合规清单。本文梳理密码法、商用密码评估、操作风险办法和 2026 年网络安全管理办法征求意见稿，结合 AI 密码分析冲击、浏览器证书期限、后量子时间表和凭证数据，说明密码风险在全面风险管理中的位置与加强路径。",
+    "date": "2026-12-17",
+    "tags": [
+      "密码安全",
+      "全面风险管理",
+      "操作风险",
+      "商用密码",
+      "后量子密码",
+      "银行",
+      "网络安全",
+      "风险治理"
+    ],
+    "schema_type": "Article"
+  },
+  {
     "title": "细读《Anthropic 团队如何使用 Claude Code》：十个团队的用法、几处对不上的数字，以及一年半后瓶颈去了哪里",
     "slug": "how-anthropic-teams-use-claude-code-deep-read",
     "url": "/articles/how-anthropic-teams-use-claude-code-deep-read.md",
