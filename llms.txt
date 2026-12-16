@@ -12,8 +12,12 @@
 - Tutorials: https://bi-chao.com/tutorials/%E4%BB%80%E4%B9%88%E6%98%AF%E9%87%8F%E5%8C%96%E9%87%91%E8%9E%8D_%E4%BA%92%E5%8A%A8%E6%95%99%E7%A8%8B.html
 - Quant course: https://bi-chao.com/quant-course/index.html
 
-## Articles (325)
+## Articles (326)
 
+- [细读《Anthropic 团队如何使用 Claude Code》：十个团队的用法、几处对不上的数字，以及一年半后瓶颈去了哪里](https://bi-chao.com/articles/how-anthropic-teams-use-claude-code-deep-read)
+  - Description: 逐段解读 Anthropic 2025 年 7 月的文章《How Anthropic teams use Claude Code》，并对照其背后 23 页 PDF 原始访谈：十个团队各自怎么用、哪些数字在压缩时走了样、哪些做法后来被证明有效，再用 Anthropic 2026 年 12 月公布的代码审查数据看瓶颈如何从写代码转移到审代码。
+  - Date: 2026-12-16
+  - Tags: Claude Code, Anthropic, AI编程, 智能体, 代码审查, 工程效能
 - [拆开 INTACT-JEPA 的代码：一个 290 万参数的动作头，怎样替掉 9,000 条候选搜索](https://bi-chao.com/articles/intact-jepa-code-deep-dive)
   - Description: 逐文件拆解浙大 zju3dv/INTACT-JEPA 开源仓库：共享意图到动作算子的四槽输入、停梯度的目标调用、每个八帧窗口 7+7 条监督、Direct 与 Guarded A 推理，以及 9 月那次评估修正。笔者在 CPU 上用合成张量验证了梯度路由和推理开销，并指出训练目标视距、专家数据和共享编码器早期不稳三个边界。
   - Date: 2026-12-16
@@ -1317,7 +1321,7 @@
 
 ## Topics (top 10)
 - AI治理: 78 articles → https://bi-chao.com/tags/AI%E6%B2%BB%E7%90%86
-- 智能体: 76 articles → https://bi-chao.com/tags/%E6%99%BA%E8%83%BD%E4%BD%93
+- 智能体: 77 articles → https://bi-chao.com/tags/%E6%99%BA%E8%83%BD%E4%BD%93
 - 金融科技: 61 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%A7%91%E6%8A%80
 - 银行AI: 45 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8CAI
 - 大模型: 44 articles → https://bi-chao.com/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B

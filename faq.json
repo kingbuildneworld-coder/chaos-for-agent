@@ -1,10 +1,34 @@
 {
   "generated_from": "src/index.js (Worker) + articles/*.md",
   "updated": "2026-12-16",
-  "scanned_articles": 325,
-  "articles_with_faq": 143,
-  "total_questions": 641,
+  "scanned_articles": 326,
+  "articles_with_faq": 144,
+  "total_questions": 645,
   "items": [
+    {
+      "slug": "how-anthropic-teams-use-claude-code-deep-read",
+      "title": "细读《Anthropic 团队如何使用 Claude Code》：十个团队的用法、几处对不上的数字，以及一年半后瓶颈去了哪里",
+      "url": "https://bi-chao.com/articles/how-anthropic-teams-use-claude-code-deep-read",
+      "date": "2026-12-16",
+      "faqs": [
+        {
+          "question": "这篇文章是什么时候发的？内容还适用吗？",
+          "answer": "网页版发布于 2025 年 7 月 24 日，背后的 PDF 创建于 2025 年 6 月 4 日。检查点、验证循环、CLAUDE.md 等方法今天仍然适用；但它没有讨论 PR 量暴增后的审查瓶颈，这是 2026 年 Anthropic 自己重点解决的问题。"
+        },
+        {
+          "question": "网页版的数字可靠吗？",
+          "answer": "都是团队自述。和 PDF 对照，有几处取了区间上限或换了团队归属，例如安全团队「快 3 倍」在 PDF 里是 10—15 分钟缩到约 5 分钟。引用时建议以 PDF 为准。"
+        },
+        {
+          "question": "Claude Code 一次就能把任务做对吗？",
+          "answer": "PDF 里 RL 工程团队的说法是：中小型 PR 一次成功的比例约三分之一，其余需要更多引导或人工介入。所以多数团队采用「先提交检查点、不行就回滚重来」的工作方式。"
+        },
+        {
+          "question": "非技术团队真的能用 Claude Code 做出工具吗？",
+          "answer": "材料里的增长营销、产品设计和法务团队都做出了能用的工具，但都依赖两个条件：先用对话把需求拆成分步说明，以及工程同事帮忙完成仓库和权限的初始配置。"
+        }
+      ]
+    },
     {
       "slug": "intact-jepa-code-deep-dive",
       "title": "拆开 INTACT-JEPA 的代码：一个 290 万参数的动作头，怎样替掉 9,000 条候选搜索",

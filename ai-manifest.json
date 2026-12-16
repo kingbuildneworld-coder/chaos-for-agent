@@ -8,7 +8,7 @@
   },
   "content": {
     "format": "Markdown with YAML front matter",
-    "total_articles": 325,
+    "total_articles": 326,
     "update_frequency": "weekly",
     "primary_language": "zh-CN",
     "topics": [
@@ -51,6 +51,20 @@
     "robots_txt": "https://bi-chao.com/robots.txt"
   },
   "articles": [
+    {
+      "slug": "how-anthropic-teams-use-claude-code-deep-read",
+      "title": "细读《Anthropic 团队如何使用 Claude Code》：十个团队的用法、几处对不上的数字，以及一年半后瓶颈去了哪里",
+      "date": "2026-12-16",
+      "description": "逐段解读 Anthropic 2025 年 7 月的文章《How Anthropic teams use Claude Code》，并对照其背后 23 页 PDF 原始访谈：十个团队各自怎么用、哪些数字在压缩时走了样、哪些做法后来被证明有效，再用 Anthropic 2026 年 12 月公布的代码审查数据看瓶颈如何从写代码转移到审代码。",
+      "tags": [
+        "Claude Code",
+        "Anthropic",
+        "AI编程",
+        "智能体",
+        "代码审查",
+        "工程效能"
+      ]
+    },
     {
       "slug": "intact-jepa-code-deep-dive",
       "title": "拆开 INTACT-JEPA 的代码：一个 290 万参数的动作头，怎样替掉 9,000 条候选搜索",
@@ -5268,5 +5282,5 @@
   "license": "CC BY-NC-ND 4.0",
   "last_updated": "2026-12-16",
   "version": "1.1",
-  "total_articles": 325
+  "total_articles": 326
 }
