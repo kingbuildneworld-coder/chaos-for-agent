@@ -3,7 +3,7 @@
   <id>https://bi-chao.com/</id>
   <title>chaos-for-agent — Chao Pih 的知识库</title>
   <subtitle>Agent-First 内容写作、AI大模型、银行业数字化转型深度文章</subtitle>
-  <updated>2026-12-15T00:00:00Z</updated>
+  <updated>2026-12-16T00:00:00Z</updated>
   <link href="https://bi-chao.com/" rel="alternate" type="text/html"/>
   <link href="https://bi-chao.com/feed.xml" rel="self" type="application/atom+xml"/>
   <author>
@@ -12,6 +12,19 @@
   <generator uri="https://bi-chao.com/">chaos-for-agent</generator>
   <rights>CC BY-NC-ND 4.0</rights>
 
+  <entry>
+    <id>https://bi-chao.com/articles/intact-jepa-code-deep-dive</id>
+    <title>拆开 INTACT-JEPA 的代码：一个 290 万参数的动作头，怎样替掉 9,000 条候选搜索</title>
+    <updated>2026-12-16T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/intact-jepa-code-deep-dive" rel="alternate" type="text/html"/>
+    <summary>逐文件拆解浙大 zju3dv/INTACT-JEPA 开源仓库：共享意图到动作算子的四槽输入、停梯度的目标调用、每个八帧窗口 7+7 条监督、Direct 与 Guarded A 推理，以及 9 月那次评估修正。笔者在 CPU 上用合成张量验证了梯度路由和推理开销，并指出训练目标视距、专家数据和共享编码器早期不稳三个边界。</summary>
+    <category term="INTACT"/>
+    <category term="JEPA"/>
+    <category term="世界模型"/>
+    <category term="代码解读"/>
+    <category term="模仿学习"/>
+    <category term="机器人控制"/>
+  </entry>
   <entry>
     <id>https://bi-chao.com/articles/brockman-fortune-brainstorm-ai-singularity-pqc-bank</id>
     <title>「奇点前夕」的账单：Brockman 在《财富》Brainstorm AI 的七个话题，与银行业的 2027</title>

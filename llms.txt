@@ -12,8 +12,12 @@
 - Tutorials: https://bi-chao.com/tutorials/%E4%BB%80%E4%B9%88%E6%98%AF%E9%87%8F%E5%8C%96%E9%87%91%E8%9E%8D_%E4%BA%92%E5%8A%A8%E6%95%99%E7%A8%8B.html
 - Quant course: https://bi-chao.com/quant-course/index.html
 
-## Articles (324)
+## Articles (325)
 
+- [拆开 INTACT-JEPA 的代码：一个 290 万参数的动作头，怎样替掉 9,000 条候选搜索](https://bi-chao.com/articles/intact-jepa-code-deep-dive)
+  - Description: 逐文件拆解浙大 zju3dv/INTACT-JEPA 开源仓库：共享意图到动作算子的四槽输入、停梯度的目标调用、每个八帧窗口 7+7 条监督、Direct 与 Guarded A 推理，以及 9 月那次评估修正。笔者在 CPU 上用合成张量验证了梯度路由和推理开销，并指出训练目标视距、专家数据和共享编码器早期不稳三个边界。
+  - Date: 2026-12-16
+  - Tags: INTACT, JEPA, 世界模型, 代码解读, 模仿学习, 机器人控制
 - [「奇点前夕」的账单：Brockman 在《财富》Brainstorm AI 的七个话题，与银行业的 2027](https://bi-chao.com/articles/brockman-fortune-brainstorm-ai-singularity-pqc-bank)
   - Description: OpenAI 总裁 Greg Brockman 2026 年 12 月 8 日在《财富》Brainstorm AI 闭幕对谈中，谈了奇点前夕、2027 年上半年完成后量子密码迁移、政府协同与能力管控、人类掌控与对齐、二进制扫描网络安全服务、2027 年 IPO 和个人智能体 Dots。本文逐项核对原话，并对照 G7、BaFin、金管局与国内银行实践，给出银行的应对清单。
   - Date: 2026-12-15

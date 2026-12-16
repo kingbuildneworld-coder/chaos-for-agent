@@ -1,5 +1,21 @@
 [
   {
+    "title": "拆开 INTACT-JEPA 的代码：一个 290 万参数的动作头，怎样替掉 9,000 条候选搜索",
+    "slug": "intact-jepa-code-deep-dive",
+    "url": "/articles/intact-jepa-code-deep-dive.md",
+    "description": "逐文件拆解浙大 zju3dv/INTACT-JEPA 开源仓库：共享意图到动作算子的四槽输入、停梯度的目标调用、每个八帧窗口 7+7 条监督、Direct 与 Guarded A 推理，以及 9 月那次评估修正。笔者在 CPU 上用合成张量验证了梯度路由和推理开销，并指出训练目标视距、专家数据和共享编码器早期不稳三个边界。",
+    "date": "2026-12-16",
+    "tags": [
+      "INTACT",
+      "JEPA",
+      "世界模型",
+      "代码解读",
+      "模仿学习",
+      "机器人控制"
+    ],
+    "schema_type": "Article"
+  },
+  {
     "title": "「奇点前夕」的账单：Brockman 在《财富》Brainstorm AI 的七个话题，与银行业的 2027",
     "slug": "brockman-fortune-brainstorm-ai-singularity-pqc-bank",
     "url": "/articles/brockman-fortune-brainstorm-ai-singularity-pqc-bank.md",
