@@ -3,7 +3,7 @@
   <id>https://bi-chao.com/</id>
   <title>chaos-for-agent — Chao Pih 的知识库</title>
   <subtitle>Agent-First 内容写作、AI大模型、银行业数字化转型深度文章</subtitle>
-  <updated>2026-12-17T00:00:00Z</updated>
+  <updated>2026-12-18T00:00:00Z</updated>
   <link href="https://bi-chao.com/" rel="alternate" type="text/html"/>
   <link href="https://bi-chao.com/feed.xml" rel="self" type="application/atom+xml"/>
   <author>
@@ -12,6 +12,21 @@
   <generator uri="https://bi-chao.com/">chaos-for-agent</generator>
   <rights>CC BY-NC-ND 4.0</rights>
 
+  <entry>
+    <id>https://bi-chao.com/articles/shanghai-asset-management-llm-guide-2026-reading</id>
+    <title>解读《资产管理大模型应用实践与指南 2026》：两年之间，重心从「16 个场景」转到「可信」与「Agent 边界」</title>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/shanghai-asset-management-llm-guide-2026-reading" rel="alternate" type="text/html"/>
+    <summary>2026 年 12 月 16 日，智能投研技术联盟在上海临港发布《资产管理大模型应用实践与指南 2026》。全文尚未公开，本文依据官方及媒体报道，并与 2024 年 12 月首版的公开章节对照，梳理新版重心从场景清单转向可信、Agent 边界、评测和安全闭环的变化，并说明对银行理财和资管机构意味着什么。</summary>
+    <category term="资产管理"/>
+    <category term="大模型"/>
+    <category term="智能体"/>
+    <category term="模型治理"/>
+    <category term="金融AI安全"/>
+    <category term="评测体系"/>
+    <category term="上海"/>
+    <category term="银行理财"/>
+  </entry>
   <entry>
     <id>https://bi-chao.com/articles/bank-cryptographic-risk-enterprise-risk-management</id>
     <title>密码安全风险在银行全面风险管理中的地位：从「技术合规项」到「信任底座风险」，以及该怎样加强</title>

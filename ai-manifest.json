@@ -8,7 +8,7 @@
   },
   "content": {
     "format": "Markdown with YAML front matter",
-    "total_articles": 333,
+    "total_articles": 334,
     "update_frequency": "weekly",
     "primary_language": "zh-CN",
     "topics": [
@@ -51,6 +51,22 @@
     "robots_txt": "https://bi-chao.com/robots.txt"
   },
   "articles": [
+    {
+      "slug": "shanghai-asset-management-llm-guide-2026-reading",
+      "title": "解读《资产管理大模型应用实践与指南 2026》：两年之间，重心从「16 个场景」转到「可信」与「Agent 边界」",
+      "date": "2026-12-18",
+      "description": "2026 年 12 月 16 日，智能投研技术联盟在上海临港发布《资产管理大模型应用实践与指南 2026》。全文尚未公开，本文依据官方及媒体报道，并与 2024 年 12 月首版的公开章节对照，梳理新版重心从场景清单转向可信、Agent 边界、评测和安全闭环的变化，并说明对银行理财和资管机构意味着什么。",
+      "tags": [
+        "资产管理",
+        "大模型",
+        "智能体",
+        "模型治理",
+        "金融AI安全",
+        "评测体系",
+        "上海",
+        "银行理财"
+      ]
+    },
     {
       "slug": "bank-cryptographic-risk-enterprise-risk-management",
       "title": "密码安全风险在银行全面风险管理中的地位：从「技术合规项」到「信任底座风险」，以及该怎样加强",
@@ -5387,7 +5403,7 @@
     }
   ],
   "license": "CC BY-NC-ND 4.0",
-  "last_updated": "2026-12-17",
+  "last_updated": "2026-12-18",
   "version": "1.1",
-  "total_articles": 333
+  "total_articles": 334
 }
