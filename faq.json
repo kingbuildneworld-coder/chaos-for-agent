@@ -1,10 +1,34 @@
 {
   "generated_from": "src/index.js (Worker) + articles/*.md",
   "updated": "2026-12-18",
-  "scanned_articles": 334,
-  "articles_with_faq": 146,
-  "total_questions": 653,
+  "scanned_articles": 335,
+  "articles_with_faq": 147,
+  "total_questions": 657,
   "items": [
+    {
+      "slug": "a16z-big-ideas-2027-11-investors-ai-opportunities",
+      "title": "深读 a16z《11 位投资人眼中 AI 最大的机会》：八个想法背后的同一条主线，是「谁拥有闭环」",
+      "url": "https://bi-chao.com/articles/a16z-big-ideas-2027-11-investors-ai-opportunities",
+      "date": "2026-12-18",
+      "faqs": [
+        {
+          "question": "这期节目最核心的观点是什么？",
+          "answer": "笔者的概括是：能完全数字化定义的工作，模型会越来越擅长；真正的优势来自拥有「设计、执行、测试、迭代」闭环，以及掌握失败实验、隐性经验、临床标注等过程数据。"
+        },
+        {
+          "question": "为什么安全被放在最后，而且分量很重？",
+          "answer": "三位投资人认为，随着企业自己搭建和后训练 AI 系统，AI 实验室的安全问题会变成每家公司的问题，主要责任在部署方。同时，AI 降低了持续渗透测试的成本，防御方可以先于攻击者发现暴露面。"
+        },
+        {
+          "question": "生物计算离现实有多远？",
+          "answer": "发言人 Guy Wuollet 自己表示，2027 年可能只会看到最早的版本，不会成为消费品；最先的应用是药物测试，编码输入仍是难题。"
+        },
+        {
+          "question": "银行最值得借鉴的是哪一点？",
+          "answer": "笔者认为是以部署方身份对智能体安全负全责：管好智能体的身份和权限，清理闲置工具，持续测试，并把这些能力做成可审计的证据。"
+        }
+      ]
+    },
     {
       "slug": "shanghai-asset-management-llm-guide-2026-reading",
       "title": "解读《资产管理大模型应用实践与指南 2026》：两年之间，重心从「16 个场景」转到「可信」与「Agent 边界」",

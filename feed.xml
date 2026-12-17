@@ -13,6 +13,21 @@
   <rights>CC BY-NC-ND 4.0</rights>
 
   <entry>
+    <id>https://bi-chao.com/articles/a16z-big-ideas-2027-11-investors-ai-opportunities</id>
+    <title>深读 a16z《11 位投资人眼中 AI 最大的机会》：八个想法背后的同一条主线，是「谁拥有闭环」</title>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/a16z-big-ideas-2027-11-investors-ai-opportunities" rel="alternate" type="text/html"/>
+    <summary>2026 年 12 月 16 日，a16z 发布年度 Big Ideas 节目，11 位投资人谈 2027 年的 AI 机会：硬件工程、降本、为科学家建模、编程方法外溢、按客户自适应的软件、生物计算、医疗机器人、安全即护城河。本文逐条梳理原话，提炼「拥有设计到执行的闭环」这条主线，指出其中的利益相关与证据缺口，并分析对银行的启示。</summary>
+    <category term="a16z"/>
+    <category term="风险投资"/>
+    <category term="AI机会"/>
+    <category term="智能体安全"/>
+    <category term="物理AI"/>
+    <category term="可验证奖励"/>
+    <category term="银行"/>
+    <category term="趋势研判"/>
+  </entry>
+  <entry>
     <id>https://bi-chao.com/articles/shanghai-asset-management-llm-guide-2026-reading</id>
     <title>解读《资产管理大模型应用实践与指南 2026》：两年之间，重心从「16 个场景」转到「可信」与「Agent 边界」</title>
     <updated>2026-12-18T00:00:00Z</updated>
