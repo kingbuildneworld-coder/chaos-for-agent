@@ -18,6 +18,24 @@
     "schema_type": "Article"
   },
   {
+    "title": "云端大模型能不能碰银行敏感数据：WorkBuddy AICC 机密计算的银行合规与量子风险拆解",
+    "slug": "tencent-workbuddy-aicc-confidential-computing-bank-risk",
+    "url": "/articles/tencent-workbuddy-aicc-confidential-computing-bank-risk.md",
+    "description": "2026年12月16日腾讯WorkBuddy企业版上线AICC机密计算模型，首批GLM-5.3、GLM-5.2与DeepSeek-V4.1-Flash AICC，依托TEE、远程证明、端到端加密与BYOK实现云端推理可用不可见。本文从银行视角拆解底层技术路线，对照监管AI指导意见与数据安全要求评估合规边界，分析侧信道与量子计算影响，给出准入清单与残留风险。",
+    "date": "2026-12-17",
+    "tags": [
+      "机密计算",
+      "TEE可信执行环境",
+      "银行数据安全",
+      "大模型合规",
+      "后量子密码",
+      "远程证明",
+      "风险管理",
+      "外包风控"
+    ],
+    "schema_type": "Article"
+  },
+  {
     "title": "细读《Anthropic 团队如何使用 Claude Code》：十个团队的用法、几处对不上的数字，以及一年半后瓶颈去了哪里",
     "slug": "how-anthropic-teams-use-claude-code-deep-read",
     "url": "/articles/how-anthropic-teams-use-claude-code-deep-read.md",

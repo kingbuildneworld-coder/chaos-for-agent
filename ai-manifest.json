@@ -8,7 +8,7 @@
   },
   "content": {
     "format": "Markdown with YAML front matter",
-    "total_articles": 327,
+    "total_articles": 328,
     "update_frequency": "weekly",
     "primary_language": "zh-CN",
     "topics": [
@@ -65,6 +65,22 @@
         "银行",
         "网络安全",
         "风险治理"
+      ]
+    },
+    {
+      "slug": "tencent-workbuddy-aicc-confidential-computing-bank-risk",
+      "title": "云端大模型能不能碰银行敏感数据：WorkBuddy AICC 机密计算的银行合规与量子风险拆解",
+      "date": "2026-12-17",
+      "description": "2026年12月16日腾讯WorkBuddy企业版上线AICC机密计算模型，首批GLM-5.3、GLM-5.2与DeepSeek-V4.1-Flash AICC，依托TEE、远程证明、端到端加密与BYOK实现云端推理可用不可见。本文从银行视角拆解底层技术路线，对照监管AI指导意见与数据安全要求评估合规边界，分析侧信道与量子计算影响，给出准入清单与残留风险。",
+      "tags": [
+        "机密计算",
+        "TEE可信执行环境",
+        "银行数据安全",
+        "大模型合规",
+        "后量子密码",
+        "远程证明",
+        "风险管理",
+        "外包风控"
       ]
     },
     {
@@ -5298,5 +5314,5 @@
   "license": "CC BY-NC-ND 4.0",
   "last_updated": "2026-12-17",
   "version": "1.1",
-  "total_articles": 327
+  "total_articles": 328
 }

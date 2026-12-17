@@ -12,12 +12,16 @@
 - Tutorials: https://bi-chao.com/tutorials/%E4%BB%80%E4%B9%88%E6%98%AF%E9%87%8F%E5%8C%96%E9%87%91%E8%9E%8D_%E4%BA%92%E5%8A%A8%E6%95%99%E7%A8%8B.html
 - Quant course: https://bi-chao.com/quant-course/index.html
 
-## Articles (327)
+## Articles (328)
 
 - [密码安全风险在银行全面风险管理中的地位：从「技术合规项」到「信任底座风险」，以及该怎样加强](https://bi-chao.com/articles/bank-cryptographic-risk-enterprise-risk-management)
   - Description: 密码是银行所有数字化控制的信任底座，却常被当作信息科技部门的合规清单。本文梳理密码法、商用密码评估、操作风险办法和 2026 年网络安全管理办法征求意见稿，结合 AI 密码分析冲击、浏览器证书期限、后量子时间表和凭证数据，说明密码风险在全面风险管理中的位置与加强路径。
   - Date: 2026-12-17
   - Tags: 密码安全, 全面风险管理, 操作风险, 商用密码, 后量子密码, 银行, 网络安全, 风险治理
+- [云端大模型能不能碰银行敏感数据：WorkBuddy AICC 机密计算的银行合规与量子风险拆解](https://bi-chao.com/articles/tencent-workbuddy-aicc-confidential-computing-bank-risk)
+  - Description: 2026年12月16日腾讯WorkBuddy企业版上线AICC机密计算模型，首批GLM-5.3、GLM-5.2与DeepSeek-V4.1-Flash AICC，依托TEE、远程证明、端到端加密与BYOK实现云端推理可用不可见。本文从银行视角拆解底层技术路线，对照监管AI指导意见与数据安全要求评估合规边界，分析侧信道与量子计算影响，给出准入清单与残留风险。
+  - Date: 2026-12-17
+  - Tags: 机密计算, TEE可信执行环境, 银行数据安全, 大模型合规, 后量子密码, 远程证明, 风险管理, 外包风控
 - [细读《Anthropic 团队如何使用 Claude Code》：十个团队的用法、几处对不上的数字，以及一年半后瓶颈去了哪里](https://bi-chao.com/articles/how-anthropic-teams-use-claude-code-deep-read)
   - Description: 逐段解读 Anthropic 2025 年 7 月的文章《How Anthropic teams use Claude Code》，并对照其背后 23 页 PDF 原始访谈：十个团队各自怎么用、哪些数字在压缩时走了样、哪些做法后来被证明有效，再用 Anthropic 2026 年 12 月公布的代码审查数据看瓶颈如何从写代码转移到审代码。
   - Date: 2026-12-16
@@ -1329,7 +1333,7 @@
 - 金融科技: 61 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%A7%91%E6%8A%80
 - 银行AI: 45 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8CAI
 - 大模型: 44 articles → https://bi-chao.com/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B
-- 风险管理: 38 articles → https://bi-chao.com/tags/%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
+- 风险管理: 39 articles → https://bi-chao.com/tags/%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
 - 模型风险管理: 32 articles → https://bi-chao.com/tags/%E6%A8%A1%E5%9E%8B%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
 - 银行风控: 28 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8C%E9%A3%8E%E6%8E%A7
 - 金融监管: 25 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%9B%91%E7%AE%A1
