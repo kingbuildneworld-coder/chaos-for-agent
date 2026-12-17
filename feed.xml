@@ -43,6 +43,20 @@
     <category term="外包风控"/>
   </entry>
   <entry>
+    <id>https://bi-chao.com/articles/bank-ai-resilience-demonstrated-capability-supervision</id>
+    <title>AI韧性要看真能力</title>
+    <updated>2026-12-16T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/bank-ai-resilience-demonstrated-capability-supervision" rel="alternate" type="text/html"/>
+    <summary>从银行风控一线解读2026年12月BIS转载的央行监管演讲与FCA、EBA、国内AI指导意见：AI监管正从制度文本合规转向压力下可恢复、可干预、可问责的能力验证；风险视野从金融机构互联扩展到共同技术依赖，治理从事后复盘转向前瞻识别。文章梳理已查证事实、口径边界和银行落地清单。</summary>
+    <category term="AI治理"/>
+    <category term="运营韧性"/>
+    <category term="监管科技"/>
+    <category term="智能体问责"/>
+    <category term="第三方风险"/>
+    <category term="银行风控"/>
+    <category term="压力测试"/>
+  </entry>
+  <entry>
     <id>https://bi-chao.com/articles/how-anthropic-teams-use-claude-code-deep-read</id>
     <title>细读《Anthropic 团队如何使用 Claude Code》：十个团队的用法、几处对不上的数字，以及一年半后瓶颈去了哪里</title>
     <updated>2026-12-16T00:00:00Z</updated>
@@ -95,6 +109,20 @@
     <category term="Yann LeCun"/>
   </entry>
   <entry>
+    <id>https://bi-chao.com/articles/bank-ai-provider-concentration-common-mode-risk</id>
+    <title>AI供应链的共同故障</title>
+    <updated>2026-12-14T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/bank-ai-provider-concentration-common-mode-risk" rel="alternate" type="text/html"/>
+    <summary>从银行风控视角拆解AI供应商集中度与共同故障风险：基于BoE/FCA 2026 AI Consortium报告、EBA 2026创新趋势、FSB负责任AI实践、ECB金融稳定分析和国内AI指导意见，梳理模型、云、数据、更新通道、嵌入AI等隐性依赖，区分已查证事实与延伸判断，给出依赖图谱、挑战者模型、降级预案、变更留痕和合同审计清单。</summary>
+    <category term="AI供应链"/>
+    <category term="集中度风险"/>
+    <category term="第三方风险"/>
+    <category term="模型治理"/>
+    <category term="银行风控"/>
+    <category term="运营韧性"/>
+    <category term="智能体治理"/>
+  </entry>
+  <entry>
     <id>https://bi-chao.com/articles/jepa-survey-embeddings</id>
     <title>JEPA 综述：从 I-JEPA 到 V-JEPA 2.1、LeJEPA、VL-JEPA，「在嵌入空间里预测」到底学到了什么样的表示</title>
     <updated>2026-12-14T00:00:00Z</updated>
@@ -106,6 +134,34 @@
     <category term="世界模型"/>
     <category term="Embedding"/>
     <category term="Yann LeCun"/>
+  </entry>
+  <entry>
+    <id>https://bi-chao.com/articles/quantum-2035-pqc-qkd-bank-risk-migration</id>
+    <title>银行密码迁移时间窗</title>
+    <updated>2026-12-13T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/quantum-2035-pqc-qkd-bank-risk-migration" rel="alternate" type="text/html"/>
+    <summary>2026年12月12日，潘建伟在2026量子科技和产业大会报告中提出，2035年有望出现容错通用量子计算机并对现行公钥密码构成实质威胁，建议及早迁移抗量子密码并采用量子保密通信与PQC混合路线。本文区分科研预判、标准现状与工程边界，从银行风控视角分析先收集后解密风险、密码敏捷、资产清单、混合路线与供应商治理。</summary>
+    <category term="量子安全"/>
+    <category term="后量子密码"/>
+    <category term="QKD"/>
+    <category term="银行风控"/>
+    <category term="密码敏捷"/>
+    <category term="金融基础设施"/>
+    <category term="AI密码分析"/>
+  </entry>
+  <entry>
+    <id>https://bi-chao.com/articles/insurance-agentic-ai-governance-risk-lessons-bank</id>
+    <title>保险智能体的风控镜鉴</title>
+    <updated>2026-12-12T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/insurance-agentic-ai-governance-risk-lessons-bank" rel="alternate" type="text/html"/>
+    <summary>日内瓦协会2026年12月报告调研53家保险与再保险机构，显示六成已生产或规模化采用智能体AI，收益暂集中于效率，治理、流程重构、数据与复合型人才是规模化关键。本文核验调研口径与风险边界，并提炼对银行智能体治理、人在回路、编排层权限和成本控制的镜鉴。</summary>
+    <category term="保险科技"/>
+    <category term="智能体"/>
+    <category term="AI治理"/>
+    <category term="人在回路"/>
+    <category term="第三方风险"/>
+    <category term="银行风控"/>
+    <category term="复合型人才"/>
   </entry>
   <entry>
     <id>https://bi-chao.com/articles/bis-anchoring-trust-money-beyond-stablecoins-bank</id>
@@ -120,6 +176,20 @@
     <category term="银行风险管理"/>
     <category term="金融监管"/>
     <category term="数字金融"/>
+  </entry>
+  <entry>
+    <id>https://bi-chao.com/articles/ecb-elderson-ai-bank-balance-sheet-credit-deposit-risk</id>
+    <title>AI 让银行两端同时承压</title>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/ecb-elderson-ai-bank-balance-sheet-credit-deposit-risk" rel="alternate" type="text/html"/>
+    <summary>2026年12月9日ECB监管副主席Elderson讲话把AI对银行的挑战归纳为竞争格局、资产负债表两端与操作冲击三层。本文聚焦国内讨论尚不充分的资产端与负债端：被AI颠覆的传统借款人、AI生态杠杆与表外承诺、数据中心贷款集中度，以及AI助手推动下存款黏性下降；区分ECB已发布数据、讲话判断与笔者落地清单，并衔接本站已覆盖的网络韧性与后量子密码专题。</summary>
+    <category term="ECB"/>
+    <category term="信用风险"/>
+    <category term="存款稳定性"/>
+    <category term="第三方集中度"/>
+    <category term="银行风险管理"/>
+    <category term="AI治理"/>
+    <category term="流动性风险"/>
   </entry>
   <entry>
     <id>https://bi-chao.com/articles/limit-embedding-retrieval-limits-bank-rag</id>
