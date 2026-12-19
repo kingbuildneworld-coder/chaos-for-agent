@@ -12,8 +12,12 @@
 - Tutorials: https://bi-chao.com/tutorials/%E4%BB%80%E4%B9%88%E6%98%AF%E9%87%8F%E5%8C%96%E9%87%91%E8%9E%8D_%E4%BA%92%E5%8A%A8%E6%95%99%E7%A8%8B.html
 - Quant course: https://bi-chao.com/quant-course/index.html
 
-## Articles (335)
+## Articles (336)
 
+- [GUI智能体只做桥接](https://bi-chao.com/articles/bank-legacy-computer-use-saydo-gui-agent)
+  - Description: 从银行风控一线分析 computer use（截图识别—动作生成—执行反馈）在无 API 老旧业务与数据系统中的适用边界：参考 SayDo 桌面代理的危险操作确认机制与 SayDo 安全基准的闭环行动证据，梳理只读查询、对账、工单草拟、回归测试等桥接场景，以及界面漂移、提示注入、凭证泄露、责任链模糊等风险和管控清单。
+  - Date: 2026-12-19
+  - Tags: Computer Use, 老旧系统, GUI智能体, RPA, 银行风控, 模型风险, 审计留痕
 - [深读 a16z《11 位投资人眼中 AI 最大的机会》：八个想法背后的同一条主线，是「谁拥有闭环」](https://bi-chao.com/articles/a16z-big-ideas-2027-11-investors-ai-opportunities)
   - Description: 2026 年 12 月 16 日，a16z 发布年度 Big Ideas 节目，11 位投资人谈 2027 年的 AI 机会：硬件工程、降本、为科学家建模、编程方法外溢、按客户自适应的软件、生物计算、医疗机器人、安全即护城河。本文逐条梳理原话，提炼「拥有设计到执行的闭环」这条主线，指出其中的利益相关与证据缺口，并分析对银行的启示。
   - Date: 2026-12-18
@@ -1362,7 +1366,7 @@
 - 大模型: 45 articles → https://bi-chao.com/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B
 - 银行AI: 45 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8CAI
 - 风险管理: 39 articles → https://bi-chao.com/tags/%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
-- 银行风控: 32 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8C%E9%A3%8E%E6%8E%A7
+- 银行风控: 33 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8C%E9%A3%8E%E6%8E%A7
 - 模型风险管理: 32 articles → https://bi-chao.com/tags/%E6%A8%A1%E5%9E%8B%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
 - 金融监管: 25 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%9B%91%E7%AE%A1
 - AI安全: 24 articles → https://bi-chao.com/tags/AI%E5%AE%89%E5%85%A8
