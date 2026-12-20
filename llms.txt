@@ -12,12 +12,16 @@
 - Tutorials: https://bi-chao.com/tutorials/%E4%BB%80%E4%B9%88%E6%98%AF%E9%87%8F%E5%8C%96%E9%87%91%E8%9E%8D_%E4%BA%92%E5%8A%A8%E6%95%99%E7%A8%8B.html
 - Quant course: https://bi-chao.com/quant-course/index.html
 
-## Articles (343)
+## Articles (344)
 
 - [2027，银行补时间差](https://bi-chao.com/articles/2027-banking-ai-time-displacement)
   - Description: Elad Gil 在《AI 10X in 2027》中提出能力指数增长、认知与部署线性扩散的“时间错位”。本文逐条核验其 2027 判断，拆解智能体蜂群、网络安全、组织重构、资本与劳动可互换对银行业的冲击，并给出银行在治理、架构、人才与岗位上的应对路线。
   - Date: 2026-12-21
   - Tags: Elad Gil, AI 10X in 2027, 银行业, 智能体, AI治理, 网络安全, 银行从业者
+- [智能体动了钱，谁负责](https://bi-chao.com/articles/agentic-payments-who-is-liable)
+  - Description: 2026年12月19日，PNC 更新数字服务协议，禁止第三方 AI 智能体动用客户账户资金，并将客户授权智能体的交易与数据访问责任归于客户；美国信用社协会致函 CFPB，要求明确 Reg E/Reg Z 下智能体越权、出错或被操纵时的责任；纽约 DFS 与美联储也接连发声。本文拆解智能体支付的责任链、证据链与银行治理方案。
+  - Date: 2026-12-21
+  - Tags: 智能体支付, 责任边界, Reg E, CFPB, 银行风控, AI治理, Agentic Banking
 - [智能体批量产出科学猜想之后：科研会不会被 AI 巨头垄断](https://bi-chao.com/articles/anthropic-claude-conjectures-agentic-discovery-research-monopoly)
   - Description: Anthropic 用数千个 Claude 智能体在公开生物数据中筛出 270 项猜想并配套最高 1 亿美元验证资助。本文拆解其发现流程与可复现性证据，分析智能体科研如何拉大科研资源差距、哪些环节可能被少数 AI 厂商垄断，以及算力、模型、数据、实验与人才五道门槛；并给出弱势科研部门与群体可走的开放模型、公共数据、实验差异化、领域知识与协作联盟等竞争路径。
   - Date: 2026-12-21
@@ -1388,13 +1392,13 @@
   - Tags: 数字人民币, 智能经济, 数字货币, 智能合约, 跨境支付, mBridge, CIPS, 金融基础设施, 货币数字化, 普惠金融
 
 ## Topics (top 10)
-- AI治理: 83 articles → https://bi-chao.com/tags/AI%E6%B2%BB%E7%90%86
+- AI治理: 84 articles → https://bi-chao.com/tags/AI%E6%B2%BB%E7%90%86
 - 智能体: 82 articles → https://bi-chao.com/tags/%E6%99%BA%E8%83%BD%E4%BD%93
 - 金融科技: 61 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%A7%91%E6%8A%80
 - 大模型: 47 articles → https://bi-chao.com/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B
 - 银行AI: 47 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8CAI
 - 风险管理: 39 articles → https://bi-chao.com/tags/%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
-- 银行风控: 35 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8C%E9%A3%8E%E6%8E%A7
+- 银行风控: 36 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8C%E9%A3%8E%E6%8E%A7
 - 模型风险管理: 32 articles → https://bi-chao.com/tags/%E6%A8%A1%E5%9E%8B%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
 - 金融监管: 25 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%9B%91%E7%AE%A1
 - AI安全: 24 articles → https://bi-chao.com/tags/AI%E5%AE%89%E5%85%A8

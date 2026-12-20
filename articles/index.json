@@ -17,6 +17,23 @@
     "schema_type": "Article"
   },
   {
+    "title": "智能体动了钱，谁负责",
+    "slug": "agentic-payments-who-is-liable",
+    "url": "/articles/agentic-payments-who-is-liable.md",
+    "description": "2026年12月19日，PNC 更新数字服务协议，禁止第三方 AI 智能体动用客户账户资金，并将客户授权智能体的交易与数据访问责任归于客户；美国信用社协会致函 CFPB，要求明确 Reg E/Reg Z 下智能体越权、出错或被操纵时的责任；纽约 DFS 与美联储也接连发声。本文拆解智能体支付的责任链、证据链与银行治理方案。",
+    "date": "2026-12-21",
+    "tags": [
+      "智能体支付",
+      "责任边界",
+      "Reg E",
+      "CFPB",
+      "银行风控",
+      "AI治理",
+      "Agentic Banking"
+    ],
+    "schema_type": "Article"
+  },
+  {
     "title": "智能体批量产出科学猜想之后：科研会不会被 AI 巨头垄断",
     "slug": "anthropic-claude-conjectures-agentic-discovery-research-monopoly",
     "url": "/articles/anthropic-claude-conjectures-agentic-discovery-research-monopoly.md",
