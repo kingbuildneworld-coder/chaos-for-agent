@@ -17,6 +17,23 @@
     "schema_type": "Article"
   },
   {
+    "title": "LabDojo：借骨架，不借物理",
+    "slug": "labdojo-aerospace-testing-scaffold-not-physics",
+    "url": "/articles/labdojo-aerospace-testing-scaffold-not-physics.md",
+    "description": "LabDojo 是面向湿实验 AI 智能体的工厂级仿真平台，不是航天检测软件。本文拆解它的 LabWorld、official_ops、故障注入、样本谱系与回放机制，逐项评估振动、热真空、重力试验能借鉴什么，为什么物理模型、标准符合性与安全联锁不能照搬，并给出航天试验智能体的分层架构与落地路线。",
+    "date": "2026-12-21",
+    "tags": [
+      "LabDojo",
+      "航天试验",
+      "振动试验",
+      "热真空试验",
+      "AI智能体",
+      "数字孪生",
+      "安全治理"
+    ],
+    "schema_type": "Article"
+  },
+  {
     "title": "二维码里的权重补丁",
     "slug": "qr-code-weight-patch-model-integrity-risk",
     "url": "/articles/qr-code-weight-patch-model-integrity-risk.md",

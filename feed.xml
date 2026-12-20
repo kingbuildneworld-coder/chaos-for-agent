@@ -27,6 +27,20 @@
     <category term="Mac本地部署"/>
   </entry>
   <entry>
+    <id>https://bi-chao.com/articles/labdojo-aerospace-testing-scaffold-not-physics</id>
+    <title>LabDojo：借骨架，不借物理</title>
+    <updated>2026-12-21T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/labdojo-aerospace-testing-scaffold-not-physics" rel="alternate" type="text/html"/>
+    <summary>LabDojo 是面向湿实验 AI 智能体的工厂级仿真平台，不是航天检测软件。本文拆解它的 LabWorld、official_ops、故障注入、样本谱系与回放机制，逐项评估振动、热真空、重力试验能借鉴什么，为什么物理模型、标准符合性与安全联锁不能照搬，并给出航天试验智能体的分层架构与落地路线。</summary>
+    <category term="LabDojo"/>
+    <category term="航天试验"/>
+    <category term="振动试验"/>
+    <category term="热真空试验"/>
+    <category term="AI智能体"/>
+    <category term="数字孪生"/>
+    <category term="安全治理"/>
+  </entry>
+  <entry>
     <id>https://bi-chao.com/articles/qr-code-weight-patch-model-integrity-risk</id>
     <title>二维码里的权重补丁</title>
     <updated>2026-12-21T00:00:00Z</updated>
