@@ -8,7 +8,7 @@
   },
   "content": {
     "format": "Markdown with YAML front matter",
-    "total_articles": 341,
+    "total_articles": 343,
     "update_frequency": "weekly",
     "primary_language": "zh-CN",
     "topics": [
@@ -51,6 +51,37 @@
     "robots_txt": "https://bi-chao.com/robots.txt"
   },
   "articles": [
+    {
+      "slug": "2027-banking-ai-time-displacement",
+      "title": "2027，银行补时间差",
+      "date": "2026-12-21",
+      "description": "Elad Gil 在《AI 10X in 2027》中提出能力指数增长、认知与部署线性扩散的“时间错位”。本文逐条核验其 2027 判断，拆解智能体蜂群、网络安全、组织重构、资本与劳动可互换对银行业的冲击，并给出银行在治理、架构、人才与岗位上的应对路线。",
+      "tags": [
+        "Elad Gil",
+        "AI 10X in 2027",
+        "银行业",
+        "智能体",
+        "AI治理",
+        "网络安全",
+        "银行从业者"
+      ]
+    },
+    {
+      "slug": "anthropic-claude-conjectures-agentic-discovery-research-monopoly",
+      "title": "智能体批量产出科学猜想之后：科研会不会被 AI 巨头垄断",
+      "date": "2026-12-21",
+      "description": "Anthropic 用数千个 Claude 智能体在公开生物数据中筛出 270 项猜想并配套最高 1 亿美元验证资助。本文拆解其发现流程与可复现性证据，分析智能体科研如何拉大科研资源差距、哪些环节可能被少数 AI 厂商垄断，以及算力、模型、数据、实验与人才五道门槛；并给出弱势科研部门与群体可走的开放模型、公共数据、实验差异化、领域知识与协作联盟等竞争路径。",
+      "tags": [
+        "AI科研",
+        "智能体",
+        "科学发现",
+        "算力鸿沟",
+        "开放模型",
+        "科研公平",
+        "Anthropic",
+        "大模型"
+      ]
+    },
     {
       "slug": "deepinfer-cluster-not-single-node",
       "title": "DeepInfer：强在集群，不在单机",
@@ -5512,5 +5543,5 @@
   "license": "CC BY-NC-ND 4.0",
   "last_updated": "2026-12-21",
   "version": "1.1",
-  "total_articles": 341
+  "total_articles": 343
 }
