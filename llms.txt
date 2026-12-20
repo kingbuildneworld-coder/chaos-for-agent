@@ -12,8 +12,12 @@
 - Tutorials: https://bi-chao.com/tutorials/%E4%BB%80%E4%B9%88%E6%98%AF%E9%87%8F%E5%8C%96%E9%87%91%E8%9E%8D_%E4%BA%92%E5%8A%A8%E6%95%99%E7%A8%8B.html
 - Quant course: https://bi-chao.com/quant-course/index.html
 
-## Articles (337)
+## Articles (338)
 
+- [二维码里的权重补丁](https://bi-chao.com/articles/qr-code-weight-patch-model-integrity-risk)
+  - Description: 从一条“QR码内嵌422B模型权重补丁”的网络热帖切入，对照独立复现实验拆解权重级干预的技术原理与隐蔽性，分析物理载体绕过数字审查、零hook规避运行时检测、合规评测盲区和决策偏差副作用，给出银行模型制品完整性、版本固化、意图级评测与第三方checkpoint准入的落地防线。
+  - Date: 2026-12-21
+  - Tags: 模型供应链, 权重完整性, abliteration, 模型篡改, 银行风控, AI治理, 智能体安全
 - [数据资产管理的AI双螺旋](https://bi-chao.com/articles/data-asset-management-ai4data-data4ai-banking)
   - Description: 结合CCSA TC601《数据资产管理实践指南（9.0版）》，从银行风险管理一线视角拆解大模型与智能体在数据资产管理中的两条主线：AI4Data如何辅助资产盘点、标准落标、质量稽核、价值评估与运营，Data4AI如何以本体、知识管理和知识产品为智能体供给语义底座；并给出银行可落地的场景清单、人机责任边界、审计留痕要求与分阶段实施路线。
   - Date: 2026-12-20
@@ -1364,13 +1368,13 @@
   - Tags: 数字人民币, 智能经济, 数字货币, 智能合约, 跨境支付, mBridge, CIPS, 金融基础设施, 货币数字化, 普惠金融
 
 ## Topics (top 10)
-- AI治理: 81 articles → https://bi-chao.com/tags/AI%E6%B2%BB%E7%90%86
+- AI治理: 82 articles → https://bi-chao.com/tags/AI%E6%B2%BB%E7%90%86
 - 智能体: 80 articles → https://bi-chao.com/tags/%E6%99%BA%E8%83%BD%E4%BD%93
 - 金融科技: 61 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%A7%91%E6%8A%80
 - 大模型: 46 articles → https://bi-chao.com/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B
 - 银行AI: 45 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8CAI
 - 风险管理: 39 articles → https://bi-chao.com/tags/%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
-- 银行风控: 34 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8C%E9%A3%8E%E6%8E%A7
+- 银行风控: 35 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8C%E9%A3%8E%E6%8E%A7
 - 模型风险管理: 32 articles → https://bi-chao.com/tags/%E6%A8%A1%E5%9E%8B%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
 - 金融监管: 25 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%9B%91%E7%AE%A1
 - AI安全: 24 articles → https://bi-chao.com/tags/AI%E5%AE%89%E5%85%A8

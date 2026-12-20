@@ -8,7 +8,7 @@
   },
   "content": {
     "format": "Markdown with YAML front matter",
-    "total_articles": 337,
+    "total_articles": 338,
     "update_frequency": "weekly",
     "primary_language": "zh-CN",
     "topics": [
@@ -51,6 +51,21 @@
     "robots_txt": "https://bi-chao.com/robots.txt"
   },
   "articles": [
+    {
+      "slug": "qr-code-weight-patch-model-integrity-risk",
+      "title": "二维码里的权重补丁",
+      "date": "2026-12-21",
+      "description": "从一条“QR码内嵌422B模型权重补丁”的网络热帖切入，对照独立复现实验拆解权重级干预的技术原理与隐蔽性，分析物理载体绕过数字审查、零hook规避运行时检测、合规评测盲区和决策偏差副作用，给出银行模型制品完整性、版本固化、意图级评测与第三方checkpoint准入的落地防线。",
+      "tags": [
+        "模型供应链",
+        "权重完整性",
+        "abliteration",
+        "模型篡改",
+        "银行风控",
+        "AI治理",
+        "智能体安全"
+      ]
+    },
     {
       "slug": "data-asset-management-ai4data-data4ai-banking",
       "title": "数据资产管理的AI双螺旋",
@@ -5450,7 +5465,7 @@
     }
   ],
   "license": "CC BY-NC-ND 4.0",
-  "last_updated": "2026-12-20",
+  "last_updated": "2026-12-21",
   "version": "1.1",
-  "total_articles": 337
+  "total_articles": 338
 }
