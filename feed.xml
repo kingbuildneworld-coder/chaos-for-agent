@@ -27,6 +27,20 @@
     <category term="智能体安全"/>
   </entry>
   <entry>
+    <id>https://bi-chao.com/articles/roll-jepa-world-model-training-only</id>
+    <title>Roll-JEPA：世界模型留在训练里</title>
+    <updated>2026-12-21T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/roll-jepa-world-model-training-only" rel="alternate" type="text/html"/>
+    <summary>天津大学团队的 Roll-JEPA 用单张 RTX 5090 约两小时训练出 19.88M 参数的多任务机器人策略，在 LIBERO 40 项任务、2000 次评测中报告 96.7% 成功率。本文拆解它为何把长程预测分解为短转移、为何用动作监督防止表征坍缩、为何世界模型只在训练时使用，并给出复现步骤、方法局限与银行可迁移的设计启示。</summary>
+    <category term="Roll-JEPA"/>
+    <category term="JEPA"/>
+    <category term="世界模型"/>
+    <category term="机器人学习"/>
+    <category term="模型架构"/>
+    <category term="银行AI"/>
+    <category term="低成本训练"/>
+  </entry>
+  <entry>
     <id>https://bi-chao.com/articles/data-asset-management-ai4data-data4ai-banking</id>
     <title>数据资产管理的AI双螺旋</title>
     <updated>2026-12-20T00:00:00Z</updated>

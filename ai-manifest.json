@@ -8,7 +8,7 @@
   },
   "content": {
     "format": "Markdown with YAML front matter",
-    "total_articles": 338,
+    "total_articles": 339,
     "update_frequency": "weekly",
     "primary_language": "zh-CN",
     "topics": [
@@ -64,6 +64,21 @@
         "银行风控",
         "AI治理",
         "智能体安全"
+      ]
+    },
+    {
+      "slug": "roll-jepa-world-model-training-only",
+      "title": "Roll-JEPA：世界模型留在训练里",
+      "date": "2026-12-21",
+      "description": "天津大学团队的 Roll-JEPA 用单张 RTX 5090 约两小时训练出 19.88M 参数的多任务机器人策略，在 LIBERO 40 项任务、2000 次评测中报告 96.7% 成功率。本文拆解它为何把长程预测分解为短转移、为何用动作监督防止表征坍缩、为何世界模型只在训练时使用，并给出复现步骤、方法局限与银行可迁移的设计启示。",
+      "tags": [
+        "Roll-JEPA",
+        "JEPA",
+        "世界模型",
+        "机器人学习",
+        "模型架构",
+        "银行AI",
+        "低成本训练"
       ]
     },
     {
@@ -5467,5 +5482,5 @@
   "license": "CC BY-NC-ND 4.0",
   "last_updated": "2026-12-21",
   "version": "1.1",
-  "total_articles": 338
+  "total_articles": 339
 }
