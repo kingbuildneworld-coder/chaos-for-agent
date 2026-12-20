@@ -17,6 +17,23 @@
     "schema_type": "Article"
   },
   {
+    "title": "智能体身份证够用吗",
+    "slug": "agent-id-card-enough",
+    "url": "/articles/agent-id-card-enough.md",
+    "description": "2026年，中国接连发布智能体互联国家标准、终端进网新规和金融领域智能体安全标准，强制性国标《智能体应用安全基本要求》也已立项；中国移动则推出AI-eSIM、IDaaS和AI可信一体机等身份方案。本文拆解智能体“身份证”的编码、技术与成本，判断它能否解决身份仿冒、越权、证据与责任分配问题。",
+    "date": "2026-12-21",
+    "tags": [
+      "智能体身份",
+      "智能体身份证",
+      "GB/Z 185",
+      "中国移动",
+      "AI治理",
+      "金融科技",
+      "数字身份"
+    ],
+    "schema_type": "Article"
+  },
+  {
     "title": "智能体动了钱，谁负责",
     "slug": "agentic-payments-who-is-liable",
     "url": "/articles/agentic-payments-who-is-liable.md",

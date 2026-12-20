@@ -12,12 +12,16 @@
 - Tutorials: https://bi-chao.com/tutorials/%E4%BB%80%E4%B9%88%E6%98%AF%E9%87%8F%E5%8C%96%E9%87%91%E8%9E%8D_%E4%BA%92%E5%8A%A8%E6%95%99%E7%A8%8B.html
 - Quant course: https://bi-chao.com/quant-course/index.html
 
-## Articles (345)
+## Articles (346)
 
 - [2027，银行补时间差](https://bi-chao.com/articles/2027-banking-ai-time-displacement)
   - Description: Elad Gil 在《AI 10X in 2027》中提出能力指数增长、认知与部署线性扩散的“时间错位”。本文逐条核验其 2027 判断，拆解智能体蜂群、网络安全、组织重构、资本与劳动可互换对银行业的冲击，并给出银行在治理、架构、人才与岗位上的应对路线。
   - Date: 2026-12-21
   - Tags: Elad Gil, AI 10X in 2027, 银行业, 智能体, AI治理, 网络安全, 银行从业者
+- [智能体身份证够用吗](https://bi-chao.com/articles/agent-id-card-enough)
+  - Description: 2026年，中国接连发布智能体互联国家标准、终端进网新规和金融领域智能体安全标准，强制性国标《智能体应用安全基本要求》也已立项；中国移动则推出AI-eSIM、IDaaS和AI可信一体机等身份方案。本文拆解智能体“身份证”的编码、技术与成本，判断它能否解决身份仿冒、越权、证据与责任分配问题。
+  - Date: 2026-12-21
+  - Tags: 智能体身份, 智能体身份证, GB/Z 185, 中国移动, AI治理, 金融科技, 数字身份
 - [智能体动了钱，谁负责](https://bi-chao.com/articles/agentic-payments-who-is-liable)
   - Description: 2026年12月19日，PNC 更新数字服务协议，禁止第三方 AI 智能体动用客户账户资金，并将客户授权智能体的交易与数据访问责任归于客户；美国信用社协会致函 CFPB，要求明确 Reg E/Reg Z 下智能体越权、出错或被操纵时的责任；纽约 DFS 与美联储也接连发声。本文拆解智能体支付的责任链、证据链与银行治理方案。
   - Date: 2026-12-21
@@ -1396,9 +1400,9 @@
   - Tags: 数字人民币, 智能经济, 数字货币, 智能合约, 跨境支付, mBridge, CIPS, 金融基础设施, 货币数字化, 普惠金融
 
 ## Topics (top 10)
-- AI治理: 85 articles → https://bi-chao.com/tags/AI%E6%B2%BB%E7%90%86
+- AI治理: 86 articles → https://bi-chao.com/tags/AI%E6%B2%BB%E7%90%86
 - 智能体: 82 articles → https://bi-chao.com/tags/%E6%99%BA%E8%83%BD%E4%BD%93
-- 金融科技: 61 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%A7%91%E6%8A%80
+- 金融科技: 62 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%A7%91%E6%8A%80
 - 大模型: 47 articles → https://bi-chao.com/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B
 - 银行AI: 47 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8CAI
 - 风险管理: 39 articles → https://bi-chao.com/tags/%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86

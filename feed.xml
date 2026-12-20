@@ -27,6 +27,20 @@
     <category term="银行从业者"/>
   </entry>
   <entry>
+    <id>https://bi-chao.com/articles/agent-id-card-enough</id>
+    <title>智能体身份证够用吗</title>
+    <updated>2026-12-21T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/agent-id-card-enough" rel="alternate" type="text/html"/>
+    <summary>2026年，中国接连发布智能体互联国家标准、终端进网新规和金融领域智能体安全标准，强制性国标《智能体应用安全基本要求》也已立项；中国移动则推出AI-eSIM、IDaaS和AI可信一体机等身份方案。本文拆解智能体“身份证”的编码、技术与成本，判断它能否解决身份仿冒、越权、证据与责任分配问题。</summary>
+    <category term="智能体身份"/>
+    <category term="智能体身份证"/>
+    <category term="GB/Z 185"/>
+    <category term="中国移动"/>
+    <category term="AI治理"/>
+    <category term="金融科技"/>
+    <category term="数字身份"/>
+  </entry>
+  <entry>
     <id>https://bi-chao.com/articles/agentic-payments-who-is-liable</id>
     <title>智能体动了钱，谁负责</title>
     <updated>2026-12-21T00:00:00Z</updated>
