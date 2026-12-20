@@ -12,7 +12,7 @@
 - Tutorials: https://bi-chao.com/tutorials/%E4%BB%80%E4%B9%88%E6%98%AF%E9%87%8F%E5%8C%96%E9%87%91%E8%9E%8D_%E4%BA%92%E5%8A%A8%E6%95%99%E7%A8%8B.html
 - Quant course: https://bi-chao.com/quant-course/index.html
 
-## Articles (344)
+## Articles (345)
 
 - [2027，银行补时间差](https://bi-chao.com/articles/2027-banking-ai-time-displacement)
   - Description: Elad Gil 在《AI 10X in 2027》中提出能力指数增长、认知与部署线性扩散的“时间错位”。本文逐条核验其 2027 判断，拆解智能体蜂群、网络安全、组织重构、资本与劳动可互换对银行业的冲击，并给出银行在治理、架构、人才与岗位上的应对路线。
@@ -26,6 +26,10 @@
   - Description: Anthropic 用数千个 Claude 智能体在公开生物数据中筛出 270 项猜想并配套最高 1 亿美元验证资助。本文拆解其发现流程与可复现性证据，分析智能体科研如何拉大科研资源差距、哪些环节可能被少数 AI 厂商垄断，以及算力、模型、数据、实验与人才五道门槛；并给出弱势科研部门与群体可走的开放模型、公共数据、实验差异化、领域知识与协作联盟等竞争路径。
   - Date: 2026-12-21
   - Tags: AI科研, 智能体, 科学发现, 算力鸿沟, 开放模型, 科研公平, Anthropic, 大模型
+- [Anthropic 不让外部用它的模型训练和研究大模型，有没有问题？兼论「用大模型训练大模型」会不会固化研究、导致同质化](https://bi-chao.com/articles/anthropic-model-training-restrictions-research-homogenization)
+  - Description: 梳理 Anthropic 限制外部用 Claude 训练和研究大模型的三层措施：条款禁止训练竞争模型、反蒸馏防御、2026 年 12 月 18 日宣布的预训练研究封堵。结合模型崩塌和同质化研究，分析这些限制对研究多样性的双向影响，并提出机构和银行的应对建议。
+  - Date: 2026-12-21
+  - Tags: Anthropic, 模型蒸馏, 合成数据, 模型崩塌, 同质化, 开放科学, AI治理, 供应商集中度
 - [DeepInfer：强在集群，不在单机](https://bi-chao.com/articles/deepinfer-cluster-not-single-node)
   - Description: DeepSeek 开源的 DeepInfer 把预填充/解码分离、Wide-EP、专家负载均衡、SWA 有界重放、投机解码和批不变推理做成集群级推理引擎；但它只支持 V4.1-Flash、SM100/昇腾 950 和 64+64 卡起步。本文分析银行能否直接用、为何必须结合业务优化，以及 Mac 个人本地部署可吸收的缓存、投机解码、结构化输出和评测经验。
   - Date: 2026-12-21
@@ -1392,7 +1396,7 @@
   - Tags: 数字人民币, 智能经济, 数字货币, 智能合约, 跨境支付, mBridge, CIPS, 金融基础设施, 货币数字化, 普惠金融
 
 ## Topics (top 10)
-- AI治理: 84 articles → https://bi-chao.com/tags/AI%E6%B2%BB%E7%90%86
+- AI治理: 85 articles → https://bi-chao.com/tags/AI%E6%B2%BB%E7%90%86
 - 智能体: 82 articles → https://bi-chao.com/tags/%E6%99%BA%E8%83%BD%E4%BD%93
 - 金融科技: 61 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%A7%91%E6%8A%80
 - 大模型: 47 articles → https://bi-chao.com/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B

@@ -1,10 +1,34 @@
 {
   "generated_from": "src/index.js (Worker) + articles/*.md",
   "updated": "2026-12-21",
-  "scanned_articles": 344,
-  "articles_with_faq": 148,
-  "total_questions": 661,
+  "scanned_articles": 345,
+  "articles_with_faq": 149,
+  "total_questions": 665,
   "items": [
+    {
+      "slug": "anthropic-model-training-restrictions-research-homogenization",
+      "title": "Anthropic 不让外部用它的模型训练和研究大模型，有没有问题？兼论「用大模型训练大模型」会不会固化研究、导致同质化",
+      "url": "https://bi-chao.com/articles/anthropic-model-training-restrictions-research-homogenization",
+      "date": "2026-12-21",
+      "faqs": [
+        {
+          "question": "Anthropic 是完全不允许用 Claude 的输出训练模型吗？",
+          "answer": "不是。按其帮助中心的说明，可以训练不与 Anthropic 竞争的专用模型，如分类、摘要、信息抽取、异常检测工具；禁止的是训练通用聊天机器人、开放式文本生成模型，以及蒸馏、逆向工程训练方法等。"
+        },
+        {
+          "question": "2026 年 12 月 18 日的新措施具体封堵什么？",
+          "answer": "从下一代 Opus 起，封堵大模型预训练数据、分词器、模型架构、优化器和扩展规律方面的研究，不分模型规模；被封堵的任务可回退到旧模型。大部分强化学习和内核工作暂不封堵。Anthropic 内部研究模型不受限制。"
+        },
+        {
+          "question": "用大模型训练新模型一定会导致模型崩塌吗？",
+          "answer": "不一定。研究显示，用合成数据逐代替换真实数据会导致崩塌；保留真实数据、累积合成数据，或者用验证器筛选，可以避免。但不同模型之间的输出趋同已经被大规模研究证实。"
+        },
+        {
+          "question": "Anthropic 的限制会加剧还是减轻大模型同质化？",
+          "answer": "笔者认为是双向的：限制蒸馏减少了大量模型共用同一个老师，有助于抑制输出趋同；但把用 AI 研究 AI 的能力集中在少数机构内部，可能加剧研究方向的趋同，后者的长期风险更大。"
+        }
+      ]
+    },
     {
       "slug": "data-asset-management-ai4data-data4ai-banking",
       "title": "数据资产管理的AI双螺旋",

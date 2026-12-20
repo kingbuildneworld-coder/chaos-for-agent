@@ -52,6 +52,24 @@
     "schema_type": "Article"
   },
   {
+    "title": "Anthropic 不让外部用它的模型训练和研究大模型，有没有问题？兼论「用大模型训练大模型」会不会固化研究、导致同质化",
+    "slug": "anthropic-model-training-restrictions-research-homogenization",
+    "url": "/articles/anthropic-model-training-restrictions-research-homogenization.md",
+    "description": "梳理 Anthropic 限制外部用 Claude 训练和研究大模型的三层措施：条款禁止训练竞争模型、反蒸馏防御、2026 年 12 月 18 日宣布的预训练研究封堵。结合模型崩塌和同质化研究，分析这些限制对研究多样性的双向影响，并提出机构和银行的应对建议。",
+    "date": "2026-12-21",
+    "tags": [
+      "Anthropic",
+      "模型蒸馏",
+      "合成数据",
+      "模型崩塌",
+      "同质化",
+      "开放科学",
+      "AI治理",
+      "供应商集中度"
+    ],
+    "schema_type": "Article"
+  },
+  {
     "title": "DeepInfer：强在集群，不在单机",
     "slug": "deepinfer-cluster-not-single-node",
     "url": "/articles/deepinfer-cluster-not-single-node.md",
