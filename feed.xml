@@ -13,6 +13,20 @@
   <rights>CC BY-NC-ND 4.0</rights>
 
   <entry>
+    <id>https://bi-chao.com/articles/deepinfer-cluster-not-single-node</id>
+    <title>DeepInfer：强在集群，不在单机</title>
+    <updated>2026-12-21T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/deepinfer-cluster-not-single-node" rel="alternate" type="text/html"/>
+    <summary>DeepSeek 开源的 DeepInfer 把预填充/解码分离、Wide-EP、专家负载均衡、SWA 有界重放、投机解码和批不变推理做成集群级推理引擎；但它只支持 V4.1-Flash、SM100/昇腾 950 和 64+64 卡起步。本文分析银行能否直接用、为何必须结合业务优化，以及 Mac 个人本地部署可吸收的缓存、投机解码、结构化输出和评测经验。</summary>
+    <category term="DeepInfer"/>
+    <category term="推理框架"/>
+    <category term="DeepSeek"/>
+    <category term="银行AI"/>
+    <category term="模型部署"/>
+    <category term="KV Cache"/>
+    <category term="Mac本地部署"/>
+  </entry>
+  <entry>
     <id>https://bi-chao.com/articles/qr-code-weight-patch-model-integrity-risk</id>
     <title>二维码里的权重补丁</title>
     <updated>2026-12-21T00:00:00Z</updated>

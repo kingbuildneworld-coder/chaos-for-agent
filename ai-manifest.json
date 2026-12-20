@@ -8,7 +8,7 @@
   },
   "content": {
     "format": "Markdown with YAML front matter",
-    "total_articles": 339,
+    "total_articles": 340,
     "update_frequency": "weekly",
     "primary_language": "zh-CN",
     "topics": [
@@ -51,6 +51,21 @@
     "robots_txt": "https://bi-chao.com/robots.txt"
   },
   "articles": [
+    {
+      "slug": "deepinfer-cluster-not-single-node",
+      "title": "DeepInfer：强在集群，不在单机",
+      "date": "2026-12-21",
+      "description": "DeepSeek 开源的 DeepInfer 把预填充/解码分离、Wide-EP、专家负载均衡、SWA 有界重放、投机解码和批不变推理做成集群级推理引擎；但它只支持 V4.1-Flash、SM100/昇腾 950 和 64+64 卡起步。本文分析银行能否直接用、为何必须结合业务优化，以及 Mac 个人本地部署可吸收的缓存、投机解码、结构化输出和评测经验。",
+      "tags": [
+        "DeepInfer",
+        "推理框架",
+        "DeepSeek",
+        "银行AI",
+        "模型部署",
+        "KV Cache",
+        "Mac本地部署"
+      ]
+    },
     {
       "slug": "qr-code-weight-patch-model-integrity-risk",
       "title": "二维码里的权重补丁",
@@ -5482,5 +5497,5 @@
   "license": "CC BY-NC-ND 4.0",
   "last_updated": "2026-12-21",
   "version": "1.1",
-  "total_articles": 339
+  "total_articles": 340
 }
