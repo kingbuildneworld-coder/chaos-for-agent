@@ -8,7 +8,7 @@
   },
   "content": {
     "format": "Markdown with YAML front matter",
-    "total_articles": 336,
+    "total_articles": 337,
     "update_frequency": "weekly",
     "primary_language": "zh-CN",
     "topics": [
@@ -51,6 +51,22 @@
     "robots_txt": "https://bi-chao.com/robots.txt"
   },
   "articles": [
+    {
+      "slug": "data-asset-management-ai4data-data4ai-banking",
+      "title": "数据资产管理的AI双螺旋",
+      "date": "2026-12-20",
+      "description": "结合CCSA TC601《数据资产管理实践指南（9.0版）》，从银行风险管理一线视角拆解大模型与智能体在数据资产管理中的两条主线：AI4Data如何辅助资产盘点、标准落标、质量稽核、价值评估与运营，Data4AI如何以本体、知识管理和知识产品为智能体供给语义底座；并给出银行可落地的场景清单、人机责任边界、审计留痕要求与分阶段实施路线。",
+      "tags": [
+        "数据资产管理",
+        "大模型",
+        "智能体",
+        "AI4Data",
+        "Data4AI",
+        "数据治理",
+        "本体",
+        "银行风控"
+      ]
+    },
     {
       "slug": "bank-legacy-computer-use-saydo-gui-agent",
       "title": "GUI智能体只做桥接",
@@ -5434,7 +5450,7 @@
     }
   ],
   "license": "CC BY-NC-ND 4.0",
-  "last_updated": "2026-12-19",
+  "last_updated": "2026-12-20",
   "version": "1.1",
-  "total_articles": 336
+  "total_articles": 337
 }

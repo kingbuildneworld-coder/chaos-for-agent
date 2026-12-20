@@ -1,10 +1,34 @@
 {
   "generated_from": "src/index.js (Worker) + articles/*.md",
-  "updated": "2026-12-19",
-  "scanned_articles": 336,
-  "articles_with_faq": 147,
-  "total_questions": 657,
+  "updated": "2026-12-20",
+  "scanned_articles": 337,
+  "articles_with_faq": 148,
+  "total_questions": 661,
   "items": [
+    {
+      "slug": "data-asset-management-ai4data-data4ai-banking",
+      "title": "数据资产管理的AI双螺旋",
+      "url": "https://bi-chao.com/articles/data-asset-management-ai4data-data4ai-banking",
+      "date": "2026-12-20",
+      "faqs": [
+        {
+          "question": "AI4Data 和 Data4AI 有什么区别？",
+          "answer": "按9.0版报告的划分，AI4Data 是用人工智能提升数据管理能力，重点是资产盘点、标准语义、质量、价值评估与运营；Data4AI 是通过数据治理、语义组织与知识管理，为人工智能应用提供高质量数据与知识支撑。前者是“用 AI 做治理”，后者是“为 AI 做供给”。"
+        },
+        {
+          "question": "银行能用大模型做数据资产估值吗？",
+          "answer": "报告明确，智能化手段主要用于辅助归集证据、参数出处及待核查事项，而非替代专业判断；评估价值与账面价值口径不同，不得直接据评估金额入账或调账。银行应把模型用于证据整理和可比分析，估值结论、会计确认和披露仍由专业人员按准则负责。"
+        },
+        {
+          "question": "为什么说“知识库不等于本体”？",
+          "answer": "知识库侧重知识的采集、组织和检索；本体侧重概念、属性、关系及约束的明确表达，为不同系统和知识提供共同语义基础。只建向量知识库而不建业务本体和指标语义，智能体可能检索到文本，却无法判断口径是否一致、规则是否适用于当前客户或业务。"
+        },
+        {
+          "question": "本文的事实来源是什么？",
+          "answer": "本文主要依据CCSA TC601《数据资产管理实践指南（9.0版）》报告原文（2026年12月，43页）；报告发布日期、会议信息和中国信通院专家观点用公开报道交叉核对；中国银联、中国移动海南、国网北京电力、中国电信湖南等案例均转引自报告，属于报告整理的企业实践，未经本文独立审计。文中“笔者认为”“对银行而言”等段落为分析性判断，不代表报告编写方或监管机构观点。所有材料访问于2026年12月20日。"
+        }
+      ]
+    },
     {
       "slug": "a16z-big-ideas-2027-11-investors-ai-opportunities",
       "title": "深读 a16z《11 位投资人眼中 AI 最大的机会》：八个想法背后的同一条主线，是「谁拥有闭环」",

@@ -3,7 +3,7 @@
   <id>https://bi-chao.com/</id>
   <title>chaos-for-agent — Chao Pih 的知识库</title>
   <subtitle>Agent-First 内容写作、AI大模型、银行业数字化转型深度文章</subtitle>
-  <updated>2026-12-19T00:00:00Z</updated>
+  <updated>2026-12-20T00:00:00Z</updated>
   <link href="https://bi-chao.com/" rel="alternate" type="text/html"/>
   <link href="https://bi-chao.com/feed.xml" rel="self" type="application/atom+xml"/>
   <author>
@@ -12,6 +12,21 @@
   <generator uri="https://bi-chao.com/">chaos-for-agent</generator>
   <rights>CC BY-NC-ND 4.0</rights>
 
+  <entry>
+    <id>https://bi-chao.com/articles/data-asset-management-ai4data-data4ai-banking</id>
+    <title>数据资产管理的AI双螺旋</title>
+    <updated>2026-12-20T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/data-asset-management-ai4data-data4ai-banking" rel="alternate" type="text/html"/>
+    <summary>结合CCSA TC601《数据资产管理实践指南（9.0版）》，从银行风险管理一线视角拆解大模型与智能体在数据资产管理中的两条主线：AI4Data如何辅助资产盘点、标准落标、质量稽核、价值评估与运营，Data4AI如何以本体、知识管理和知识产品为智能体供给语义底座；并给出银行可落地的场景清单、人机责任边界、审计留痕要求与分阶段实施路线。</summary>
+    <category term="数据资产管理"/>
+    <category term="大模型"/>
+    <category term="智能体"/>
+    <category term="AI4Data"/>
+    <category term="Data4AI"/>
+    <category term="数据治理"/>
+    <category term="本体"/>
+    <category term="银行风控"/>
+  </entry>
   <entry>
     <id>https://bi-chao.com/articles/bank-legacy-computer-use-saydo-gui-agent</id>
     <title>GUI智能体只做桥接</title>
