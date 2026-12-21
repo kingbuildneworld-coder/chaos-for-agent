@@ -1,9 +1,9 @@
 {
   "generated_from": "src/index.js (Worker) + articles/*.md",
   "updated": "2026-12-22",
-  "scanned_articles": 349,
-  "articles_with_faq": 152,
-  "total_questions": 677,
+  "scanned_articles": 350,
+  "articles_with_faq": 153,
+  "total_questions": 681,
   "items": [
     {
       "slug": "csrc-liu-tiebin-agent-risk-ledger-l1-l5",
@@ -50,6 +50,30 @@
         {
           "question": "对银行用 AI 有什么借鉴？",
           "answer": "主要是方法上的借鉴：明确列出结论的前提假设，把生成和复核分开，人工复算关键部分，代码和数据可复现，避免用同源模型做独立复核，并把审阅者能否理解作为验收标准。"
+        }
+      ]
+    },
+    {
+      "slug": "gpt-ada-world-model-claim-voyager-physics",
+      "title": "GPT-Ada 是「掌握物理规律的世界模型」吗？拆解 Voyager 发布、机器人演示与 M 理论论文",
+      "url": "https://bi-chao.com/articles/gpt-ada-world-model-claim-voyager-physics",
+      "date": "2026-12-22",
+      "faqs": [
+        {
+          "question": "GPT-Ada 是世界模型吗？",
+          "answer": "按世界模型「学会预测动作后世界如何变化」的经典含义，目前没有证据表明它是。它更像一个能编写仿真、调用物理引擎、编排多个智能体的推理系统，在需要精确物理预测时依赖外部仿真器。"
+        },
+        {
+          "question": "GPT-Ada 真的帮助搭建了膨胀宇宙吗？",
+          "answer": "它帮助物理学家在 M 理论中构造了一个能加速膨胀的理论模型。这个模型在明确假设下成立，是对已有文献成分的新组合，没有经过同行评审，也没有与真实宇宙的观测直接对接。"
+        },
+        {
+          "question": "GPT-Ada 的机器人能力有多强？",
+          "answer": "按 OpenAI 公布的数据，它在内部基准和多项仿真测试中明显强于前代模型，比如 BEHAVIOR-1K 2026 完整任务成功率 60.8%。但这些主要是厂商自测；第三方对前代模型的评测显示，接触力和毫米级对准任务仍是明显短板。"
+        },
+        {
+          "question": "这对银行有什么借鉴？",
+          "answer": "不要把会解释和会预测混为一谈；不要以演示代替评估；采用「语言模型负责理解和编排，经过验证的定量模型和人工负责判断」的架构；对访问受限、缺少独立评测的模型更加谨慎。"
         }
       ]
     },

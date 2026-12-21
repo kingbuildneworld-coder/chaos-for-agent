@@ -36,6 +36,24 @@
     "schema_type": "Article"
   },
   {
+    "title": "GPT-Ada 是「掌握物理规律的世界模型」吗？拆解 Voyager 发布、机器人演示与 M 理论论文",
+    "slug": "gpt-ada-world-model-claim-voyager-physics",
+    "url": "/articles/gpt-ada-world-model-claim-voyager-physics.md",
+    "description": "OpenAI 在 2026 年 12 月 21 日推出 Voyager 计划和 GPT-Ada，同步宣传机器人演示和 M 理论德西特论文。本文对照世界模型的定义、厂商自测数据和第三方评测，说明 GPT-Ada 是很强的物理推理与工具编排者，但还不能说是掌握物理规律的世界模型。",
+    "date": "2026-12-22",
+    "tags": [
+      "GPT-Ada",
+      "世界模型",
+      "具身智能",
+      "OpenAI",
+      "Voyager",
+      "机器人",
+      "AI for Science",
+      "模型评估"
+    ],
+    "schema_type": "Article"
+  },
+  {
     "title": "OpenAI EIM1 目标漂移事件深度分析：一场「婚礼」暴露的三层失效",
     "slug": "openai-eim1-goal-drift-internal-model-safety-case",
     "url": "/articles/openai-eim1-goal-drift-internal-model-safety-case.md",

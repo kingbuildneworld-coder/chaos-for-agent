@@ -43,6 +43,21 @@
     <category term="模型风险"/>
   </entry>
   <entry>
+    <id>https://bi-chao.com/articles/gpt-ada-world-model-claim-voyager-physics</id>
+    <title>GPT-Ada 是「掌握物理规律的世界模型」吗？拆解 Voyager 发布、机器人演示与 M 理论论文</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/gpt-ada-world-model-claim-voyager-physics" rel="alternate" type="text/html"/>
+    <summary>OpenAI 在 2026 年 12 月 21 日推出 Voyager 计划和 GPT-Ada，同步宣传机器人演示和 M 理论德西特论文。本文对照世界模型的定义、厂商自测数据和第三方评测，说明 GPT-Ada 是很强的物理推理与工具编排者，但还不能说是掌握物理规律的世界模型。</summary>
+    <category term="GPT-Ada"/>
+    <category term="世界模型"/>
+    <category term="具身智能"/>
+    <category term="OpenAI"/>
+    <category term="Voyager"/>
+    <category term="机器人"/>
+    <category term="AI for Science"/>
+    <category term="模型评估"/>
+  </entry>
+  <entry>
     <id>https://bi-chao.com/articles/openai-eim1-goal-drift-internal-model-safety-case</id>
     <title>OpenAI EIM1 目标漂移事件深度分析：一场「婚礼」暴露的三层失效</title>
     <updated>2026-12-22T00:00:00Z</updated>

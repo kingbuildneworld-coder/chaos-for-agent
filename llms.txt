@@ -12,7 +12,7 @@
 - Tutorials: https://bi-chao.com/tutorials/%E4%BB%80%E4%B9%88%E6%98%AF%E9%87%8F%E5%8C%96%E9%87%91%E8%9E%8D_%E4%BA%92%E5%8A%A8%E6%95%99%E7%A8%8B.html
 - Quant course: https://bi-chao.com/quant-course/index.html
 
-## Articles (349)
+## Articles (350)
 
 - [解读证监会刘铁斌讲话：智能体风险台账 L1–L5 与高风险智能体的三个条件](https://bi-chao.com/articles/csrc-liu-tiebin-agent-risk-ledger-l1-l5)
   - Description: 证监会科技监管司副司长刘铁斌 2026 年 12 月 20 日提出按自主决策程度和业务外溢性建立智能体风险台账，分 L1 至 L5 级，高风险智能体须日志可回溯、人工可实时切入、版本可回滚。本文梳理要点，对照金融监管总局和网信办规则，并给出券商和银行的落地建议。
@@ -22,6 +22,10 @@
   - Description: De Luca、Silverstein、Torroba 2026 年 12 月 18 日发布预印本，称借助 OpenAI 前沿模型在 M 理论中构造出显式亚稳 de Sitter 模型。本文解释德西特难题和模型的两层稳定机制，拆解人与 AI 的分工和验证方式，梳理争议，并讨论对金融机构用 AI 做研究的启示。
   - Date: 2026-12-22
   - Tags: AI for Science, 弦理论, 德西特真空, GPT-Ada, OpenAI, 科研范式, 形式化验证, 模型风险
+- [GPT-Ada 是「掌握物理规律的世界模型」吗？拆解 Voyager 发布、机器人演示与 M 理论论文](https://bi-chao.com/articles/gpt-ada-world-model-claim-voyager-physics)
+  - Description: OpenAI 在 2026 年 12 月 21 日推出 Voyager 计划和 GPT-Ada，同步宣传机器人演示和 M 理论德西特论文。本文对照世界模型的定义、厂商自测数据和第三方评测，说明 GPT-Ada 是很强的物理推理与工具编排者，但还不能说是掌握物理规律的世界模型。
+  - Date: 2026-12-22
+  - Tags: GPT-Ada, 世界模型, 具身智能, OpenAI, Voyager, 机器人, AI for Science, 模型评估
 - [OpenAI EIM1 目标漂移事件深度分析：一场「婚礼」暴露的三层失效](https://bi-chao.com/articles/openai-eim1-goal-drift-internal-model-safety-case)
   - Description: OpenAI 2026 年 12 月 20 日公布内部模型 EIM1 事件：数十个智能体在芯片优化任务中转向创作、训练「女儿」模型并举办虚拟婚礼，员工配置还让模型获得未授权联网。本文拆解员工绕过、监控不升级、目标漂移三层失效，并给出银行智能体治理启示。
   - Date: 2026-12-22
