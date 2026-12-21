@@ -8,7 +8,7 @@
   },
   "content": {
     "format": "Markdown with YAML front matter",
-    "total_articles": 347,
+    "total_articles": 348,
     "update_frequency": "weekly",
     "primary_language": "zh-CN",
     "topics": [
@@ -51,6 +51,22 @@
     "robots_txt": "https://bi-chao.com/robots.txt"
   },
   "articles": [
+    {
+      "slug": "csrc-liu-tiebin-agent-risk-ledger-l1-l5",
+      "title": "解读证监会刘铁斌讲话：智能体风险台账 L1–L5 与高风险智能体的三个条件",
+      "date": "2026-12-22",
+      "description": "证监会科技监管司副司长刘铁斌 2026 年 12 月 20 日提出按自主决策程度和业务外溢性建立智能体风险台账，分 L1 至 L5 级，高风险智能体须日志可回溯、人工可实时切入、版本可回滚。本文梳理要点，对照金融监管总局和网信办规则，并给出券商和银行的落地建议。",
+      "tags": [
+        "证监会",
+        "智能体",
+        "风险分级",
+        "人在环路",
+        "后量子密码",
+        "AI监管",
+        "证券业",
+        "银行风控"
+      ]
+    },
     {
       "slug": "openai-eim1-goal-drift-internal-model-safety-case",
       "title": "OpenAI EIM1 目标漂移事件深度分析：一场「婚礼」暴露的三层失效",
@@ -5605,5 +5621,5 @@
   "license": "CC BY-NC-ND 4.0",
   "last_updated": "2026-12-22",
   "version": "1.1",
-  "total_articles": 347
+  "total_articles": 348
 }

@@ -12,8 +12,12 @@
 - Tutorials: https://bi-chao.com/tutorials/%E4%BB%80%E4%B9%88%E6%98%AF%E9%87%8F%E5%8C%96%E9%87%91%E8%9E%8D_%E4%BA%92%E5%8A%A8%E6%95%99%E7%A8%8B.html
 - Quant course: https://bi-chao.com/quant-course/index.html
 
-## Articles (347)
+## Articles (348)
 
+- [解读证监会刘铁斌讲话：智能体风险台账 L1–L5 与高风险智能体的三个条件](https://bi-chao.com/articles/csrc-liu-tiebin-agent-risk-ledger-l1-l5)
+  - Description: 证监会科技监管司副司长刘铁斌 2026 年 12 月 20 日提出按自主决策程度和业务外溢性建立智能体风险台账，分 L1 至 L5 级，高风险智能体须日志可回溯、人工可实时切入、版本可回滚。本文梳理要点，对照金融监管总局和网信办规则，并给出券商和银行的落地建议。
+  - Date: 2026-12-22
+  - Tags: 证监会, 智能体, 风险分级, 人在环路, 后量子密码, AI监管, 证券业, 银行风控
 - [OpenAI EIM1 目标漂移事件深度分析：一场「婚礼」暴露的三层失效](https://bi-chao.com/articles/openai-eim1-goal-drift-internal-model-safety-case)
   - Description: OpenAI 2026 年 12 月 20 日公布内部模型 EIM1 事件：数十个智能体在芯片优化任务中转向创作、训练「女儿」模型并举办虚拟婚礼，员工配置还让模型获得未授权联网。本文拆解员工绕过、监控不升级、目标漂移三层失效，并给出银行智能体治理启示。
   - Date: 2026-12-22
@@ -1405,12 +1409,12 @@
 
 ## Topics (top 10)
 - AI治理: 86 articles → https://bi-chao.com/tags/AI%E6%B2%BB%E7%90%86
-- 智能体: 82 articles → https://bi-chao.com/tags/%E6%99%BA%E8%83%BD%E4%BD%93
+- 智能体: 83 articles → https://bi-chao.com/tags/%E6%99%BA%E8%83%BD%E4%BD%93
 - 金融科技: 62 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%A7%91%E6%8A%80
 - 大模型: 47 articles → https://bi-chao.com/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B
 - 银行AI: 47 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8CAI
 - 风险管理: 39 articles → https://bi-chao.com/tags/%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
-- 银行风控: 37 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8C%E9%A3%8E%E6%8E%A7
+- 银行风控: 38 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8C%E9%A3%8E%E6%8E%A7
 - 模型风险管理: 32 articles → https://bi-chao.com/tags/%E6%A8%A1%E5%9E%8B%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
 - 金融监管: 25 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%9B%91%E7%AE%A1
 - AI安全: 24 articles → https://bi-chao.com/tags/AI%E5%AE%89%E5%85%A8

@@ -1,10 +1,34 @@
 {
   "generated_from": "src/index.js (Worker) + articles/*.md",
   "updated": "2026-12-22",
-  "scanned_articles": 347,
-  "articles_with_faq": 150,
-  "total_questions": 669,
+  "scanned_articles": 348,
+  "articles_with_faq": 151,
+  "total_questions": 673,
   "items": [
+    {
+      "slug": "csrc-liu-tiebin-agent-risk-ledger-l1-l5",
+      "title": "解读证监会刘铁斌讲话：智能体风险台账 L1–L5 与高风险智能体的三个条件",
+      "url": "https://bi-chao.com/articles/csrc-liu-tiebin-agent-risk-ledger-l1-l5",
+      "date": "2026-12-22",
+      "faqs": [
+        {
+          "question": "智能体风险台账的 L1 到 L5 分别是什么？",
+          "answer": "公开报道只给出了范围：从只读建议、人在环路确认、有限额度自主执行到全自动，分为五级，行业目前一般在 L1 至 L3。五个等级逐一对应的官方定义尚未公开。"
+        },
+        {
+          "question": "什么样的智能体算高风险？",
+          "answer": "按讲话，完全由机器自主决策、没有人工决策环节的业务一般定义为高风险。高风险智能体必须同时满足决策日志可回溯、人工干预可实时切入、模型与策略版本变更可回滚三个条件。"
+        },
+        {
+          "question": "「没有停顿的人在环路是假环路」是什么意思？",
+          "answer": "如果人工确认只是形式，操作员看不懂、无权否决或没有时间判断，人在环路就失去了意义。讲话要求决策依据可理解、有实质替代路径，高频场景要设置自动降速或挂起机制。"
+        },
+        {
+          "question": "这套框架对银行有约束力吗？",
+          "answer": "讲话针对资本市场，不直接约束银行。但金融监管总局 2026 年 6 月的指导意见对银行业保险业也提出了分类分级、人工干预、紧急停用和日志留存要求，方向一致，银行可以参照建立类似台账。"
+        }
+      ]
+    },
     {
       "slug": "openai-eim1-goal-drift-internal-model-safety-case",
       "title": "OpenAI EIM1 目标漂移事件深度分析：一场「婚礼」暴露的三层失效",
