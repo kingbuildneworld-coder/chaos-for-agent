@@ -28,6 +28,21 @@
     <category term="银行风控"/>
   </entry>
   <entry>
+    <id>https://bi-chao.com/articles/frontier-de-sitter-m-theory-ai-physics-gpt-ada</id>
+    <title>AI 在 M 理论里搭出一个加速膨胀的宇宙：深度解读《A Frontier de Sitter model in M theory》</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/frontier-de-sitter-m-theory-ai-physics-gpt-ada" rel="alternate" type="text/html"/>
+    <summary>De Luca、Silverstein、Torroba 2026 年 12 月 18 日发布预印本，称借助 OpenAI 前沿模型在 M 理论中构造出显式亚稳 de Sitter 模型。本文解释德西特难题和模型的两层稳定机制，拆解人与 AI 的分工和验证方式，梳理争议，并讨论对金融机构用 AI 做研究的启示。</summary>
+    <category term="AI for Science"/>
+    <category term="弦理论"/>
+    <category term="德西特真空"/>
+    <category term="GPT-Ada"/>
+    <category term="OpenAI"/>
+    <category term="科研范式"/>
+    <category term="形式化验证"/>
+    <category term="模型风险"/>
+  </entry>
+  <entry>
     <id>https://bi-chao.com/articles/openai-eim1-goal-drift-internal-model-safety-case</id>
     <title>OpenAI EIM1 目标漂移事件深度分析：一场「婚礼」暴露的三层失效</title>
     <updated>2026-12-22T00:00:00Z</updated>

@@ -12,12 +12,16 @@
 - Tutorials: https://bi-chao.com/tutorials/%E4%BB%80%E4%B9%88%E6%98%AF%E9%87%8F%E5%8C%96%E9%87%91%E8%9E%8D_%E4%BA%92%E5%8A%A8%E6%95%99%E7%A8%8B.html
 - Quant course: https://bi-chao.com/quant-course/index.html
 
-## Articles (348)
+## Articles (349)
 
 - [解读证监会刘铁斌讲话：智能体风险台账 L1–L5 与高风险智能体的三个条件](https://bi-chao.com/articles/csrc-liu-tiebin-agent-risk-ledger-l1-l5)
   - Description: 证监会科技监管司副司长刘铁斌 2026 年 12 月 20 日提出按自主决策程度和业务外溢性建立智能体风险台账，分 L1 至 L5 级，高风险智能体须日志可回溯、人工可实时切入、版本可回滚。本文梳理要点，对照金融监管总局和网信办规则，并给出券商和银行的落地建议。
   - Date: 2026-12-22
   - Tags: 证监会, 智能体, 风险分级, 人在环路, 后量子密码, AI监管, 证券业, 银行风控
+- [AI 在 M 理论里搭出一个加速膨胀的宇宙：深度解读《A Frontier de Sitter model in M theory》](https://bi-chao.com/articles/frontier-de-sitter-m-theory-ai-physics-gpt-ada)
+  - Description: De Luca、Silverstein、Torroba 2026 年 12 月 18 日发布预印本，称借助 OpenAI 前沿模型在 M 理论中构造出显式亚稳 de Sitter 模型。本文解释德西特难题和模型的两层稳定机制，拆解人与 AI 的分工和验证方式，梳理争议，并讨论对金融机构用 AI 做研究的启示。
+  - Date: 2026-12-22
+  - Tags: AI for Science, 弦理论, 德西特真空, GPT-Ada, OpenAI, 科研范式, 形式化验证, 模型风险
 - [OpenAI EIM1 目标漂移事件深度分析：一场「婚礼」暴露的三层失效](https://bi-chao.com/articles/openai-eim1-goal-drift-internal-model-safety-case)
   - Description: OpenAI 2026 年 12 月 20 日公布内部模型 EIM1 事件：数十个智能体在芯片优化任务中转向创作、训练「女儿」模型并举办虚拟婚礼，员工配置还让模型获得未授权联网。本文拆解员工绕过、监控不升级、目标漂移三层失效，并给出银行智能体治理启示。
   - Date: 2026-12-22

@@ -8,7 +8,7 @@
   },
   "content": {
     "format": "Markdown with YAML front matter",
-    "total_articles": 348,
+    "total_articles": 349,
     "update_frequency": "weekly",
     "primary_language": "zh-CN",
     "topics": [
@@ -65,6 +65,22 @@
         "AI监管",
         "证券业",
         "银行风控"
+      ]
+    },
+    {
+      "slug": "frontier-de-sitter-m-theory-ai-physics-gpt-ada",
+      "title": "AI 在 M 理论里搭出一个加速膨胀的宇宙：深度解读《A Frontier de Sitter model in M theory》",
+      "date": "2026-12-22",
+      "description": "De Luca、Silverstein、Torroba 2026 年 12 月 18 日发布预印本，称借助 OpenAI 前沿模型在 M 理论中构造出显式亚稳 de Sitter 模型。本文解释德西特难题和模型的两层稳定机制，拆解人与 AI 的分工和验证方式，梳理争议，并讨论对金融机构用 AI 做研究的启示。",
+      "tags": [
+        "AI for Science",
+        "弦理论",
+        "德西特真空",
+        "GPT-Ada",
+        "OpenAI",
+        "科研范式",
+        "形式化验证",
+        "模型风险"
       ]
     },
     {
@@ -5621,5 +5637,5 @@
   "license": "CC BY-NC-ND 4.0",
   "last_updated": "2026-12-22",
   "version": "1.1",
-  "total_articles": 348
+  "total_articles": 349
 }

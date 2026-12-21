@@ -1,9 +1,9 @@
 {
   "generated_from": "src/index.js (Worker) + articles/*.md",
   "updated": "2026-12-22",
-  "scanned_articles": 348,
-  "articles_with_faq": 151,
-  "total_questions": 673,
+  "scanned_articles": 349,
+  "articles_with_faq": 152,
+  "total_questions": 677,
   "items": [
     {
       "slug": "csrc-liu-tiebin-agent-risk-ledger-l1-l5",
@@ -26,6 +26,30 @@
         {
           "question": "这套框架对银行有约束力吗？",
           "answer": "讲话针对资本市场，不直接约束银行。但金融监管总局 2026 年 6 月的指导意见对银行业保险业也提出了分类分级、人工干预、紧急停用和日志留存要求，方向一致，银行可以参照建立类似台账。"
+        }
+      ]
+    },
+    {
+      "slug": "frontier-de-sitter-m-theory-ai-physics-gpt-ada",
+      "title": "AI 在 M 理论里搭出一个加速膨胀的宇宙：深度解读《A Frontier de Sitter model in M theory》",
+      "url": "https://bi-chao.com/articles/frontier-de-sitter-m-theory-ai-physics-gpt-ada",
+      "date": "2026-12-22",
+      "faqs": [
+        {
+          "question": "这篇论文证明了宇宙为什么加速膨胀吗？",
+          "answer": "没有。它是在 M 理论框架下构造出一个能加速膨胀的理论模型，结论依赖明确的有效场论假设，控制精度是数值的而非参数的，也没有与真实宇宙的粒子物理完全对接。论文在展望部分承认，与现实的粒子物理结合仍有基本困难。"
+        },
+        {
+          "question": "AI 在其中起了多大作用？",
+          "answer": "按作者自述，AI 生成了模型的初始构造，把文献中多个已有成分以新方式组合起来，并在人类提供的分析策略下完成稳定性论证、数值代码和部分 Lean 证明。人类提供了关键方法论，并做了手工复算和交叉验证。"
+        },
+        {
+          "question": "为什么有物理学家批评这项工作？",
+          "answer": "主要批评针对整个弦理论景观研究纲领，认为在一个定义不完整的理论里构造复杂的真空解缺乏科学价值。此外，论文作者之一同时署名 OpenAI，论文尚未经过同行评审，独立复核也由 AI 模型完成。"
+        },
+        {
+          "question": "对银行用 AI 有什么借鉴？",
+          "answer": "主要是方法上的借鉴：明确列出结论的前提假设，把生成和复核分开，人工复算关键部分，代码和数据可复现，避免用同源模型做独立复核，并把审阅者能否理解作为验收标准。"
         }
       ]
     },
