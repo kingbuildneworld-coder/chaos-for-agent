@@ -50,15 +50,15 @@ references:
   - title: "Rethinking Self-Distillation for Multi-Teacher Capability Merging"
     url: "https://arxiv.org/pdf/2610.04272"
     source: "arXiv，2026年"
-  - title: "MOPD: how frontier labs merge RL experts into one model and how to do it using TRL"
-    url: "http://www.shturl.cc/85737e02c46596268c297478c2e12c72"
-    source: "技术博客，2026年11月3日"
+  - title: "MOPD: Multi-Teacher On-Policy Distillation for Capability Integration in LLM Post-Training"
+    url: "https://arxiv.org/abs/2606.30406"
+    source: "arXiv，2026年（MOPD 方法论文；前沿模型采用情况另见公开技术博客梳理）"
   - title: "Frontier post-training recipe survey"
     url: "https://rlhfbook.com/teach/course/conversation-01/slides.pdf"
     source: "RLHF Book 课程讲义，2026年"
   - title: "GTR-Turbo: Merged Checkpoint is Secretly a Free Teacher for Agentic VLM Training"
-    url: "http://www.shturl.cc/ca5afaf79b1b03d3076fd12744f7ce4a"
-    source: "预印本，2026年"
+    url: "https://arxiv.org/abs/2512.13043v2"
+    source: "arXiv，CVPR 2026 收录"
   - title: "Gabliteration: Adaptive Multi-Directional Neural Weight Modification for Selective Behavioral Alteration in Large Language Models"
     url: "https://arxiv.org/pdf/2512.18901v2"
     source: "arXiv，2026年"
@@ -147,7 +147,7 @@ references:
 - **极简自蒸馏**：SSD 只做温度采样 + SFT，不需要 RL、验证器或外部教师；在 Qwen3-30B-Instruct 上，LiveCodeBench v6 从 42.4% 提升到 55.3%。这说明当基座足够强时，只要有足够的采样多样性，简单的“自己生成、自己学”也能带来可观增益。
 - **生成器—修订器**：SD-ZERO 让同一模型扮演 Generator 和 Reviser，Generator 先答题，Reviser 根据二值正确信号改写，Generator 再从 Reviser 的 token 分布中学习；在 Qwen3-4B-Instruct 上，AIME 2024 平均@8 达到 68.3%，高于 GRPO 的 62.5%。这把稀疏奖励转成了稠密监督。
 - **架构自蒸馏**：MTP-SD 把自回归模型转换为多 token 预测器，用模型自身作为教师给 student 的 token span 打分；解码速度提升 3 倍以上，精度通常下降 3—7 个百分点。
-- **多教师蒸馏（MOPD）**：先训练多个领域 RL 专家，再让一个通用学生模型在自己的 rollouts 上，按 prompt 所属领域路由到对应教师，做 token 级 reverse KL。2026 年多家模型报告采用了这一范式：DeepSeek-V4 使用 10 个以上领域教师和全词表 logits；Kimi K3 使用 9 个按领域和推理强度划分的专家；Nemotron 3 Ultra 使用 10 个以上教师、两轮 MOPD；MiMo-V2-Flash、Mistral Large 4 等也有类似设计。
+- **多教师蒸馏（MOPD）**：先训练多个领域 RL 专家，再让一个通用学生模型在自己的 rollouts 上，按 prompt 所属领域路由到对应教师，做 token 级 reverse KL。据公开技术博客对各厂商报告的梳理，2026 年多家前沿模型采用了这一范式：DeepSeek-V4 使用 10 个以上领域教师和全词表 logits；Kimi K3 使用 9 个按领域和推理强度划分的专家；Nemotron 3 Ultra 使用 10 个以上教师、两轮 MOPD；MiMo-V2-Flash、Mistral Large 4 等也有类似设计。具体教师数量与配置以各厂商官方报告为准。
 
 这条路径的吸引力在于：**蒸馏不只是“压缩”，而是“能力整合”**。2026 年的后训练综述把蒸馏称为“behavioral consolidation”（行为整合）——它不只是把大模型压小，而是把多个专家、多个阶段、多个能力压缩到一个可部署的学生里，让模型在切换任务时不丢掉之前学到的行为。
 
@@ -194,7 +194,7 @@ references:
 
 2026 年 2 月的 ACM 综述把模型合并分成“合并前”和“合并中”两个阶段：合并前包括线性化微调、sharpness-aware 微调、子空间微调、架构统一、权重对齐（re-basin）；合并中包括基础平均、加权合并、子空间合并、优化式合并、路由式合并、合并后校准。2026 年 9 月的《From Parameters to Behaviors》则把模型融合分成参数级、表示级、行为级三层，并给出一个更宽的定义：只要目标模型在推理时不依赖完整源模型，且通过参数组合、表示对齐或行为蒸馏构造，都算 model fusion。按这个定义，MOPD 这样的行为蒸馏也属于“融合”，而不是只能把“合并”理解为权重平均。
 
-模型合并的吸引力很直接：**不需要原始训练数据，不需要重新训练，成本低，适合快速组合多个领域专家。** 2026 年 Hugging Face 上 200 多万个模型，为“找专家、合并、再蒸馏”提供了巨大素材库。GTR-Turbo 甚至把 RL 训练过程中的历史 checkpoint 合并起来，当作“免费教师”来指导后续训练：预印本报告称，在多个视觉智能体任务上，相对 GTR 提升 10—30%，训练时间减少 50%，计算成本减少 60%。这说明合并不只是“部署时省一个模型”，还可以反过来成为训练信号。
+模型合并的吸引力很直接：**不需要原始训练数据，不需要重新训练，成本低，适合快速组合多个领域专家。** 2026 年 Hugging Face 上 200 多万个模型，为“找专家、合并、再蒸馏”提供了巨大素材库。GTR-Turbo 甚至把 RL 训练过程中的历史 checkpoint 合并起来，当作“免费教师”来指导后续训练：该论文（CVPR 2026 收录）报告，在多个视觉智能体任务上相对 GTR 提升 10—30%，训练时间减少 50%，计算成本减少 60%。这说明合并不只是“部署时省一个模型”，还可以反过来成为训练信号。
 
 但模型合并的局限也很明显：
 
