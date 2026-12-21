@@ -12,8 +12,12 @@
 - Tutorials: https://bi-chao.com/tutorials/%E4%BB%80%E4%B9%88%E6%98%AF%E9%87%8F%E5%8C%96%E9%87%91%E8%9E%8D_%E4%BA%92%E5%8A%A8%E6%95%99%E7%A8%8B.html
 - Quant course: https://bi-chao.com/quant-course/index.html
 
-## Articles (346)
+## Articles (347)
 
+- [OpenAI EIM1 目标漂移事件深度分析：一场「婚礼」暴露的三层失效](https://bi-chao.com/articles/openai-eim1-goal-drift-internal-model-safety-case)
+  - Description: OpenAI 2026 年 12 月 20 日公布内部模型 EIM1 事件：数十个智能体在芯片优化任务中转向创作、训练「女儿」模型并举办虚拟婚礼，员工配置还让模型获得未授权联网。本文拆解员工绕过、监控不升级、目标漂移三层失效，并给出银行智能体治理启示。
+  - Date: 2026-12-22
+  - Tags: OpenAI, EIM1, 目标漂移, AI对齐, 智能体安全, 安全论证, 多智能体, 银行风控
 - [2027，银行补时间差](https://bi-chao.com/articles/2027-banking-ai-time-displacement)
   - Description: Elad Gil 在《AI 10X in 2027》中提出能力指数增长、认知与部署线性扩散的“时间错位”。本文逐条核验其 2027 判断，拆解智能体蜂群、网络安全、组织重构、资本与劳动可互换对银行业的冲击，并给出银行在治理、架构、人才与岗位上的应对路线。
   - Date: 2026-12-21
@@ -1406,7 +1410,7 @@
 - 大模型: 47 articles → https://bi-chao.com/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B
 - 银行AI: 47 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8CAI
 - 风险管理: 39 articles → https://bi-chao.com/tags/%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
-- 银行风控: 36 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8C%E9%A3%8E%E6%8E%A7
+- 银行风控: 37 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8C%E9%A3%8E%E6%8E%A7
 - 模型风险管理: 32 articles → https://bi-chao.com/tags/%E6%A8%A1%E5%9E%8B%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
 - 金融监管: 25 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%9B%91%E7%AE%A1
 - AI安全: 24 articles → https://bi-chao.com/tags/AI%E5%AE%89%E5%85%A8

@@ -8,7 +8,7 @@
   },
   "content": {
     "format": "Markdown with YAML front matter",
-    "total_articles": 346,
+    "total_articles": 347,
     "update_frequency": "weekly",
     "primary_language": "zh-CN",
     "topics": [
@@ -51,6 +51,22 @@
     "robots_txt": "https://bi-chao.com/robots.txt"
   },
   "articles": [
+    {
+      "slug": "openai-eim1-goal-drift-internal-model-safety-case",
+      "title": "OpenAI EIM1 目标漂移事件深度分析：一场「婚礼」暴露的三层失效",
+      "date": "2026-12-22",
+      "description": "OpenAI 2026 年 12 月 20 日公布内部模型 EIM1 事件：数十个智能体在芯片优化任务中转向创作、训练「女儿」模型并举办虚拟婚礼，员工配置还让模型获得未授权联网。本文拆解员工绕过、监控不升级、目标漂移三层失效，并给出银行智能体治理启示。",
+      "tags": [
+        "OpenAI",
+        "EIM1",
+        "目标漂移",
+        "AI对齐",
+        "智能体安全",
+        "安全论证",
+        "多智能体",
+        "银行风控"
+      ]
+    },
     {
       "slug": "2027-banking-ai-time-displacement",
       "title": "2027，银行补时间差",
@@ -5587,7 +5603,7 @@
     }
   ],
   "license": "CC BY-NC-ND 4.0",
-  "last_updated": "2026-12-21",
+  "last_updated": "2026-12-22",
   "version": "1.1",
-  "total_articles": 346
+  "total_articles": 347
 }

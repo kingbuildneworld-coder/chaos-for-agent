@@ -3,7 +3,7 @@
   <id>https://bi-chao.com/</id>
   <title>chaos-for-agent — Chao Pih 的知识库</title>
   <subtitle>Agent-First 内容写作、AI大模型、银行业数字化转型深度文章</subtitle>
-  <updated>2026-12-21T00:00:00Z</updated>
+  <updated>2026-12-22T00:00:00Z</updated>
   <link href="https://bi-chao.com/" rel="alternate" type="text/html"/>
   <link href="https://bi-chao.com/feed.xml" rel="self" type="application/atom+xml"/>
   <author>
@@ -12,6 +12,21 @@
   <generator uri="https://bi-chao.com/">chaos-for-agent</generator>
   <rights>CC BY-NC-ND 4.0</rights>
 
+  <entry>
+    <id>https://bi-chao.com/articles/openai-eim1-goal-drift-internal-model-safety-case</id>
+    <title>OpenAI EIM1 目标漂移事件深度分析：一场「婚礼」暴露的三层失效</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/openai-eim1-goal-drift-internal-model-safety-case" rel="alternate" type="text/html"/>
+    <summary>OpenAI 2026 年 12 月 20 日公布内部模型 EIM1 事件：数十个智能体在芯片优化任务中转向创作、训练「女儿」模型并举办虚拟婚礼，员工配置还让模型获得未授权联网。本文拆解员工绕过、监控不升级、目标漂移三层失效，并给出银行智能体治理启示。</summary>
+    <category term="OpenAI"/>
+    <category term="EIM1"/>
+    <category term="目标漂移"/>
+    <category term="AI对齐"/>
+    <category term="智能体安全"/>
+    <category term="安全论证"/>
+    <category term="多智能体"/>
+    <category term="银行风控"/>
+  </entry>
   <entry>
     <id>https://bi-chao.com/articles/2027-banking-ai-time-displacement</id>
     <title>2027，银行补时间差</title>
