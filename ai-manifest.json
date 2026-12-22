@@ -8,7 +8,7 @@
   },
   "content": {
     "format": "Markdown with YAML front matter",
-    "total_articles": 351,
+    "total_articles": 352,
     "update_frequency": "weekly",
     "primary_language": "zh-CN",
     "topics": [
@@ -81,6 +81,21 @@
         "科研范式",
         "形式化验证",
         "模型风险"
+      ]
+    },
+    {
+      "slug": "gpt-ada-kernel-optimization-rsi-self-weights-deploy",
+      "title": "GPT-Ada 会优化内核了，离递归自我改进还有多远？它能自己改权重、自己评测、自己上线吗",
+      "date": "2026-12-22",
+      "description": "OpenAI Voyager 称 GPT-Ada 写的内核让推理吞吐提升 30% 以上。结合系统卡，本文判断：它在加速 AI 研发上达到「高」阈值，能后训练小模型，但不能自主预训练前沿模型，更不能自改权重、自评自上线。",
+      "tags": [
+        "递归自我改进",
+        "GPT-Ada",
+        "OpenAI",
+        "内核优化",
+        "AI安全",
+        "模型风险",
+        "准备框架"
       ]
     },
     {
@@ -5669,5 +5684,5 @@
   "license": "CC BY-NC-ND 4.0",
   "last_updated": "2026-12-22",
   "version": "1.1",
-  "total_articles": 351
+  "total_articles": 352
 }

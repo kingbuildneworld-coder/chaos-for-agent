@@ -1,9 +1,9 @@
 {
   "generated_from": "src/index.js (Worker) + articles/*.md",
   "updated": "2026-12-22",
-  "scanned_articles": 351,
-  "articles_with_faq": 154,
-  "total_questions": 685,
+  "scanned_articles": 352,
+  "articles_with_faq": 155,
+  "total_questions": 689,
   "items": [
     {
       "slug": "csrc-liu-tiebin-agent-risk-ledger-l1-l5",
@@ -50,6 +50,30 @@
         {
           "question": "对银行用 AI 有什么借鉴？",
           "answer": "主要是方法上的借鉴：明确列出结论的前提假设，把生成和复核分开，人工复算关键部分，代码和数据可复现，避免用同源模型做独立复核，并把审阅者能否理解作为验收标准。"
+        }
+      ]
+    },
+    {
+      "slug": "gpt-ada-kernel-optimization-rsi-self-weights-deploy",
+      "title": "GPT-Ada 会优化内核了，离递归自我改进还有多远？它能自己改权重、自己评测、自己上线吗",
+      "url": "https://bi-chao.com/articles/gpt-ada-kernel-optimization-rsi-self-weights-deploy",
+      "date": "2026-12-22",
+      "faqs": [
+        {
+          "question": "GPT-Ada 的内核优化是在改自己的权重吗？",
+          "answer": "不是。内核优化改写的是在 GPU 上执行计算的底层程序和调度方式，目标是在保持模型质量的同时更快、更省。权重本身不变，变的是计算效率。"
+        },
+        {
+          "question": "GPT-Ada 能训练和改进模型吗？",
+          "answer": "能，但限于小规模。系统卡显示它在 5 小时、1 块 H100 的条件下，能把开源小模型与官方指令微调版本的差距平均缩小 84.35%；但 OpenAI 判断它不能在前沿规模算力下自主预训练前沿模型。"
+        },
+        {
+          "question": "它能自己评测、自己上线吗？",
+          "answer": "没有材料显示它能这样做，而且 OpenAI 把篡改评测、获取模型权重、未经授权部署明确列为 AI 自我改进的威胁路径，并建立监控和中央叫停系统加以防范。"
+        },
+        {
+          "question": "这是否意味着递归自我改进更近了？",
+          "answer": "在「AI 加速 AI 研发」这一层更近了：GPT-Ada 达到 OpenAI 准备框架中 AI 自我改进的「高」阈值，OpenAI 称这是为完全自动化的递归自我改进提前准备防护的早期里程碑。但它未达「严重」阈值，「自主改进自己」的闭环尚未出现。"
         }
       ]
     },

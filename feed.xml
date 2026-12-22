@@ -43,6 +43,20 @@
     <category term="模型风险"/>
   </entry>
   <entry>
+    <id>https://bi-chao.com/articles/gpt-ada-kernel-optimization-rsi-self-weights-deploy</id>
+    <title>GPT-Ada 会优化内核了，离递归自我改进还有多远？它能自己改权重、自己评测、自己上线吗</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/gpt-ada-kernel-optimization-rsi-self-weights-deploy" rel="alternate" type="text/html"/>
+    <summary>OpenAI Voyager 称 GPT-Ada 写的内核让推理吞吐提升 30% 以上。结合系统卡，本文判断：它在加速 AI 研发上达到「高」阈值，能后训练小模型，但不能自主预训练前沿模型，更不能自改权重、自评自上线。</summary>
+    <category term="递归自我改进"/>
+    <category term="GPT-Ada"/>
+    <category term="OpenAI"/>
+    <category term="内核优化"/>
+    <category term="AI安全"/>
+    <category term="模型风险"/>
+    <category term="准备框架"/>
+  </entry>
+  <entry>
     <id>https://bi-chao.com/articles/gpt-ada-world-model-claim-voyager-physics</id>
     <title>GPT-Ada 是「掌握物理规律的世界模型」吗？拆解 Voyager 发布、机器人演示与 M 理论论文</title>
     <updated>2026-12-22T00:00:00Z</updated>
