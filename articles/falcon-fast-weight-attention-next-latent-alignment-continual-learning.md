@@ -1,7 +1,7 @@
 ---
 title: "错一位的记忆：Falcon 快速权重注意力如何把循环状态重写为「下一潜变量」在线学习"
 date: 2026-12-23
-description: "深度解读 arXiv:2608.27763《Fast Weight Attention for Continual Learning》：读后写语义下快速记忆的训练对应是 φ(k_{t−1})→v_t，由此推出 NLMS 归一化的 Falcon 六种更新规则；逐表核对 130M 语言建模与加法外推结果，并分析其意义与局限。"
+description: "深度解读 arXiv:2608.27763《Fast Weight Attention for Continual Learning》：先写后读语义下快速记忆的训练对应是 φ(k_{t−1})→v_t，由此推出 NLMS 归一化的 Falcon 六种更新规则；逐表核对 130M 语言建模与加法外推结果，并分析其意义与局限。"
 tags: ["快速权重","线性注意力","DeltaNet","状态空间模型","持续学习","测试时训练","Falcon"]
 schema_type: Article
 references:
