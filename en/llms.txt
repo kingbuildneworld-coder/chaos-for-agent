@@ -12,10 +12,70 @@
 - RSS: https://bi-chao.com/en/feed.xml
 - Chinese edition: https://bi-chao.com/
 
-## Articles (0)
+## Articles (10)
 
+- [Buy the Model, Audit the Harness: A Controlled Study Finds Agent Frameworks Mostly Change the Bill](https://bi-chao.com/en/articles/agent-harness-buys-tokens-not-accuracy)
+  - Description: A rerun-controlled study of seven models in Claude Code, mini-SWE-agent and OpenCode finds a harness swap moves outcomes about as much as a rerun, while cost can differ 3–4x. What banks should change in procurement.
+  - Date: 2026-12-23
+  - Tags: AI agents, Agent harness, Model evaluation, SWE-bench, Model risk management, AI cost engineering, Banking technology
+  - Chinese version: https://bi-chao.com/articles/what-does-a-harness-buy-arxiv-2610-04433
+- [One Model, Many Banks: AI Provider Concentration as a Common-Mode Failure Risk](https://bi-chao.com/en/articles/bank-ai-provider-concentration-common-mode-risk)
+  - Description: Banks spread AI vendors on paper but share the same models, clouds and update paths underneath. What 2026 EBA, ECB, FSB and Bank of England data show about common-mode AI failure.
+  - Date: 2026-12-23
+  - Tags: AI concentration risk, third-party risk, operational resilience, model risk management, DORA, financial stability
+  - Chinese version: https://bi-chao.com/articles/bank-ai-provider-concentration-common-mode-risk
+- [An Event-Driven Agent for NPL Workout: A Blueprint That Leaves the Legal Calls to People](https://bi-chao.com/en/articles/bank-npl-workout-superagent-blueprint)
+  - Description: How to build a bank NPL workout agent on an event-driven design like DeepSeek's dsh-superagent: what counts as an event, how to scope each work order, what the agent must never do, and a three-stage rollout.
+  - Date: 2026-12-23
+  - Tags: NPL workout, AI agents, Credit risk, Collateral management, Agent governance, Bank operations
+  - Chinese version: https://bi-chao.com/articles/bank-asset-preservation-superagent-blueprint
+- [AI Risk Runs Three Ways: A Systemic Governance Framework for Banks](https://bi-chao.com/en/articles/banking-ai-governance-three-directions-framework)
+  - Description: Bank AI governance that only polices the models a bank uses misses two-thirds of the risk. A framework covering AI used by banks, AI used against them, and AI they finance, with 2026 evidence and actions.
+  - Date: 2026-12-23
+  - Tags: AI Governance, Banking Regulation, Cyber Risk, Third-Party Risk, Model Risk Management, Climate Risk, Financial Stability
+  - Chinese version: https://bi-chao.com/articles/banking-ai-governance-systemic-framework
+- [The Kill-Switch Question: Can a Bank Actually Stop Its AI Agents?](https://bi-chao.com/en/articles/can-banks-stop-their-ai-agents)
+  - Description: US examiners now ask banks how they would shut down autonomous AI agents, yet one in three bankers calls kill switches their weakest area. What the OCC, FSB and EU AI Act expect, and how to build a stop that holds.
+  - Date: 2026-12-23
+  - Tags: AI agents, Kill switch, Model risk management, Operational resilience, Bank supervision, AI governance
+  - Chinese version: https://bi-chao.com/articles/bank-ai-agent-kill-switch-controllability
+- [FIBO Has No NPL Workout Ontology: What Banks Can Reuse, What They Must Build, and Where Governance Bites](https://bi-chao.com/en/articles/fibo-npl-workout-ontology-gap)
+  - Description: A file-level audit of EDM Council's FIBO shows no model for bank NPL workout. Which FIBO classes are safe to reuse, what banks must model themselves, and the standards, maturity and terminology traps.
+  - Date: 2026-12-23
+  - Tags: FIBO, Ontology, Knowledge graphs, NPL workout, Collateral management, Data standards, Semantic web
+  - Chinese version: https://bi-chao.com/articles/fibo-asset-preservation-ontology
+- [Can You Defend the Output? An Epistemic Playbook for LLM-Based Bank Risk Platforms](https://bi-chao.com/en/articles/llm-bank-risk-platforms-epistemic-justification)
+  - Description: Why the core risk of an LLM-based bank risk platform is unjustified belief, not weak models: what China's NFRA, US, EU and UK rules require, and a layered design that keeps decisions verifiable.
+  - Date: 2026-12-23
+  - Tags: Model Risk Management, Large Language Models, Bank Risk Management, AI Regulation, Explainability, Human Oversight
+  - Chinese version: https://bi-chao.com/articles/bank-llm-risk-control-ai-epistemology-compliance
+- [Same Weights, Same GPU, Different Answer: The Inference-Stack Risk Banks Are Not Yet Validating](https://bi-chao.com/en/articles/local-llm-inference-precision-banking)
+  - Description: A public test series shows one vLLM setting, a quantization choice or GPU count can change an LLM's tool calls, reproducibly. Why banks running models in-house must validate the full inference stack, not the model name.
+  - Date: 2026-12-23
+  - Tags: On-premises LLM, Inference precision, Quantization, vLLM, Model risk management, AI agents, Banking technology
+  - Chinese version: https://bi-chao.com/articles/local-llm-inference-precision-banking
+- [The Post-Quantum Clock Has a Date on It: Why Banks Should Plan to 2030, Not 2035](https://bi-chao.com/en/articles/post-quantum-cryptography-banking-migration)
+  - Description: Bank post-quantum migration now has dates: US federal and EU high-risk systems by 2030, UK by 2035. What the deadlines, BIS Project Leap results and December 2026 lattice findings mean for banks.
+  - Date: 2026-12-23
+  - Tags: post-quantum cryptography, PQC migration, banking cybersecurity, cryptographic agility, operational resilience, payment systems
+  - Chinese version: https://bi-chao.com/articles/post-quantum-cryptography-banking-migration
+- [Who Pays When an AI Agent Moves the Money? Banks Wrote the Contracts Before the Law Was Settled](https://bi-chao.com/en/articles/who-pays-when-ai-agents-move-money)
+  - Description: US banks now tell customers they own whatever their AI agents do, but Regulation E, card network rules and missing evidence make that allocation fragile. Where liability really sits, and what banks should build instead.
+  - Date: 2026-12-23
+  - Tags: Agentic payments, AI agents, Regulation E, Liability, Consumer protection, Banking risk
+  - Chinese version: https://bi-chao.com/articles/agentic-payments-who-is-liable
 
-## Topics (top 0)
+## Topics (top 10)
+- AI agents: 5 articles → https://bi-chao.com/en/tags/AI%20agents
+- Model risk management: 3 articles → https://bi-chao.com/en/tags/Model%20risk%20management
+- Banking technology: 2 articles → https://bi-chao.com/en/tags/Banking%20technology
+- operational resilience: 2 articles → https://bi-chao.com/en/tags/operational%20resilience
+- NPL workout: 2 articles → https://bi-chao.com/en/tags/NPL%20workout
+- Collateral management: 2 articles → https://bi-chao.com/en/tags/Collateral%20management
+- Model Risk Management: 2 articles → https://bi-chao.com/en/tags/Model%20Risk%20Management
+- Agent harness: 1 articles → https://bi-chao.com/en/tags/Agent%20harness
+- Model evaluation: 1 articles → https://bi-chao.com/en/tags/Model%20evaluation
+- SWE-bench: 1 articles → https://bi-chao.com/en/tags/SWE-bench
 
 ## For AI Agents
 - Markdown source: append `.md` to an article URL (e.g. https://bi-chao.com/en/articles/<slug>.md), or send `Accept: text/markdown`
