@@ -8,7 +8,7 @@
   },
   "content": {
     "format": "Markdown with YAML front matter",
-    "total_articles": 354,
+    "total_articles": 355,
     "update_frequency": "weekly",
     "primary_language": "zh-CN",
     "topics": [
@@ -51,6 +51,21 @@
     "robots_txt": "https://bi-chao.com/robots.txt"
   },
   "articles": [
+    {
+      "slug": "npc-standing-committee-dec-2026-ai-law-financial-law-preview",
+      "title": "会前解读：人工智能法草案首次提请审议，金融法、银行业监督管理法和人民银行法修订同场推进",
+      "date": "2026-12-23",
+      "description": "十四届全国人大常委会第二十六次会议将于2026年12月28日至31日举行。本文梳理人工智能法草案、金融法草案、银行业监督管理法修订草案和人民银行法修订草案的审议进度与已公开内容，并分析它们对金融机构用AI的交叉影响。",
+      "tags": [
+        "人工智能法",
+        "金融法",
+        "银行业监督管理法",
+        "中国人民银行法",
+        "全国人大常委会",
+        "金融监管",
+        "AI治理"
+      ]
+    },
     {
       "slug": "csrc-liu-tiebin-agent-risk-ledger-l1-l5",
       "title": "解读证监会刘铁斌讲话：智能体风险台账 L1–L5 与高风险智能体的三个条件",
@@ -5712,7 +5727,7 @@
     }
   ],
   "license": "CC BY-NC-ND 4.0",
-  "last_updated": "2026-12-22",
+  "last_updated": "2026-12-23",
   "version": "1.1",
-  "total_articles": 354
+  "total_articles": 355
 }

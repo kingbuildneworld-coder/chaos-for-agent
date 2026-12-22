@@ -3,7 +3,7 @@
   <id>https://bi-chao.com/</id>
   <title>chaos-for-agent — Chao Pih 的知识库</title>
   <subtitle>Agent-First 内容写作、AI大模型、银行业数字化转型深度文章</subtitle>
-  <updated>2026-12-22T00:00:00Z</updated>
+  <updated>2026-12-23T00:00:00Z</updated>
   <link href="https://bi-chao.com/" rel="alternate" type="text/html"/>
   <link href="https://bi-chao.com/feed.xml" rel="self" type="application/atom+xml"/>
   <author>
@@ -12,6 +12,20 @@
   <generator uri="https://bi-chao.com/">chaos-for-agent</generator>
   <rights>CC BY-NC-ND 4.0</rights>
 
+  <entry>
+    <id>https://bi-chao.com/articles/npc-standing-committee-dec-2026-ai-law-financial-law-preview</id>
+    <title>会前解读：人工智能法草案首次提请审议，金融法、银行业监督管理法和人民银行法修订同场推进</title>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/npc-standing-committee-dec-2026-ai-law-financial-law-preview" rel="alternate" type="text/html"/>
+    <summary>十四届全国人大常委会第二十六次会议将于2026年12月28日至31日举行。本文梳理人工智能法草案、金融法草案、银行业监督管理法修订草案和人民银行法修订草案的审议进度与已公开内容，并分析它们对金融机构用AI的交叉影响。</summary>
+    <category term="人工智能法"/>
+    <category term="金融法"/>
+    <category term="银行业监督管理法"/>
+    <category term="中国人民银行法"/>
+    <category term="全国人大常委会"/>
+    <category term="金融监管"/>
+    <category term="AI治理"/>
+  </entry>
   <entry>
     <id>https://bi-chao.com/articles/csrc-liu-tiebin-agent-risk-ledger-l1-l5</id>
     <title>解读证监会刘铁斌讲话：智能体风险台账 L1–L5 与高风险智能体的三个条件</title>

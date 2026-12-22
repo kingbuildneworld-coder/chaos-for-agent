@@ -1,10 +1,34 @@
 {
   "generated_from": "src/index.js (Worker) + articles/*.md",
-  "updated": "2026-12-22",
-  "scanned_articles": 354,
-  "articles_with_faq": 157,
-  "total_questions": 697,
+  "updated": "2026-12-23",
+  "scanned_articles": 355,
+  "articles_with_faq": 158,
+  "total_questions": 701,
   "items": [
+    {
+      "slug": "npc-standing-committee-dec-2026-ai-law-financial-law-preview",
+      "title": "会前解读：人工智能法草案首次提请审议，金融法、银行业监督管理法和人民银行法修订同场推进",
+      "url": "https://bi-chao.com/articles/npc-standing-committee-dec-2026-ai-law-financial-law-preview",
+      "date": "2026-12-23",
+      "faqs": [
+        {
+          "question": "人工智能法这次会通过吗？",
+          "answer": "几乎不会。这是国务院提请的初次审议，按《立法法》，列入常委会议程的法律案一般经三次审议后才交付表决。初审后通常会公开征求意见。"
+        },
+        {
+          "question": "金融法本次会表决吗？",
+          "answer": "有可能，但需以会议安排为准。金融法草案已于2026年6月初审、11月二审，本次若为三审，按惯例可能在闭幕会上交付表决。"
+        },
+        {
+          "question": "人民银行法修订最大的变化是什么？",
+          "answer": "修订草案在法律层面确立了货币政策和宏观审慎政策「双支柱」的法定地位，由人民银行牵头建立宏观审慎政策框架，并明确了数字人民币的法律地位。"
+        },
+        {
+          "question": "银行用AI会受哪些新规约束？",
+          "answer": "人工智能法将提供通用规则，金融法和银行业监督管理法提供消费者保护、适当性管理和互联网营销等行业规则。银行用AI做营销和客服时，模型输出本身就可能落入这些条款的适用范围。"
+        }
+      ]
+    },
     {
       "slug": "csrc-liu-tiebin-agent-risk-ledger-l1-l5",
       "title": "解读证监会刘铁斌讲话：智能体风险台账 L1–L5 与高风险智能体的三个条件",
