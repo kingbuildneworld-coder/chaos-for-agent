@@ -59,6 +59,59 @@ const STATIC_LASTMOD = {
 /** 标签页收录阈值：文章数低于此值的标签页输出 noindex 且不进 sitemap，避免薄内容稀释抓取预算 */
 const TAG_INDEX_MIN_ARTICLES = 3;
 
+// ========== English edition (/en) ==========
+// 英文版内容位于 en/articles/<slug>.md，派生索引 en/articles/index.json、en/feed.xml、
+// en/llms.txt 由 scripts/generate_site.py 生成（勿手改）。所有 /en 路由都在本文件渲染。
+// 设计约定：
+//   · 英文文章是**原创**而非逐字翻译 —— JSON-LD 不用 translationOfWork / workTranslation，
+//     只声明 inLanguage:"en"；与中文版的对应关系用 hreflang（+ WebPage.relatedLink）表达。
+//   · canonical 始终自指（各语言页指向自己），x-default 指向中文版（站点主语言）。
+//   · 英文版没有对应中文文章时，不输出 hreflang 对，导航里的语言切换指向中文首页。
+const EN_PREFIX = '/en';
+const AUTHOR_JOB_TITLE_EN = 'Frontier AI explorer';
+const EN_SITE_DESC = 'An AI knowledge base bankers can understand and use: in-depth English articles on AI agents, large language models and digital transformation in banking.';
+
+/** 文章页/列表页里的界面文案与链接前缀（zh 为默认值，保证中文站输出不变） */
+const I18N = {
+  zh: {
+    lang: 'zh', prefix: '/articles/', toc: '目录', prev: '← 上一篇', next: '下一篇 →',
+    related: '相关文章', faq: '常见问题', refs: '参考文献', takeaways: '核心摘要'
+  },
+  en: {
+    lang: 'en', prefix: '/en/articles/', toc: 'Contents', prev: '← Previous', next: 'Next →',
+    related: 'Related articles', faq: 'Frequently asked questions', refs: 'References', takeaways: 'Key takeaways'
+  }
+};
+
+/** 语言切换（中文 / EN）：当前语言不加链接，另一语言指向对应页面或对方首页 */
+function langSwitchHtml(lang, otherHref) {
+  return lang === 'en'
+    ? `<span class="lang-switch" role="group" aria-label="Language"><a href="${otherHref}" hreflang="zh-CN" lang="zh-CN">中文</a><span class="sep" aria-hidden="true">/</span><span class="cur" aria-current="true">EN</span></span>`
+    : `<span class="lang-switch" role="group" aria-label="语言"><span class="cur" aria-current="true">中文</span><span class="sep" aria-hidden="true">/</span><a href="${otherHref}" hreflang="en" lang="en">EN</a></span>`;
+}
+
+/**
+ * hreflang 链接组。只有中英两版都存在时才输出成对的 zh-CN / en / x-default；
+ * 否则只输出自身语言的一条（与改版前的中文文章页输出完全一致）。
+ */
+function hreflangLinks(selfLang, zhUrl, enUrl) {
+  if (zhUrl && enUrl) {
+    return `<link rel="alternate" hreflang="zh-CN" href="${zhUrl}">\n`
+      + `<link rel="alternate" hreflang="en" href="${enUrl}">\n`
+      + `<link rel="alternate" hreflang="x-default" href="${zhUrl}">`;
+  }
+  return selfLang === 'en'
+    ? `<link rel="alternate" hreflang="en" href="${enUrl}">`
+    : `<link rel="alternate" hreflang="zh-CN" href="${zhUrl}">`;
+}
+
+const LANG_SWITCH_CSS = `
+  .lang-switch{display:inline-flex;align-items:center;gap:.1rem;font-size:.85rem;margin-left:.25rem;white-space:nowrap;}
+  .lang-switch .cur{color:var(--text);font-weight:600;padding:.5rem .25rem;}
+  .lang-switch .sep{color:var(--muted);opacity:.6;}
+  .site-nav .nav-links .lang-switch a{padding:.5rem .3rem;}
+`;
+
 /**
  * llms.txt 中每篇文章 description 的截断长度。
  *
@@ -186,7 +239,7 @@ const APPLE_TOKENS_CSS = `
   .site-nav .nav-links a,.theme-toggle{white-space:nowrap;}
   @media(max-width:600px){.site-nav .nav-links{font-size:.85rem;gap:0;}.site-nav .nav-links a{padding:.5rem .45rem;}.site-nav .nav-links a[href="/"],.site-nav .nav-links a[href="/feed.xml"]{display:none;}.theme-toggle{padding:0 .7rem;}}
   @media(prefers-reduced-motion:reduce){*{transition:none !important;}}
-`;
+` + LANG_SWITCH_CSS;
 
 const APPLE_PAGE_CSS = APPLE_TOKENS_CSS + `
   *{margin:0;padding:0;box-sizing:border-box;}
@@ -245,9 +298,24 @@ const APPLE_NAV_HTML = `<nav class="site-nav">
     <a href="/tags">标签</a>
     <a href="/faq">FAQ</a>
     <a href="/search">搜索</a>
+    ${langSwitchHtml('zh', '/en')}
     <button class="theme-toggle" id="themeToggle" type="button">主题</button>
   </div>
 </nav>`;
+
+/** 英文版共享导航；zhHref 为语言切换中“中文”的目标（默认中文首页） */
+function appleNavHtmlEn(zhHref = '/') {
+  return `<nav class="site-nav">
+  <a class="brand" href="/en">chaos-for-agent</a>
+  <div class="nav-links">
+    <a href="/en">Home</a>
+    <a href="/en/tags">Tags</a>
+    <a href="/en/search">Search</a>
+    ${langSwitchHtml('en', zhHref)}
+    <button class="theme-toggle" id="themeToggle" type="button">Theme</button>
+  </div>
+</nav>`;
+}
 
 // 放在 <head> 里尽早执行，避免深色模式首屏闪白；按钮绑定在 DOMContentLoaded 后完成。
 const APPLE_THEME_JS = `<script>
@@ -268,6 +336,25 @@ const APPLE_THEME_JS = `<script>
   });
 })();
 </script>`;
+
+/** 去掉 CSS 注释（中文注释不应出现在英文页面的源码里） */
+function stripCssComments(css) {
+  return String(css).replace(/\/\*[\s\S]*?\*\//g, '');
+}
+
+/** 英文版主题切换脚本：只替换按钮文案 */
+const APPLE_THEME_JS_EN = APPLE_THEME_JS.split("'亮色':'主题'").join("'Light':'Theme'");
+
+/**
+ * 按 [旧, 新] 对做逐一替换（用于从中文模板派生英文模板，保证两套页面结构/样式同源）。
+ * 漏配不会抛错（避免整个 Worker 因一处文案调整而无法启动）；
+ * 由 scripts/check_en_edition.mjs 检查英文页面里没有残留中文界面文案。
+ */
+function localize(src, pairs) {
+  let out = src;
+  for (const [a, b] of pairs) out = out.split(a).join(b);
+  return out;
+}
 
 // ========== 全站语音朗读（Web Speech API，浏览器本地合成，无后端、无第三方） ==========
 // 由 fetch 入口统一注入到所有 HTML 响应的 </body> 之前，见 injectTts()。
@@ -380,7 +467,31 @@ const TTS_WIDGET = `<style id="bc-tts-style">
 })();
 </script>`;
 
+// 英文版朗读组件：界面文案改英文，优先 en-US 语音，按英文句读切分（不在单词中间截断）
+const TTS_WIDGET_EN = localize(TTS_WIDGET, [
+  ['aria-label="语音朗读"', 'aria-label="Read aloud"'],
+  ['aria-label="朗读语速"', 'aria-label="Speech rate"'],
+  ['aria-label="停止朗读" hidden>停止</button>', 'aria-label="Stop reading" hidden>Stop</button>'],
+  ['aria-label="朗读本页">朗读</button>', 'aria-label="Listen to this page">Listen</button>'],
+  ["voice=vs.filter(function(v){return /^zh[-_](CN|Hans)/i.test(v.lang);})[0]||vs.filter(function(v){return /^zh/i.test(v.lang);})[0]||null;",
+   "voice=vs.filter(function(v){return /^en[-_]US/i.test(v.lang);})[0]||vs.filter(function(v){return /^en/i.test(v.lang);})[0]||null;"],
+  ["var out=[],parts=t.match(/[^。！？；!?;\\n]+[。！？；!?;]*|\\n/g)||[t],buf='';",
+   "var out=[],parts=t.replace(/([.!?;])\\s+/g,'$1\\u0001').split(/\\u0001|\\n/),buf='';"],
+  ["while(s.length>120){out.push(s.slice(0,120));s=s.slice(120);}\n      if((buf+s).length>120){if(buf)out.push(buf);buf=s;}else{buf+=s;}",
+   "if(buf&&(buf+' '+s).length>220){out.push(buf);buf='';}\n      while(s.length>220){var k=s.lastIndexOf(' ',220);if(k<80)k=220;out.push(s.slice(0,k));s=s.slice(k).trim();}\n      buf=buf?buf+' '+s:s;"],
+  ["if(!t||!/[\\u4e00-\\u9fa5A-Za-z0-9]/.test(t))return;", "if(!t||!/[A-Za-z0-9]/.test(t))return;"],
+  ["play.textContent=state==='playing'?'暂停':(state==='paused'?'继续':'朗读');", "play.textContent=state==='playing'?'Pause':(state==='paused'?'Resume':'Listen');"],
+  ["play.setAttribute('aria-label',state==='playing'?'暂停朗读':(state==='paused'?'继续朗读':'朗读本页'));",
+   "play.setAttribute('aria-label',state==='playing'?'Pause reading':(state==='paused'?'Resume reading':'Listen to this page'));"],
+  ["u.lang=(voice&&voice.lang)||'zh-CN';", "u.lang=(voice&&voice.lang)||'en-US';"],
+  ["// 连续失败（常见于没有安装语音包的浏览器）：停下并提示，而不是瞬间跳完全文\n", ""],
+  ["notice('当前浏览器没有可用的语音，请换用 Chrome、Safari 或系统自带浏览器')", "notice('No speech voice is available in this browser. Try Chrome, Safari or your system browser.')"],
+  ["// 部分 Android 浏览器 pause() 无效：取消当前段，继续时从本段重读\n", ""],
+  ["notice('本页没有可朗读的正文')", "notice('Nothing to read on this page')"]
+]);
+
 // 给所有 HTML 响应注入朗读组件（只处理含 </body> 的 text/html，且不重复注入）
+// 英文页（<html lang="en">）注入英文版组件。
 async function injectTts(resp) {
   try {
     const ct = resp.headers.get('Content-Type') || '';
@@ -390,7 +501,8 @@ async function injectTts(resp) {
     if (i < 0 || html.includes('id="bc-tts"')) {
       return new Response(html, { status: resp.status, statusText: resp.statusText, headers: resp.headers });
     }
-    const out = html.slice(0, i) + TTS_WIDGET + '\n' + html.slice(i);
+    const isEn = /<html[^>]*\blang="en"/i.test(html.slice(0, 400));
+    const out = html.slice(0, i) + (isEn ? TTS_WIDGET_EN : TTS_WIDGET) + '\n' + html.slice(i);
     const h = new Headers(resp.headers);
     h.delete('Content-Length');
     return new Response(out, { status: resp.status, statusText: resp.statusText, headers: h });
@@ -430,7 +542,7 @@ const TEMPLATE_HTML = `<!DOCTYPE html>
 <meta property="article:published_time" content="__DATE__">
 <meta property="article:modified_time" content="__DATE_MODIFIED__">
 <link rel="canonical" href="https://bi-chao.com/articles/__SLUG__">
-<link rel="alternate" hreflang="zh-CN" href="https://bi-chao.com/articles/__SLUG__">
+__HREFLANG__
 <link rel="alternate" type="text/markdown" href="https://bi-chao.com/articles/__SLUG__.md" title="Markdown 原文">
 <link rel="alternate" type="application/atom+xml" title="chaos-for-agent RSS" href="https://bi-chao.com/feed.xml">
 <script type="application/ld+json">
@@ -705,6 +817,7 @@ __SPEAKABLE_JSONLD__
   }
   .aigc-notice{background:var(--card-bg) !important;color:var(--muted) !important;border-left:none !important;border-radius:var(--radius-s);padding:.75rem 1rem !important;}
   @media(prefers-reduced-motion:reduce){*{transition:none !important;}}
+${LANG_SWITCH_CSS}
 </style>
 </head>
 <body data-article-slug="__SLUG__" data-article-title="__TITLE__" data-article-date="__DATE__" data-aigc-label="__AIGC_LABEL__" data-aigc-content-producer="__AIGC_PRODUCER__">
@@ -715,6 +828,7 @@ __SPEAKABLE_JSONLD__
     <a href="https://bi-chao.com/">首页</a>
     <a href="https://bi-chao.com/tags">标签</a>
     <a href="https://bi-chao.com/faq">FAQ</a>
+    __LANG_SWITCH__
     <button class="theme-toggle" id="themeToggle" type="button">主题</button>
   </div>
 </nav>
@@ -807,6 +921,39 @@ __SPEAKABLE_JSONLD__
 </script>
 </body>
 </html>`;
+
+// ========== 英文文章页模板（由中文模板派生，结构与样式完全同源） ==========
+const TEMPLATE_HTML_EN = localize(TEMPLATE_HTML.replace(/\/\*[\s\S]*?\*\//g, ''), [
+  ['<html lang="zh-CN">', '<html lang="en">'],
+  ['<title>__TITLE__ — 智能体的知识库</title>', '<title>__TITLE__ — chaos-for-agent</title>'],
+  ['<meta name="baidu-site-verification" content="codeva-J4sirVAId0">\n', ''],
+  ['https://bi-chao.com/articles/', 'https://bi-chao.com/en/articles/'],
+  ['<meta property="og:locale" content="zh_CN">', '<meta property="og:locale" content="en_US">'],
+  ['title="Markdown 原文"', 'title="Markdown source"'],
+  ['<link rel="alternate" type="application/atom+xml" title="chaos-for-agent RSS" href="https://bi-chao.com/feed.xml">',
+   '<link rel="alternate" type="application/atom+xml" title="chaos-for-agent (English) RSS" href="https://bi-chao.com/en/feed.xml">'],
+  ['{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://bi-chao.com/"}',
+   '{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bi-chao.com/en"}'],
+  ['<a class="brand" href="https://bi-chao.com/">智能体的知识库</a>', '<a class="brand" href="https://bi-chao.com/en">chaos-for-agent</a>'],
+  ['<a href="https://bi-chao.com/">首页</a>', '<a href="https://bi-chao.com/en">Home</a>'],
+  ['<a href="https://bi-chao.com/tags">标签</a>', '<a href="https://bi-chao.com/en/tags">Tags</a>'],
+  ['<a href="https://bi-chao.com/faq">FAQ</a>', '<a href="https://bi-chao.com/en/search">Search</a>'],
+  ['type="button">主题</button>', 'type="button">Theme</button>'],
+  ['&nbsp;|&nbsp; <a href="https://bi-chao.com/">chaos-for-agent</a> &nbsp; __TAGS__', '&nbsp;|&nbsp; <a href="https://bi-chao.com/en">chaos-for-agent</a> &nbsp; __TAGS__'],
+  ['<button type="button" id="copyCiteBtn">引用</button>', '<button type="button" id="copyCiteBtn">Cite</button>'],
+  ['<button type="button" id="copyLinkBtn">复制链接</button>', '<button type="button" id="copyLinkBtn">Copy link</button>'],
+  ['      <button type="button" id="shareWxBtn">微信</button>\n', ''],
+  ['      <button type="button" id="shareWbBtn">微博</button>\n', ''],
+  ['<button type="button" id="shareXBtn">X / 推特</button>', '<button type="button" id="shareXBtn">Share on X</button>'],
+  ['<p>← <a href="https://bi-chao.com/">返回首页</a> &nbsp;|&nbsp; <a href="https://bi-chao.com/feed.xml">RSS</a></p>',
+   '<p>← <a href="https://bi-chao.com/en">Back to home</a> &nbsp;|&nbsp; <a href="https://bi-chao.com/en/feed.xml">RSS</a></p>'],
+  ['· <a href="https://bi-chao.com/">chaos-for-agent</a></p>', '· <a href="https://bi-chao.com/en">chaos-for-agent</a></p>'],
+  ["b.textContent=(t==='dark')?'亮色':'主题';", "b.textContent=(t==='dark')?'Light':'Theme';"],
+  ["window.prompt('复制：',txt)", "window.prompt('Copy:',txt)"],
+  ["var md='> 来源：'+(date?date+' ':'')+'Chao Pih，《'+title+'》，bi-chao.com，'+url;\n    copy(md,cbtn,'已复制引用');",
+   "var md='> Source: Chao Pih, \"'+title+'\", bi-chao.com'+(date?', '+date:'')+'. '+url;\n    copy(md,cbtn,'Citation copied');"],
+  ["copy(url,lbtn,'已复制链接')", "copy(url,lbtn,'Link copied')"]
+]).replace(/  var wbtn=\$\('#shareWxBtn'\);[\s\S]*?(?=  var xb=\$\('#shareXBtn'\);)/, '');
 
 // ========== About 页模板 ==========
 
@@ -1148,7 +1295,7 @@ function fillTpl(tpl, vars) {
 }
 
 /** 从 Markdown 提取 h2/h3 生成 TOC */
-function generateTOC(md) {
+function generateTOC(md, L = I18N.zh) {
   const headings = [];
   const lines = md.split('\n');
   for (const line of lines) {
@@ -1165,7 +1312,7 @@ function generateTOC(md) {
     }
   }
   if (headings.length < 3) return '';
-  let html = '<details class="toc" open><summary>目录</summary><ul>';
+  let html = `<details class="toc" open><summary>${L.toc}</summary><ul>`;
   for (const h of headings) {
     html += h.level === 3
       ? `<li class="toc-h3"><a href="#${h.id}">${h.text}</a></li>`
@@ -1194,20 +1341,20 @@ function injectHeadingIds(html) {
 
 
 /** 上/下篇导航 */
-function getPrevNext(articles, currentSlug) {
+function getPrevNext(articles, currentSlug, L = I18N.zh) {
   const sorted = [...articles].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
   const idx = sorted.findIndex(a => a.slug === currentSlug);
   if (idx < 0) return '';
   let html = '<div class="prev-next">';
   if (idx > 0) {
     const p = sorted[idx - 1];
-    html += `<a href="/articles/${p.slug}"><span>← 上一篇</span>${p.title}</a>`;
+    html += `<a href="${L.prefix}${p.slug}"><span>${L.prev}</span>${p.title}</a>`;
   } else {
     html += '<a></a>';
   }
   if (idx < sorted.length - 1) {
     const n = sorted[idx + 1];
-    html += `<a href="/articles/${n.slug}"><span>下一篇 →</span>${n.title}</a>`;
+    html += `<a href="${L.prefix}${n.slug}"><span>${L.next}</span>${n.title}</a>`;
   } else {
     html += '<a></a>';
   }
@@ -1216,7 +1363,7 @@ function getPrevNext(articles, currentSlug) {
 }
 
 /** 相关文章（按标签匹配度） */
-function getRelated(articles, currentSlug, currentTags) {
+function getRelated(articles, currentSlug, currentTags, L = I18N.zh) {
   if (!currentTags || currentTags.length === 0) return '';
   const currentTagsSet = new Set(Array.isArray(currentTags) ? currentTags : [currentTags]);
   const scored = articles
@@ -1230,9 +1377,9 @@ function getRelated(articles, currentSlug, currentTags) {
     .sort((a, b) => b.score - a.score)
     .slice(0, 3);
   if (scored.length === 0) return '';
-  let html = '<div class="related-articles"><h4>相关文章</h4><ul>';
+  let html = `<div class="related-articles"><h4>${L.related}</h4><ul>`;
   for (const a of scored) {
-    html += `<li><a href="/articles/${a.slug}">${a.title}</a></li>`;
+    html += `<li><a href="${L.prefix}${a.slug}">${a.title}</a></li>`;
   }
   html += '</ul></div>';
   return html;
@@ -1241,7 +1388,7 @@ function getRelated(articles, currentSlug, currentTags) {
 // ========== FAQ 检测与渲染 ==========
 
 /** 从正文自动检测 FAQ 模式：匹配 Q: 或 **Q:** 或 > Q: 格式 */
-function detectFAQ(body) {
+function detectFAQ(body, opts = {}) {
   const lines = body.split('\n');
   // 提问行容忍 6 种站内写法：`Q:` / `**Q1：**` / `### Q:` / `**问一：**` / `> Q:`
   // 关键是**允许可选的引用符与标题前缀**及**中英文序号** —— 此前只容忍加粗与
@@ -1254,7 +1401,8 @@ function detectFAQ(body) {
   // 末条答案吞掉文章自带的 JSON-LD <script> 块，而答案里的字面量 </script>
   // 会提前闭合 script 标签，产出**截断的无效 JSON-LD**（实测 8 篇）。
   // 「常见问」而非「常见问题」：同时覆盖 常见问题 / 常见问答 / 常见疑问。
-  const headRe = /^#{2,4}\s*.*(?:常见问|FAQ|问答)/i;
+  // 英文版另认 "Frequently asked questions" 标题（仅 opts.en 时启用，中文站判定不变）
+  const headRe = opts.en ? /^#{2,4}\s*.*(?:常见问|FAQ|问答|Frequently asked)/i : /^#{2,4}\s*.*(?:常见问|FAQ|问答)/i;
   const stopRe = /^(?:-{3,}\s*$|<script\b|\*+\s*作者)/i;
   // 无论是否找到标题，<script> 与署名行都是硬边界 —— 绝不能让它们进入答案
   const hardStopRe = /^(?:<script\b|\*+\s*作者)/i;
@@ -1338,9 +1486,9 @@ function detectFAQ(body) {
 }
 
 /** 渲染 FAQ HTML 区块 */
-function renderFAQ(items) {
+function renderFAQ(items, L = I18N.zh) {
   if (!items || items.length < 2) return '';
-  let html = '<section class="faq-section"><h2>常见问题</h2>';
+  let html = `<section class="faq-section"><h2>${L.faq}</h2>`;
   for (const item of items) {
     html += `<div class="faq-item"><h3 class="faq-q">${item.question}</h3><div class="faq-a">${md2html(item.answer)}</div></div>`;
   }
@@ -1374,10 +1522,10 @@ function normalizeReferences(refs) {
   return out;
 }
 
-function renderReferences(refs) {
+function renderReferences(refs, L = I18N.zh) {
   const items = normalizeReferences(refs);
   if (items.length === 0) return '';
-  let html = '<section class="ref-section"><h2>参考文献</h2><ol>';
+  let html = `<section class="ref-section"><h2>${L.refs}</h2><ol>`;
   for (const r of items) {
     const src = r.source ? ` <span class="ref-source">[${escHtml(r.source)}]</span>` : '';
     html += `<li><a href="${escHtml(r.url)}" target="_blank" rel="noopener noreferrer">${escHtml(r.title)}</a>${src}</li>`;
@@ -1387,13 +1535,19 @@ function renderReferences(refs) {
 }
 
 /** 估算阅读时间（中文 ~400 字/分钟） */
+/** 英文阅读时间：约 220 词/分钟 */
+function readingTimeEn(text) {
+  const words = (String(text || '').match(/[A-Za-z0-9][A-Za-z0-9'’-]*/g) || []).length;
+  return Math.max(1, Math.ceil(words / 220));
+}
+
 function readingTime(text) {
   const chars = text.replace(/\s/g, '').length;
   return Math.max(1, Math.ceil(chars / 400));
 }
 
 /** 生成核心摘要框：从正文提取关键句（加粗语句 + 首段关键句） */
-function genKeyTakeaways(body, description) {
+function genKeyTakeaways(body, description, L = I18N.zh) {
   // 只从正文正文提取：先剥离引用块（> …，含"素材说明"等元数据段）与水平线，
   // 再加粗短语才是候选关键句；旧实现直接扫描前 800 字符 markdown，
   // 会把引用块里加粗的来源名（如 "TahawulTech"）误当成摘要条目。
@@ -1417,7 +1571,7 @@ function genKeyTakeaways(body, description) {
   if (d && !items.includes(d) && items.length < 2) items.push(d);
   if (items.length === 0) return '';
   const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-  let html = '<div class="key-takeaways"><h3>核心摘要</h3><ul>';
+  let html = `<div class="key-takeaways"><h3>${L.takeaways}</h3><ul>`;
   for (const item of items.slice(0, 4)) {
     html += `<li>${esc(item)}</li>`;
   }
@@ -1614,7 +1768,7 @@ function generateImageSchemas(html) {
 }
 
 /** 正文内链注入：在 HTML 正文中自动插入对其他文章的上下文链接 */
-function injectInternalLinks(html, articles, currentSlug) {
+function injectInternalLinks(html, articles, currentSlug, prefix = '/articles/') {
   if (!articles || articles.length < 2) return html;
 
   // 构建候选文章列表（排除当前文章，按标题长度降序避免短标题误匹配）
@@ -1661,7 +1815,7 @@ function injectInternalLinks(html, articles, currentSlug) {
 
       // 标记区间并替换
       markedRanges.push([start, end]);
-      const link = `<a href="/articles/${cand.slug}">${cand.title}</a>`;
+      const link = `<a href="${prefix}${cand.slug}">${cand.title}</a>`;
       html = html.substring(0, start) + link + html.substring(end);
       break; // 每篇文章最多链接一次
     }
@@ -1747,6 +1901,26 @@ async function getArticles() {
   return JSON.parse(r.text);
 }
 
+/**
+ * 英文版文章索引（en/articles/index.json）。与 getArticles() 不同：
+ *   · 允许空数组（英文版刚上线、或尚无文章）
+ *   · 任何失败都返回 []，绝不抛错 —— 中文文章页也会调用它来查英文对应篇，
+ *     英文索引出问题不能连带拖垮中文站。
+ */
+async function getEnArticles() {
+  try {
+    const r = await fetchUpstream('/en/articles/index.json', {
+      freshMs: 30_000,
+      validate: (t) => { try { return Array.isArray(JSON.parse(t)); } catch (_) { return false; } },
+    });
+    if (!r.ok) return [];
+    const d = JSON.parse(r.text);
+    return Array.isArray(d) ? d : [];
+  } catch (_) {
+    return [];
+  }
+}
+
 function findArticle(articles, slug) {
   return articles.find(a => a.slug === slug);
 }
@@ -1773,19 +1947,34 @@ function wantsMarkdown(request, explicitMd) {
   return /\btext\/markdown\b/i.test(request.headers.get('Accept') || '');
 }
 
-async function renderArticle(pathname, request, explicitMd) {
-  const slug = (pathname.replace(/^\/articles\//, '').replace(/\.md$/, '')).trim();
+async function renderArticle(pathname, request, explicitMd, lang = 'zh') {
+  const isEn = lang === 'en';
+  const L = isEn ? I18N.en : I18N.zh;
+  const slug = (pathname.replace(/^\/(?:en\/)?articles\//, '').replace(/\.md$/, '')).trim();
 
   try {
-    const articles = await getArticles();
+    // 中文页：并行取英文索引，用于 hreflang 对与语言切换（失败时为 []，不影响中文页）
+    const [articles, enArticles] = isEn
+      ? [await getEnArticles(), null]
+      : await Promise.all([getArticles(), getEnArticles()]);
     const article = findArticle(articles, slug);
     // 用统一的 HTML 404 页，而非裸文本 —— 否则这两条路径会绕过 404 页
     // （审计中的路由全覆盖扫描发现的遗漏：通用兜底已改，这两处没跟着改）
-    if (!article) return renderNotFound(`/articles/${slug}`);
+    if (!article) return renderNotFound(`${L.prefix}${slug}`);
 
     // 获取 markdown 原文（走上游容错：404 视为明确不存在，网络故障才用历史值兜底）
     const md = await fetchUpstream(pathname);
-    if (!md.ok) return renderNotFound(`/articles/${slug}`);
+    if (!md.ok) return renderNotFound(`${L.prefix}${slug}`);
+
+    // 中英对应关系：英文文章 front matter 的 zh_slug（生成器已校验其存在）
+    const zhSlug = isEn ? (article.zh_slug || '') : slug;
+    const enPair = isEn ? article : (enArticles || []).find(a => a.zh_slug === slug);
+    const zhUrl = zhSlug ? `${DOMAIN}/articles/${zhSlug}` : '';
+    const enUrl = enPair ? `${DOMAIN}/en/articles/${enPair.slug}` : '';
+    const hreflangHtml = hreflangLinks(lang, zhUrl, enUrl);
+    const langSwitch = isEn
+      ? langSwitchHtml('en', zhSlug ? `/articles/${zhSlug}` : '/')
+      : langSwitchHtml('zh', enPair ? `/en/articles/${enPair.slug}` : '/en');
 
     const mdText = md.text;
 
@@ -1812,8 +2001,9 @@ async function renderArticle(pathname, request, explicitMd) {
     const date = meta.date || article.date;
     const dateModified = meta.updated || meta.last_modified || article.updated || article.last_modified || date;
     const tags = meta.tags || article.tags || [];
+    const tagBase = isEn ? '/en/tags/' : '/tags/';
     const tagsHtml = Array.isArray(tags) && tags.length
-      ? tags.map(t => `<a href="/tags/${encodeURIComponent(t)}" style="display:inline-block;margin:0 .2rem;padding:0 .4rem;background:#f0f4ff;border-radius:4px;font-size:.8rem;">${t}</a>`).join('')
+      ? tags.map(t => `<a href="${tagBase}${encodeURIComponent(t)}" style="display:inline-block;margin:0 .2rem;padding:0 .4rem;background:#f0f4ff;border-radius:4px;font-size:.8rem;">${t}</a>`).join('')
       : '';
     const schemaType = meta.schema_type || article.schema_type || 'Article';
 
@@ -1826,23 +2016,24 @@ async function renderArticle(pathname, request, explicitMd) {
     // 保证每个文章页只有一个 <h1>（代码块内的 # 注释不受影响，见下方 demote 处理）。
     let renderBody = stripLeadingTitle(body);
     if (!faqItems) {
-      const detected = detectFAQ(body);
+      // 英文版对已去标题的 renderBody 做检测，避免 "# 标题" 随 FAQ 剔除后的正文回流成重复的 <h2>
+      const detected = isEn ? detectFAQ(renderBody, { en: true }) : detectFAQ(body);
       if (detected) {
         faqItems = detected.faqs;
         renderBody = detected.body;
       }
     }
-    const faqHtml = renderFAQ(faqItems);
+    const faqHtml = renderFAQ(faqItems, L);
 
     // 独立摘要框
-    const keyTakeawaysHtml = genKeyTakeaways(body, description);
+    const keyTakeawaysHtml = genKeyTakeaways(body, description, L);
 
     // 参考文献：先归一化，过滤掉没有 URL 的条目（避免坏链与空 citation 对象）
     const references = normalizeReferences(meta.references || article.references || []);
-    const refHtml = renderReferences(references);
+    const refHtml = renderReferences(references, L);
 
     // 阅读时间
-    const readTime = readingTime(body);
+    const readTime = isEn ? readingTimeEn(body) : readingTime(body);
 
     // OG 图片：改为指向构建期生成的静态 PNG。
     // 原实现指向 /og?title=... 且由 Worker 返回 image/svg+xml，而 X/Twitter、Facebook、
@@ -1850,7 +2041,9 @@ async function renderArticle(pathname, request, explicitMd) {
     // 卡片都没有图片。静态 PNG 由 scripts/generate_og_images.py 在 CI 中预生成。
     // 路径选择说明：静态图放 /assets/og/ 而非 /og*/，因为 robots.txt 的
     // `Disallow: /og` 是**前缀匹配**，会连带屏蔽 /og-img/... 这类路径。
-    const ogImage = meta.og_image || article.og_image || `${DOMAIN}/assets/og/${article.slug}.png`;
+    // 英文版暂无逐篇分享图（OG 生成器只覆盖中文索引），统一用站点默认图。
+    const ogImage = meta.og_image || article.og_image
+      || (isEn ? `${DOMAIN}/assets/og/default.png` : `${DOMAIN}/assets/og/${article.slug}.png`);
 
     // AIGC 标识（G-10）
     // 25/86 篇文章的 front matter 里**作者已声明** AIGC 标识块
@@ -1868,24 +2061,28 @@ async function renderArticle(pathname, request, explicitMd) {
         + (aigcProducer ? ` data-aigc-content-producer="${escHtml(aigcProducer)}"` : '')
         + (aigcProduceId ? ` data-aigc-produce-id="${escHtml(aigcProduceId)}"` : '')
         + ` style="margin:.6rem 0 1rem;padding:.5rem .75rem;border-left:3px solid #94a3b8;background:#f1f5f9;color:#475569;font-size:.8rem;line-height:1.6;border-radius:0 4px 4px 0;">`
-        + `本内容带有 AI 生成合成内容标识（Label: ${escHtml(aigcLabel)}`
-        + (aigcProducer ? `；生成服务提供者编号: ${escHtml(aigcProducer)}` : '')
-        + `）</div>`
+        + (isEn
+          ? `This content carries an AI-generated content label (Label: ${escHtml(aigcLabel)}`
+            + (aigcProducer ? `; content producer ID: ${escHtml(aigcProducer)}` : '') + `)</div>`
+          : `本内容带有 AI 生成合成内容标识（Label: ${escHtml(aigcLabel)}`
+            + (aigcProducer ? `；生成服务提供者编号: ${escHtml(aigcProducer)}` : '')
+            + `）</div>`)
       : '';
 
     // 转换正文 + 定义块检测 + 内链注入
     let contentHtml = injectHeadingIds(md2html(renderBody, { demoteH1: true }));
-    contentHtml = detectDefinitions(contentHtml);
+    // 定义块检测依赖中文句式（是指/即/——）与中文字数阈值，英文版不启用
+    if (!isEn) contentHtml = detectDefinitions(contentHtml);
     contentHtml = detectDataCitations(contentHtml);   // B2: 行内数据引用标记
     // 顺序很重要：必须在 detectDataCitations 之后。否则裸 URL 会先被包成 <a>，
     // 接着 detectDataCitations 再套一层 <cite>，产生嵌套锚点。
     contentHtml = autolinkBareUrls(contentHtml);      // 裸 URL → 可点击的一手来源链接
-    contentHtml = injectInternalLinks(contentHtml, articles, slug);
+    contentHtml = injectInternalLinks(contentHtml, articles, slug, L.prefix);
     // TOC 与 contentHtml 同源：FAQ 区块已从 renderBody 剔除，若仍按全文生成
     // 目录，会留下一条指向已不存在标题的死锚点。
-    const tocHtml = generateTOC(renderBody);
-    const prevNextHtml = getPrevNext(articles, slug);
-    const relatedHtml = getRelated(articles, slug, tags);
+    const tocHtml = generateTOC(renderBody, L);
+    const prevNextHtml = getPrevNext(articles, slug, L);
+    const relatedHtml = getRelated(articles, slug, tags, L);
 
     // 构建 JSON-LD（直接构造对象，避免字符串注入）
     let jsonLd;
@@ -1896,11 +2093,11 @@ async function renderArticle(pathname, request, explicitMd) {
         "name": title,
         "description": description,
         "author": buildPersonNode(),
-        "publisher": {"@type": "Organization", "name": meta.publisher || "中国金融出版社"},
+        "publisher": {"@type": "Organization", "name": meta.publisher || (isEn ? "China Financial Publishing House" : "中国金融出版社")},
         "datePublished": meta.publication_date || date,
         "numberOfPages": meta.pages ? String(meta.pages) : "",
         "image": { "@type": "ImageObject", "url": ogImage, "width": 1200, "height": 630 },
-        "inLanguage": "zh-CN"
+        "inLanguage": isEn ? "en" : "zh-CN"
       };
     } else {
       jsonLd = {
@@ -1914,11 +2111,11 @@ async function renderArticle(pathname, request, explicitMd) {
         "datePublished": date,
         "dateModified": dateModified,
         "publisher": { "@type": "Organization", "@id": ORG_ID, "name": "chaos-for-agent", "url": DOMAIN },
-        "inLanguage": "zh-CN",
+        "inLanguage": isEn ? "en" : "zh-CN",
         "isAccessibleForFree": true,
         "about": {"@type": "Thing", "name": (Array.isArray(tags) ? tags[0] : '') || title},
         "keywords": Array.isArray(tags) ? tags.join(', ') : (tags || ''),
-        "wordCount": body.replace(/\s/g, '').length,
+        "wordCount": isEn ? (body.match(/[A-Za-z0-9][A-Za-z0-9'’-]*/g) || []).length : body.replace(/\s/g, '').length,
         "timeRequired": `PT${readTime}M`,
         "articleSection": Array.isArray(tags) && tags.length ? tags[0] : undefined,
         "image": { "@type": "ImageObject", "url": ogImage, "width": 1200, "height": 630 },
@@ -1931,6 +2128,16 @@ async function renderArticle(pathname, request, explicitMd) {
           "@type": "CreativeWork", "name": r.title, "url": r.url
         })) : undefined,
         "isBasedOn": references.length ? references.map(r => r.url) : undefined
+      };
+    }
+
+    if (isEn) {
+      // 英文作者节点：同一 @id，职衔用英文
+      jsonLd.author = { ...buildPersonNode(), jobTitle: AUTHOR_JOB_TITLE_EN };
+      // 英文文章是原创，不声明翻译关系；有中文对应篇时用 WebPage.relatedLink 指向它
+      jsonLd.mainEntityOfPage = {
+        "@type": "WebPage", "@id": `${DOMAIN}/en/articles/${article.slug}`, "inLanguage": "en",
+        "relatedLink": zhUrl && enUrl ? [zhUrl] : undefined
       };
     }
 
@@ -1980,7 +2187,7 @@ async function renderArticle(pathname, request, explicitMd) {
         "contentUrl": img.url,
         "caption": img.caption,
         "representativeOfPage": i === 0,
-        "inLanguage": "zh-CN"
+        "inLanguage": isEn ? "en" : "zh-CN"
       })), null, 2);
     }
 
@@ -1994,7 +2201,9 @@ async function renderArticle(pathname, request, explicitMd) {
       "cssSelector": ["h1", "article > p:first-of-type"]
     });
 
-    const html = fillTpl(TEMPLATE_HTML, {
+    const html = fillTpl(isEn ? TEMPLATE_HTML_EN : TEMPLATE_HTML, {
+      HREFLANG: hreflangHtml,
+      LANG_SWITCH: langSwitch,
       TITLE: title,
       DESCRIPTION: description,
       AUTHOR: AUTHOR_NAME,
@@ -2016,7 +2225,7 @@ async function renderArticle(pathname, request, explicitMd) {
       FAQ: faqHtml,
       KEY_TAKEAWAYS: keyTakeawaysHtml,
       REFERENCES: refHtml,
-      READING_TIME: `约 ${readTime} 分钟`,
+      READING_TIME: isEn ? `${readTime} min read` : `约 ${readTime} 分钟`,
       ROBOTS: ROBOTS_META,
       JSON_TITLE: jsonStr(meta.title || article.title),   // JSON-LD 内联安全：转义引号
       AIGC_NOTICE: aigcNotice,
@@ -2040,102 +2249,14 @@ async function renderArticle(pathname, request, explicitMd) {
     // 走到这里通常是上游内容源短时不可用，属**暂时性**故障，503 比 500 语义更准，
     // 也提示爬虫稍后重试而不是判定页面永久失效。
     console.error('renderArticle failed:', e && e.message);
-    return upstreamDegraded();
+    return isEn ? upstreamDegradedEn() : upstreamDegraded();
   }
 }
 
 // ========== 首页 ==========
 
-async function renderIndex() {
-  const articles = await getArticles();
-  const sorted = [...articles].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-
-  // ItemList JSON-LD（保留 SEO）
-  const itemListLd = sorted.map((a, i) =>
-    `{"@type": "ListItem", "position": ${i + 1}, "url": "https://bi-chao.com/articles/${a.slug}", "name": ${JSON.stringify(a.title)}}`
-  ).join(',\n    ');
-
-  // 精选区：最新 6 篇（卡片）
-  const featured = sorted.slice(0, 6).map(a =>
-    `<a class="card" href="/articles/${a.slug}">
-      <h3>${a.title}</h3>
-      <div class="card-meta"><span>${a.date}</span>${(Array.isArray(a.tags) && a.tags.length ? a.tags.map(t => `<span class="tag">${t}</span>`).join('') : '')}</div>
-      <p>${a.description}</p>
-    </a>`).join('');
-
-  // 主题分区：按标签聚合（取文章数前 6 个主题）
-  const tagMap = getTagMap(articles);
-  const topTags = Object.keys(tagMap).sort((x, y) => tagMap[y].length - tagMap[x].length).slice(0, 6);
-  const topicsHtml = topTags.map(tag => {
-    const items = [...tagMap[tag]].sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 5);
-    const lis = items.map(a2 => `<li><a href="/articles/${a2.slug}">${a2.title}</a><span class="date">${a2.date}</span></li>`).join('');
-    return `<section class="topic-block">
-      <h2 class="topic-title"><a href="/tags/${encodeURIComponent(tag)}">${tag}</a><span class="topic-count">${tagMap[tag].length} 篇</span></h2>
-      <ul>${lis}</ul>
-    </section>`;
-  }).join('');
-
-  const html = `<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="银行人看得懂、用得上的AI知识库：Agent-First 内容写作、AI大模型、银行业数字化转型深度文章。">
-<meta name="author" content="Chao Pih">
-<meta name="google-site-verification" content="VKkZGy9h23phxHAOaQseoRl9knPfnD_HFVGfI7RSrxs">
-<meta name="baidu-site-verification" content="codeva-J4sirVAId0">
-<meta name="robots" content="${ROBOTS_META}">
-<meta property="og:title" content="智能体的知识库 — chaos-for-agent">
-<meta property="og:description" content="银行人看得懂、用得上的AI知识库：Agent-First 内容写作、AI大模型、银行业数字化转型深度文章。">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://bi-chao.com/">
-<meta property="og:site_name" content="chaos-for-agent">
-<meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="${DOMAIN}/assets/og/default.png">
-<meta property="og:image:type" content="image/png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="智能体的知识库 — chaos-for-agent">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="智能体的知识库 — chaos-for-agent">
-<meta name="twitter:description" content="银行人看得懂、用得上的AI知识库：Agent-First 内容写作、AI大模型、银行业数字化转型深度文章。">
-<meta name="twitter:image" content="${DOMAIN}/assets/og/default.png">
-<meta name="twitter:image:alt" content="智能体的知识库 — chaos-for-agent">
-<link rel="canonical" href="https://bi-chao.com/">
-<link rel="alternate" type="application/atom+xml" title="chaos-for-agent RSS" href="https://bi-chao.com/feed.xml">
-<script type="application/ld+json">
-${JSON.stringify(SCHEMA_WEBSITE)}
-</script>
-<script type="application/ld+json">
-${JSON.stringify(SCHEMA_ORGANIZATION)}
-</script>
-<script type="application/ld+json">
-${JSON.stringify(SCHEMA_KNOWLEDGE_GRAPH)}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {"@type": "ListItem", "position": 1, "name": "首页", "item": "https://bi-chao.com/"}
-  ]
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  "name": "智能体的知识库 — 全部文章",
-  "description": "Agent-First 内容写作、AI大模型、银行业数字化转型深度文章列表。",
-  "url": "https://bi-chao.com/",
-  "numberOfItems": __ITEM_COUNT__,
-  "itemListElement": [
-    __ITEM_LIST__
-  ]
-}
-</script>
-<title>智能体的知识库 — chaos-for-agent</title>
-<style>
+// 首页样式（中英文首页共用，2026-12 从 renderIndex 抽出，内容未改）
+const INDEX_CSS = `
   :root{--bg:#fafaf8;--text:#1a1a1a;--muted:#6b6b6b;--accent:#1e40af;--border:#e5e5e5;--card:#ffffff;--soft:#eff6ff;--nav-bg:rgba(250,250,248,.92);}
   html[data-theme="dark"]{--bg:#0f1116;--text:#e6e8ee;--muted:#9aa0ac;--accent:#7aa2ff;--border:#2a2f3a;--card:#161a23;--soft:#16203a;--nav-bg:rgba(15,17,22,.92);}
   *{margin:0;padding:0;box-sizing:border-box;}
@@ -2220,6 +2341,100 @@ ${JSON.stringify(SCHEMA_KNOWLEDGE_GRAPH)}
   .author-hero .avatar,html[data-theme="dark"] .author-hero .avatar{background:var(--accent);color:#fff;}
   footer{border-top:.5px solid var(--border);font-size:.8rem;}
   @media(max-width:600px){.wrap{padding:0 1rem;}.site-nav.wrap{padding:.5rem 1rem;}.hero{padding:3rem .5rem 2rem;}.grid{grid-template-columns:1fr;}.card,.topic-block{padding:1.2rem;}}
+`;
+
+async function renderIndex() {
+  const articles = await getArticles();
+  const sorted = [...articles].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+  // ItemList JSON-LD（保留 SEO）
+  const itemListLd = sorted.map((a, i) =>
+    `{"@type": "ListItem", "position": ${i + 1}, "url": "https://bi-chao.com/articles/${a.slug}", "name": ${JSON.stringify(a.title)}}`
+  ).join(',\n    ');
+
+  // 精选区：最新 6 篇（卡片）
+  const featured = sorted.slice(0, 6).map(a =>
+    `<a class="card" href="/articles/${a.slug}">
+      <h3>${a.title}</h3>
+      <div class="card-meta"><span>${a.date}</span>${(Array.isArray(a.tags) && a.tags.length ? a.tags.map(t => `<span class="tag">${t}</span>`).join('') : '')}</div>
+      <p>${a.description}</p>
+    </a>`).join('');
+
+  // 主题分区：按标签聚合（取文章数前 6 个主题）
+  const tagMap = getTagMap(articles);
+  const topTags = Object.keys(tagMap).sort((x, y) => tagMap[y].length - tagMap[x].length).slice(0, 6);
+  const topicsHtml = topTags.map(tag => {
+    const items = [...tagMap[tag]].sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 5);
+    const lis = items.map(a2 => `<li><a href="/articles/${a2.slug}">${a2.title}</a><span class="date">${a2.date}</span></li>`).join('');
+    return `<section class="topic-block">
+      <h2 class="topic-title"><a href="/tags/${encodeURIComponent(tag)}">${tag}</a><span class="topic-count">${tagMap[tag].length} 篇</span></h2>
+      <ul>${lis}</ul>
+    </section>`;
+  }).join('');
+
+  const html = `<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="银行人看得懂、用得上的AI知识库：Agent-First 内容写作、AI大模型、银行业数字化转型深度文章。">
+<meta name="author" content="Chao Pih">
+<meta name="google-site-verification" content="VKkZGy9h23phxHAOaQseoRl9knPfnD_HFVGfI7RSrxs">
+<meta name="baidu-site-verification" content="codeva-J4sirVAId0">
+<meta name="robots" content="${ROBOTS_META}">
+<meta property="og:title" content="智能体的知识库 — chaos-for-agent">
+<meta property="og:description" content="银行人看得懂、用得上的AI知识库：Agent-First 内容写作、AI大模型、银行业数字化转型深度文章。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bi-chao.com/">
+<meta property="og:site_name" content="chaos-for-agent">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="${DOMAIN}/assets/og/default.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="智能体的知识库 — chaos-for-agent">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="智能体的知识库 — chaos-for-agent">
+<meta name="twitter:description" content="银行人看得懂、用得上的AI知识库：Agent-First 内容写作、AI大模型、银行业数字化转型深度文章。">
+<meta name="twitter:image" content="${DOMAIN}/assets/og/default.png">
+<meta name="twitter:image:alt" content="智能体的知识库 — chaos-for-agent">
+<link rel="canonical" href="https://bi-chao.com/">
+${hreflangLinks('zh', `${DOMAIN}/`, `${DOMAIN}/en`)}
+<link rel="alternate" type="application/atom+xml" title="chaos-for-agent RSS" href="https://bi-chao.com/feed.xml">
+<script type="application/ld+json">
+${JSON.stringify(SCHEMA_WEBSITE)}
+</script>
+<script type="application/ld+json">
+${JSON.stringify(SCHEMA_ORGANIZATION)}
+</script>
+<script type="application/ld+json">
+${JSON.stringify(SCHEMA_KNOWLEDGE_GRAPH)}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "首页", "item": "https://bi-chao.com/"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "智能体的知识库 — 全部文章",
+  "description": "Agent-First 内容写作、AI大模型、银行业数字化转型深度文章列表。",
+  "url": "https://bi-chao.com/",
+  "numberOfItems": __ITEM_COUNT__,
+  "itemListElement": [
+    __ITEM_LIST__
+  ]
+}
+</script>
+<title>智能体的知识库 — chaos-for-agent</title>
+<style>
+${INDEX_CSS}
 </style>
 </head>
 <body>
@@ -2231,6 +2446,7 @@ ${JSON.stringify(SCHEMA_KNOWLEDGE_GRAPH)}
     <a href="/search">搜索</a>
     <a href="/quant-course/index.html">教程</a>
     <a href="/feed.xml">RSS</a>
+    ${langSwitchHtml('zh', '/en')}
     <button class="theme-toggle" id="themeToggle" type="button">主题</button>
   </div>
 </nav>
@@ -2313,6 +2529,26 @@ async function renderSitemap() {
     }, '');
     xml += url(`${DOMAIN}/tags/${encodeURIComponent(tag)}`, 'weekly', '0.5', latest || edate);
   }
+  // 英文版（/en）：与中文同一份 sitemap，避免再维护一个 sitemap index。
+  // 规则与中文一致：只有存在英文文章时才收录；标签页同样受 TAG_INDEX_MIN_ARTICLES 约束。
+  const enArticles = await getEnArticles();
+  if (enArticles.length) {
+    const enDate = enArticles.reduce((m, a) => ((a.updated || a.date || '') > m ? (a.updated || a.date) : m), '') || edate;
+    xml += url(`${DOMAIN}/en`, 'weekly', '0.9', enDate);
+    for (const a of enArticles) {
+      xml += url(`${DOMAIN}/en/articles/${a.slug}`, 'monthly', '0.8', a.updated || a.date || enDate);
+    }
+    xml += url(`${DOMAIN}/en/tags`, 'weekly', '0.5', enDate);
+    const enTagMap = getTagMap(enArticles);
+    for (const tag of Object.keys(enTagMap)) {
+      if (enTagMap[tag].length < TAG_INDEX_MIN_ARTICLES) continue;
+      const latest = enTagMap[tag].reduce((m, a) => {
+        const d = a.updated || a.date || '';
+        return d > m ? d : m;
+      }, '');
+      xml += url(`${DOMAIN}/en/tags/${encodeURIComponent(tag)}`, 'weekly', '0.5', latest || enDate);
+    }
+  }
   xml += '\n</urlset>';
 
   return new Response(xml, {
@@ -2342,6 +2578,7 @@ async function renderLlms() {
 - Tags: ${DOMAIN}/tags
 - Tutorials: ${DOMAIN}/tutorials/${encodeURIComponent('什么是量化金融_互动教程.html')}
 - Quant course: ${DOMAIN}/quant-course/index.html
+- English edition: ${DOMAIN}/en (llms.txt: ${DOMAIN}/en/llms.txt)
 
 ## Articles (${articles.length})
 `;
@@ -2553,8 +2790,9 @@ User-agent: *
 Allow: /
 # 动态 OG 生成端点：无价值抓取，且消耗 Worker CPU。静态分享图在 /assets/og/
 Disallow: /og
-# 站内搜索结果页：避免近重复页面被索引
+# 站内搜索结果页：避免近重复页面被索引（含英文版 /en/search）
 Disallow: /search
+Disallow: /en/search
 
 # ---------- 检索/引用类 AI 爬虫（决定内容能否被 AI 检索并引用） ----------
 User-agent: OAI-SearchBot
@@ -2867,7 +3105,9 @@ async function proxyFile(path, contentType, maxAge) {
  * 对 AI Agent 而言这是功能谎报 —— agent 按声明调用会拿到 Google 的反自动化验证页。
  * 现在返回真实结果：HTML 给人，JSON 给 agent（Accept: application/json 或 ?format=json）。
  */
-async function renderSearch(url, request) {
+async function renderSearch(url, request, lang = 'zh') {
+  const isEn = lang === 'en';
+  const base = isEn ? `${DOMAIN}/en` : DOMAIN;
   const q = (url.searchParams.get('q') || '').trim();
   const fmt = (url.searchParams.get('format') || '').toLowerCase();
   const accept = request ? (request.headers.get('Accept') || '') : '';
@@ -2882,15 +3122,15 @@ async function renderSearch(url, request) {
     if (wantJson) {
       return new Response(JSON.stringify({
         query: '', count: 0, results: [],
-        usage: `${DOMAIN}/search?q=关键词&format=json`
+        usage: isEn ? `${DOMAIN}/en/search?q=keywords&format=json` : `${DOMAIN}/search?q=关键词&format=json`
       }, null, 2), { headers: jsonHeaders });
     }
-    return new Response(renderSearchHtml('', []), {
+    return new Response(isEn ? renderSearchHtmlEn('', []) : renderSearchHtml('', []), {
       headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300' }
     });
   }
 
-  const articles = await getArticles();
+  const articles = isEn ? await getEnArticles() : await getArticles();
   const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
 
   const scored = [];
@@ -2911,8 +3151,8 @@ async function renderSearch(url, request) {
 
   const results = scored.slice(0, 30).map(x => ({
     title: x.a.title,
-    url: `${DOMAIN}/articles/${x.a.slug}`,
-    markdown: `${DOMAIN}/articles/${x.a.slug}.md`,
+    url: `${base}/articles/${x.a.slug}`,
+    markdown: `${base}/articles/${x.a.slug}.md`,
     description: x.a.description,
     date: x.a.date,
     tags: x.a.tags
@@ -2921,7 +3161,7 @@ async function renderSearch(url, request) {
   if (wantJson) {
     return new Response(JSON.stringify({ query: q, count: results.length, results }, null, 2), { headers: jsonHeaders });
   }
-  return new Response(renderSearchHtml(q, results), {
+  return new Response(isEn ? renderSearchHtmlEn(q, results) : renderSearchHtml(q, results), {
     headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300' }
   });
 }
@@ -3016,6 +3256,7 @@ ${APPLE_NAV_HTML}
 }
 
 async function renderNotFound(path) {
+  if (path === '/en' || String(path).startsWith('/en/')) return renderNotFoundEn(path);
   let recent = '';
   try {
     const articles = await getArticles();
@@ -3062,6 +3303,402 @@ ${recent ? `<p>最新文章：</p><ul>${recent}</ul>` : ''}
   });
 }
 
+// ========== English edition: list pages, llms.txt ==========
+// 与中文同名函数共享 Apple HIG 样式（INDEX_CSS / APPLE_PAGE_CSS）与组件结构，只换文案与链接前缀。
+
+function enHtmlHead({ title, description, canonical, robots, extra = '' }) {
+  return `<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${escHtml(title)}</title>
+<meta name="description" content="${escHtml(description)}">
+<meta name="author" content="${AUTHOR_NAME}">
+<meta name="robots" content="${robots || ROBOTS_META}">
+<meta property="og:title" content="${escHtml(title)}">
+<meta property="og:description" content="${escHtml(description)}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="${canonical}">
+<meta property="og:site_name" content="chaos-for-agent">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="${DOMAIN}/assets/og/default.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${DOMAIN}/assets/og/default.png">
+<link rel="canonical" href="${canonical}">
+<link rel="alternate" type="application/atom+xml" title="chaos-for-agent (English) RSS" href="${DOMAIN}/en/feed.xml">
+${extra}`;
+}
+
+const HTML_HEADERS = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=3600' };
+
+async function renderEnIndex() {
+  const articles = await getEnArticles();
+  const sorted = [...articles].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+  const featured = sorted.slice(0, 6).map(a =>
+    `<a class="card" href="/en/articles/${a.slug}">
+      <h3>${escHtml(a.title)}</h3>
+      <div class="card-meta"><span>${a.date}</span>${(Array.isArray(a.tags) && a.tags.length ? a.tags.map(t => `<span class="tag">${escHtml(t)}</span>`).join('') : '')}</div>
+      <p>${escHtml(a.description)}</p>
+    </a>`).join('');
+
+  const tagMap = getTagMap(articles);
+  const topTags = Object.keys(tagMap).sort((x, y) => tagMap[y].length - tagMap[x].length).slice(0, 6);
+  const topicsHtml = topTags.map(tag => {
+    const items = [...tagMap[tag]].sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 5);
+    const lis = items.map(a2 => `<li><a href="/en/articles/${a2.slug}">${escHtml(a2.title)}</a><span class="date">${a2.date}</span></li>`).join('');
+    const n = tagMap[tag].length;
+    return `<section class="topic-block">
+      <h2 class="topic-title"><a href="/en/tags/${encodeURIComponent(tag)}">${escHtml(tag)}</a><span class="topic-count">${n} ${n === 1 ? 'article' : 'articles'}</span></h2>
+      <ul>${lis}</ul>
+    </section>`;
+  }).join('');
+
+  const websiteLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${DOMAIN}/en#website`,
+    "name": "chaos-for-agent",
+    "url": `${DOMAIN}/en`,
+    "inLanguage": "en",
+    "description": EN_SITE_DESC,
+    "publisher": { "@id": ORG_ID },
+    "author": { "@id": PERSON_ID }
+  };
+  const itemListLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "chaos-for-agent — all English articles",
+    "url": `${DOMAIN}/en`,
+    "numberOfItems": sorted.length,
+    "itemListElement": sorted.map((a, i) => ({
+      "@type": "ListItem", "position": i + 1, "url": `${DOMAIN}/en/articles/${a.slug}`, "name": a.title
+    }))
+  };
+  const orgLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": ORG_ID,
+    "name": "chaos-for-agent",
+    "url": DOMAIN,
+    "sameAs": ["https://github.com/kingbuildneworld-coder"]
+  };
+  const breadcrumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": `${DOMAIN}/en` }]
+  };
+
+  const latest = sorted.length
+    ? `<h2 class="section-title" id="latest">Latest articles</h2>
+  <div class="grid">${featured}</div>
+  ${topicsHtml ? `<h2 class="section-title">Topics</h2>\n  ${topicsHtml}` : ''}`
+    : `<h2 class="section-title" id="latest">Latest articles</h2>
+  <p class="sub">The English edition is launching soon. Meanwhile, the full archive is available in the <a href="/" hreflang="zh-CN" lang="zh-CN">Chinese edition</a>.</p>`;
+
+  const title = 'chaos-for-agent — AI agents, LLMs and AI in banking (English edition)';
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+${enHtmlHead({
+    title, description: EN_SITE_DESC, canonical: `${DOMAIN}/en`,
+    extra: hreflangLinks('en', `${DOMAIN}/`, `${DOMAIN}/en`)
+  })}
+<script type="application/ld+json">
+${JSON.stringify(websiteLd)}
+</script>
+<script type="application/ld+json">
+${JSON.stringify(orgLd)}
+</script>
+<script type="application/ld+json">
+${JSON.stringify(breadcrumbLd)}
+</script>
+<script type="application/ld+json">
+${JSON.stringify(itemListLd)}
+</script>
+<style>
+${stripCssComments(INDEX_CSS)}
+</style>
+${APPLE_THEME_JS_EN}
+</head>
+<body>
+<nav class="site-nav wrap">
+  <a class="brand" href="/en">chaos-for-agent</a>
+  <div class="nav-links">
+    <a href="/en/tags">Tags</a>
+    <a href="/en/search">Search</a>
+    <a href="/en/feed.xml">RSS</a>
+    ${langSwitchHtml('en', '/')}
+    <button class="theme-toggle" id="themeToggle" type="button">Theme</button>
+  </div>
+</nav>
+<main class="wrap">
+  <section class="hero">
+    <h1>An AI knowledge base bankers can understand and use</h1>
+    <p class="sub">In-depth articles on Agent-First writing, large language models and digital transformation in banking — how AI actually lands in banks.</p>
+    <div class="cta">
+      <a class="primary" href="#latest">Start reading</a>
+    </div>
+  </section>
+  ${latest}
+</main>
+<footer class="wrap">
+  ${articles.length} ${articles.length === 1 ? 'article' : 'articles'} · <a href="/" hreflang="zh-CN" lang="zh-CN">中文版</a> · <a href="/en/feed.xml">RSS</a> · <a href="/en/llms.txt">llms.txt</a>
+</footer>
+</body>
+</html>`;
+  return new Response(html, { headers: HTML_HEADERS });
+}
+
+async function renderEnTagIndex() {
+  const articles = await getEnArticles();
+  const tagMap = getTagMap(articles);
+  const tagNames = Object.keys(tagMap).sort((a, b) => tagMap[b].length - tagMap[a].length);
+  const tagList = tagNames.map(tag =>
+    `<li><a href="/en/tags/${encodeURIComponent(tag)}">${escHtml(tag)}<span class="count">${tagMap[tag].length}</span></a></li>`
+  ).join('');
+
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+${enHtmlHead({
+    title: 'Tags — chaos-for-agent',
+    description: 'Browse every English article on chaos-for-agent by topic: AI agents, large language models, banking and fintech.',
+    canonical: `${DOMAIN}/en/tags`,
+    robots: articles.length ? ROBOTS_META : 'noindex,follow'
+  })}
+<style>
+  ${stripCssComments(APPLE_PAGE_CSS)}
+</style>
+${APPLE_THEME_JS_EN}
+</head>
+<body>
+${appleNavHtmlEn('/tags')}
+<h1>Tags</h1>
+<p class="stats">${tagNames.length} ${tagNames.length === 1 ? 'tag' : 'tags'}, ${articles.length} ${articles.length === 1 ? 'article' : 'articles'}</p>
+${tagList ? `<ul class="tag-cloud">${tagList}</ul>` : '<p>No English articles yet.</p>'}
+<footer>← <a href="/en">Back to home</a> · <a href="/en/feed.xml">RSS</a></footer>
+</body>
+</html>`;
+  return new Response(html, { headers: HTML_HEADERS });
+}
+
+async function renderEnTagPage(tagParam) {
+  let tag = tagParam;
+  try { tag = decodeURIComponent(tagParam); } catch (_) {}
+  const articles = await getEnArticles();
+  const matched = (getTagMap(articles)[tag] || []);
+  if (matched.length === 0) return renderNotFound(`/en/tags/${tag}`);
+
+  const listItems = matched.map(a => `
+  <li>
+    <a href="/en/articles/${a.slug}">${escHtml(a.title)}</a>
+    <span class="date">${a.date}</span>
+    <p class="desc">${escHtml(a.description)}</p>
+  </li>`).join('');
+
+  const url = `${DOMAIN}/en/tags/${encodeURIComponent(tag)}`;
+  const collectionPageLd = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": `${tag} — chaos-for-agent`,
+    "description": `${matched.length} English ${matched.length === 1 ? 'article' : 'articles'} tagged "${tag}".`,
+    "url": url,
+    "inLanguage": "en",
+    "isPartOf": { "@type": "WebSite", "name": "chaos-for-agent", "url": `${DOMAIN}/en` },
+    "about": { "@type": "Thing", "name": tag },
+    "mainEntity": {
+      "@type": "ItemList",
+      "itemListElement": matched.map((a, i) => ({
+        "@type": "ListItem", "position": i + 1, "url": `${DOMAIN}/en/articles/${a.slug}`, "name": a.title
+      }))
+    }
+  };
+  // 与中文站同一规则：薄标签页 noindex,follow
+  const thin = matched.length < TAG_INDEX_MIN_ARTICLES;
+  const n = matched.length;
+
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+${enHtmlHead({
+    title: `${tag} — Tag archive | chaos-for-agent`,
+    description: `${n} in-depth English ${n === 1 ? 'article' : 'articles'} tagged "${tag}" — AI agents, large language models and AI in banking.`,
+    canonical: url,
+    robots: thin ? 'noindex,follow' : ROBOTS_META
+  })}
+<script type="application/ld+json">
+${JSON.stringify(collectionPageLd)}
+</script>
+<style>
+  ${stripCssComments(APPLE_PAGE_CSS)}
+</style>
+${APPLE_THEME_JS_EN}
+</head>
+<body>
+${appleNavHtmlEn('/tags')}
+<h1>Tag: ${escHtml(tag)}</h1>
+<p class="stats">${n} ${n === 1 ? 'article' : 'articles'}</p>
+<ul>${listItems}</ul>
+<footer>← <a href="/en">Back to home</a> · <a href="/en/tags">All tags</a></footer>
+</body>
+</html>`;
+  return new Response(html, { headers: HTML_HEADERS });
+}
+
+function renderSearchHtmlEn(q, results) {
+  const items = results.map(r =>
+    `<li><a href="${r.url}">${escHtml(r.title)}</a><span class="date">${r.date || ''}</span><p class="desc">${escHtml(r.description || '')}</p></li>`
+  ).join('');
+  const body = q
+    ? (results.length
+        ? `<p class="stats">${results.length} matching ${results.length === 1 ? 'article' : 'articles'}</p><ul>${items}</ul>`
+        : `<p class="stats">No articles match “${escHtml(q)}”. Browse <a href="/en/tags">tags</a> or <a href="/en">all articles</a>.</p>`)
+    : `<p class="stats">Usage: <code>/en/search?q=keywords</code>; machine-readable: <code>/en/search?q=keywords&amp;format=json</code></p>`;
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,follow">
+<title>Search${q ? ': ' + escHtml(q) : ''} | chaos-for-agent</title>
+<style>
+  ${stripCssComments(APPLE_PAGE_CSS)}
+</style>
+${APPLE_THEME_JS_EN}
+</head>
+<body>
+${appleNavHtmlEn('/search')}
+<h1>Search</h1>
+<form class="search-form" action="/en/search" method="get" role="search"><input type="search" name="q" value="${escHtml(q || '')}" placeholder="Search articles, tags or keywords" aria-label="Search keywords" enterkeyhint="search"><button type="submit">Search</button></form>
+${body}
+<footer>← <a href="/en">Back to home</a> · <a href="/en/tags">All tags</a> · <a href="/en/llms.txt">llms.txt</a></footer>
+</body>
+</html>`;
+}
+
+function upstreamDegradedEn() {
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,follow">
+<title>Temporarily unavailable (503) | chaos-for-agent</title>
+<style>
+  ${stripCssComments(APPLE_PAGE_CSS)}
+</style>
+${APPLE_THEME_JS_EN}
+</head>
+<body>
+${appleNavHtmlEn()}
+<h1>Temporarily unavailable</h1>
+<p class="stats">The content source is briefly unavailable. Please try again in a minute.</p>
+<ul>
+  <li><a href="/en">Home</a></li>
+  <li><a href="/sitemap.xml">sitemap</a></li>
+  <li><a href="/en/llms.txt">llms.txt</a></li>
+</ul>
+</body>
+</html>`;
+  return new Response(html, {
+    status: 503,
+    headers: { 'Content-Type': 'text/html; charset=utf-8', 'Retry-After': '60', 'Cache-Control': 'no-store' }
+  });
+}
+
+async function renderNotFoundEn(path) {
+  const articles = await getEnArticles();
+  const recent = [...articles]
+    .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
+    .slice(0, 5)
+    .map(a => `<li><a href="/en/articles/${a.slug}">${escHtml(a.title)}</a></li>`)
+    .join('');
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,follow">
+<title>Page not found (404) | chaos-for-agent</title>
+<style>
+  ${stripCssComments(APPLE_PAGE_CSS)}
+</style>
+${APPLE_THEME_JS_EN}
+</head>
+<body>
+${appleNavHtmlEn()}
+<h1>404 — Page not found</h1>
+<p class="stats">Nothing lives at <code>${escHtml(path)}</code>.</p>
+<p>Try:</p>
+<ul>
+  <li><a href="/en">Home (all English articles)</a></li>
+  <li><a href="/en/tags">Tags</a></li>
+  <li><a href="/en/search">Search</a></li>
+</ul>
+${recent ? `<p>Latest articles:</p><ul>${recent}</ul>` : ''}
+<footer>← <a href="/en">Back to home</a> · <a href="/en/llms.txt">llms.txt</a> · <a href="/sitemap.xml">sitemap</a></footer>
+</body>
+</html>`;
+  return new Response(html, {
+    status: 404,
+    headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300' }
+  });
+}
+
+/**
+ * /en/llms.txt —— 必须与 scripts/generate_site.py 的 gen_en_llms() **逐字节一致**
+ * （由 scripts/check_rendered_artifacts.mjs 校验）。
+ */
+async function renderEnLlms() {
+  const articles = await getEnArticles();
+  const tagMap = getTagMap(articles);
+  const topTags = Object.keys(tagMap).sort((a, b) => tagMap[b].length - tagMap[a].length).slice(0, 10);
+
+  let txt = `# chaos-for-agent — English edition
+
+> English-language articles from chaos-for-agent (bi-chao.com): AI agents, large language models, and AI in banking and finance.
+> Author: ${AUTHOR_NAME}, frontier AI explorer.
+> The Chinese edition is the primary archive: ${DOMAIN}/llms.txt
+> English articles are written for English readers, not word-for-word translations; when a Chinese counterpart exists it is listed under each article.
+
+## Site Map
+- Home: ${DOMAIN}/en
+- Tags: ${DOMAIN}/en/tags
+- Search: ${DOMAIN}/en/search
+- RSS: ${DOMAIN}/en/feed.xml
+- Chinese edition: ${DOMAIN}/
+
+## Articles (${articles.length})
+`;
+  for (const a of articles) {
+    const tagStr = (Array.isArray(a.tags) ? a.tags : []).join(', ');
+    txt += `\n- [${a.title}](${DOMAIN}/en/articles/${a.slug})`;
+    txt += `\n  - Description: ${truncate(a.description, LLM_DESC_MAX)}`;
+    txt += `\n  - Date: ${a.date}`;
+    if (tagStr) txt += `\n  - Tags: ${tagStr}`;
+    if (a.zh_slug) txt += `\n  - Chinese version: ${DOMAIN}/articles/${a.zh_slug}`;
+  }
+
+  txt += `\n\n## Topics (top ${topTags.length})`;
+  for (const tag of topTags) {
+    txt += `\n- ${tag}: ${tagMap[tag].length} articles → ${DOMAIN}/en/tags/${encodeURIComponent(tag)}`;
+  }
+
+  txt += `\n\n## For AI Agents
+- Markdown source: append \`.md\` to an article URL (e.g. ${DOMAIN}/en/articles/<slug>.md), or send \`Accept: text/markdown\`
+- Sitemap (both languages): ${DOMAIN}/sitemap.xml
+- RSS: ${DOMAIN}/en/feed.xml
+- Robots: ${DOMAIN}/robots.txt
+- Site search (JSON): ${DOMAIN}/en/search?q={query}&format=json
+`;
+  return new Response(txt, {
+    headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=300' }
+  });
+}
+
 // ========== 主路由 ==========
 
 export default {
@@ -3077,6 +3714,25 @@ async function handleRequest(request, env, ctx) {
     const p = url.pathname;
 
     if (p === '/' || p === '/index.html') return renderIndex();
+
+    // ---------- English edition ----------
+    if (p === '/en') return renderEnIndex();
+    if (p === '/en/' || p === '/en/index.html') return Response.redirect(`${DOMAIN}/en`, 301);
+    if (p.startsWith('/en/')) {
+      if (p === '/en/tags' || p === '/en/tags/') return renderEnTagIndex();
+      if (p.startsWith('/en/tags/')) return renderEnTagPage(p.replace(/^\/en\/tags\//, ''));
+      if (p === '/en/search' || p === '/en/search/') return renderSearch(url, request, 'en');
+      if (p === '/en/llms.txt') return renderEnLlms();
+      if (p === '/en/feed.xml') return proxyFile('/en/feed.xml', 'application/atom+xml', 300);
+      if (p === '/en/articles/index.json') return proxyFile('/en/articles/index.json', 'application/json', 300);
+      // 英文版不单独维护 sitemap：中英 URL 都在主 sitemap 里
+      if (p === '/en/sitemap.xml') return Response.redirect(`${DOMAIN}/sitemap.xml`, 301);
+      if (p.startsWith('/en/articles/')) {
+        const explicitMd = p.endsWith('.md');
+        return renderArticle(explicitMd ? p : p + '.md', request, explicitMd, 'en');
+      }
+      return renderNotFound(p);
+    }
     if (p === '/sitemap.xml') return renderSitemap();
     if (p === '/llms.txt') return renderLlms();
     if (p === '/robots.txt') return renderRobots();

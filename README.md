@@ -51,7 +51,7 @@ GitHub Actions: sync-site.yml
    ```
    articles/index.json   feed.xml   sitemap.xml
    ai-manifest.json      llms-full.txt   llms.txt
-   assets/og/
+   assets/og/            en/articles/index.json   en/feed.xml   en/llms.txt
    ```
 
    要改内容请改 `articles/*.md`；要改派生逻辑请改 `scripts/generate_site.py`。
@@ -75,12 +75,51 @@ GitHub Actions: sync-site.yml
 > 关于 `llms.txt` 的定位：它主要服务 coding agent 与文档消费者。
 > Google 官方明确表示 Search 不使用 llms.txt，它**不是**提升 AI Overviews 收录的手段。
 
+## English edition（/en）
+
+英文版是**原创英文稿**（不是逐字翻译），与中文站共用 Worker、样式与管线。
+
+| 路由 | 说明 |
+|---|---|
+| `/en` | 英文首页（`/en/`、`/en/index.html` 301 → `/en`） |
+| `/en/articles/<slug>`（+ `.md`） | 英文文章；`.md` / `Accept: text/markdown` 返回原文 |
+| `/en/tags`、`/en/tags/<tag>` | 标签索引与标签页（少于 3 篇的标签页 noindex，同中文站） |
+| `/en/search?q=…`（`&format=json`） | 站内搜索（noindex，robots 已 Disallow） |
+| `/en/feed.xml`、`/en/llms.txt` | 英文 Atom 订阅、英文 llms.txt |
+| `/sitemap.xml` | 中英文共用一个 sitemap（`/en/sitemap.xml` 301 到这里） |
+
+**写一篇英文文章**：新建 `en/articles/<en-slug>.md`（slug 用英文小写连字符），front matter：
+
+```yaml
+---
+title: "English title"
+date: 2026-12-23
+lang: en
+zh_slug: 2027-banking-ai-time-displacement   # 可选：对应的中文文章 slug（articles/<zh_slug>.md 必须存在）
+description: "110–320 characters."
+tags: ["Banking", "AI governance", "AI agents"]
+schema_type: Article
+author: Chao Pih
+references:
+  - title: "Source title"
+    url: "https://…"
+    source: "Publisher, Month Year"
+---
+```
+
+- 有 `zh_slug` 时，两边页面自动输出 `hreflang` 对（zh-CN / en / x-default→中文）与导航里的「中文 / EN」切换；
+  没有时英文页切换指向中文首页、中文页切换指向 `/en`。canonical 始终自指。
+- 校验：`python3 scripts/validate_article.py en/articles/<slug>.md`；渲染检查：`node scripts/check_en_edition.mjs`。
+- 派生文件 `en/articles/index.json`、`en/feed.xml`、`en/llms.txt` 由 `generate_site.py` 生成，**勿手改**。
+
 ## 文件结构
 
 ```
 ├── articles/                    # 文章 Markdown（唯一内容源）
 │   ├── index.json               # 文章索引（派生，勿手改）
 │   └── *.md                     # 文章正文
+├── en/articles/                 # 英文版文章（index.json 派生，勿手改）
+├── en/feed.xml, en/llms.txt     # 英文版派生文件（勿手改）
 ├── assets/og/                   # OG 分享图 PNG（派生，勿手改）
 ├── scripts/
 │   ├── generate_site.py         # 生成 6 个派生文件

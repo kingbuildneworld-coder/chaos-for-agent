@@ -103,12 +103,101 @@ def validate(path):
     return errs
 
 
+# ---------------- 英文版（en/articles/*.md） ----------------
+# 英文文章是原创英文稿（非逐字翻译），规则按英文写作习惯调整：
+#   硬性：title / date / lang: en / description 长度 / tags 3-8 / schema_type /
+#         references >=3（含 url、source）/ 正文 >= 600 词 / zh_slug 指向真实中文文章 /
+#         不得出现作者中文名 / 有序列表不被空行打断 / 无 JSON URL 数组
+#   提示（不阻断）：文首加粗要点 <4 条时只警告（影响 Key takeaways 摘要框的丰满度）
+EN_AUTHOR_FORBIDDEN = "\u6bd5\u8d85"  # 作者中文名不得出现在站点生成内容中
+
+
+def validate_en(path):
+    errs, warns = [], []
+    fm, body, perr = parse_article(path)
+    if perr:
+        return [perr], warns
+
+    title = fm_value(fm, "title")
+    if not title:
+        errs.append("missing title")
+    elif re.search(r"[\u4e00-\u9fff]", title):
+        errs.append("title must be English (no CJK characters)")
+
+    date = fm_value(fm, "date")
+    if not date or not re.match(r"^\d{4}-\d{2}-\d{2}$", date):
+        errs.append("date must be YYYY-MM-DD")
+
+    if fm_value(fm, "lang") != "en":
+        errs.append('front matter must declare lang: en')
+
+    desc = fm_value(fm, "description")
+    if desc is None:
+        errs.append("missing description")
+    else:
+        d = desc[1:-1] if len(desc) >= 2 and desc[0] == desc[-1] and desc[0] in "\"'" else desc
+        if not (110 <= len(d) <= 320):
+            errs.append(f"description is {len(d)} chars; expected 110-320")
+
+    tags = re.findall(r'"([^"]+)"', fm_value(fm, "tags") or "")
+    if not (3 <= len(tags) <= 8):
+        errs.append(f"{len(tags)} tags; expected 3-8 (JSON-style list of quoted strings)")
+
+    if fm_value(fm, "schema_type") != "Article":
+        errs.append("schema_type must be Article")
+
+    author = fm_value(fm, "author")
+    if author and author.strip("\"'") != "Chao Pih":
+        errs.append('author must be "Chao Pih"')
+
+    zh_slug = (fm_value(fm, "zh_slug") or "").strip("\"'")
+    if zh_slug and not os.path.isfile(os.path.join("articles", zh_slug + ".md")):
+        errs.append(f"zh_slug '{zh_slug}' has no articles/{zh_slug}.md")
+
+    refs_block = fm[fm.find("references:"):] if "references:" in fm else ""
+    n_ref = refs_block.count("- title:")
+    if n_ref < 3:
+        errs.append(f"{n_ref} references; expected >= 3")
+    for chunk in re.split(r"\n\s*- title:", refs_block)[1:]:
+        if not re.search(r"url:\s*\S+", chunk):
+            errs.append("a reference is missing url")
+        if not re.search(r"source:\s*\S+", chunk):
+            errs.append("a reference is missing source")
+
+    words = len(re.findall(r"[A-Za-z0-9][A-Za-z0-9'\u2019-]*", body))
+    if words < 600:
+        errs.append(f"body has {words} words; expected >= 600")
+
+    if EN_AUTHOR_FORBIDDEN in fm + body:
+        errs.append("the author's Chinese name must not appear; use the byline Chao Pih")
+
+    if re.findall(r"^\d+\. .+?$\n\n+(?=\d+\. )", body, re.M):
+        errs.append("ordered list interrupted by blank lines (numbering would restart)")
+    if re.search(r'\["https?://', body):
+        errs.append('body contains a ["url",...] JSON array')
+
+    early = body[:1000]
+    takeaways = []
+    for m in re.finditer(r"\*\*([^*\n]+?)\*\*", early):
+        t = m.group(1).strip()
+        if 12 <= len(t) <= 140 and t not in takeaways:
+            takeaways.append(t)
+    if len(takeaways) < 4:
+        warns.append(f"{len(takeaways)} bold key points in the first 1000 chars (4 recommended for the Key takeaways box)")
+    return errs, warns
+
+
 def main():
     args = sys.argv[1:]
-    paths = args if args else sorted(glob.glob("articles/*.md"))
+    paths = args if args else sorted(glob.glob("articles/*.md")) + sorted(glob.glob("en/articles/*.md"))
     total_fail = 0
     for path in paths:
-        errs = validate(path)
+        if re.match(r"^(\./)?en/articles/[^/]+\.md$", path.replace(os.sep, "/")):
+            errs, warns = validate_en(path)
+            for w in warns:
+                print(f"⚠️  {path}: {w}")
+        else:
+            errs = validate(path)
         if errs:
             total_fail += 1
             print(f"❌ {path}")

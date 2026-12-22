@@ -73,11 +73,11 @@ def article_urls_from_paths(paths: list[str]) -> list[str]:
         p = raw.strip()
         if not p or not p.endswith(".md"):
             continue
-        # 只处理顶层 articles/*.md（生成器也只 glob 顶层）
-        m = re.match(r"^articles/([^/]+)\.md$", p)
+        # 只处理顶层 articles/*.md 与英文版 en/articles/*.md（生成器也只 glob 顶层）
+        m = re.match(r"^(en/)?articles/([^/]+)\.md$", p)
         if not m:
             continue
-        urls.append(f"{DOMAIN}/articles/{m.group(1)}")
+        urls.append(f"{DOMAIN}/{m.group(1) or ''}articles/{m.group(2)}")
     return sorted(set(urls))
 
 

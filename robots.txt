@@ -14,8 +14,9 @@ User-agent: *
 Allow: /
 # 动态 OG 生成端点：无价值抓取，且消耗 Worker CPU。静态分享图在 /assets/og/
 Disallow: /og
-# 站内搜索结果页：避免近重复页面被索引
+# 站内搜索结果页：避免近重复页面被索引（含英文版 /en/search）
 Disallow: /search
+Disallow: /en/search
 
 # ---------- 检索/引用类 AI 爬虫（决定内容能否被 AI 检索并引用） ----------
 User-agent: OAI-SearchBot

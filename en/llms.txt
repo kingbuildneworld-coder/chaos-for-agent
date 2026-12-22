@@ -1,0 +1,25 @@
+# chaos-for-agent — English edition
+
+> English-language articles from chaos-for-agent (bi-chao.com): AI agents, large language models, and AI in banking and finance.
+> Author: Chao Pih, frontier AI explorer.
+> The Chinese edition is the primary archive: https://bi-chao.com/llms.txt
+> English articles are written for English readers, not word-for-word translations; when a Chinese counterpart exists it is listed under each article.
+
+## Site Map
+- Home: https://bi-chao.com/en
+- Tags: https://bi-chao.com/en/tags
+- Search: https://bi-chao.com/en/search
+- RSS: https://bi-chao.com/en/feed.xml
+- Chinese edition: https://bi-chao.com/
+
+## Articles (0)
+
+
+## Topics (top 0)
+
+## For AI Agents
+- Markdown source: append `.md` to an article URL (e.g. https://bi-chao.com/en/articles/<slug>.md), or send `Accept: text/markdown`
+- Sitemap (both languages): https://bi-chao.com/sitemap.xml
+- RSS: https://bi-chao.com/en/feed.xml
+- Robots: https://bi-chao.com/robots.txt
+- Site search (JSON): https://bi-chao.com/en/search?q={query}&format=json

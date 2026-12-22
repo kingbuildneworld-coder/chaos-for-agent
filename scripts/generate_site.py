@@ -8,6 +8,10 @@ Generated files:
   ai-manifest.json     - AI-agent manifest, proxied from repo by the Worker
   llms-full.txt        - full-content dump for LLM ingestion
   llms.txt             - short index, mirrors the Worker's dynamic output
+  en/articles/index.json - English edition index (Worker reads it at runtime)
+  en/feed.xml          - English edition Atom feed
+  en/llms.txt          - English edition llms.txt, mirrors Worker renderEnLlms()
+  (English URLs are also appended to sitemap.xml - one sitemap for both languages)
 
 Pure stdlib, deterministic output. Timestamps derive from the newest article
 date rather than wall-clock time, so a no-op run produces a zero diff.
@@ -29,6 +33,8 @@ from xml.sax.saxutils import escape
 DOMAIN = "https://bi-chao.com"
 ROOT = Path.cwd()
 ART_DIR = ROOT / "articles"
+# English edition: original English articles live in en/articles/<en-slug>.md
+EN_ART_DIR = ROOT / "en" / "articles"
 
 # 低于此文章数的标签页不进 sitemap（与 src/index.js 的 TAG_INDEX_MIN_ARTICLES 保持一致）。
 # 薄标签页是近重复的低价值聚合页，会稀释正文的抓取预算。
@@ -155,6 +161,46 @@ def load_articles() -> list[dict]:
     return arts
 
 
+def load_en_articles(zh_slugs: set[str]) -> list[dict]:
+    """English edition articles (en/articles/*.md).
+
+    zh_slug is kept in the index only when that Chinese article really exists,
+    so the Worker can trust it for hreflang pairs without fetching the zh index.
+    """
+    arts: list[dict] = []
+    if not EN_ART_DIR.is_dir():
+        return arts
+    for p in sorted(EN_ART_DIR.glob("*.md")):
+        fm = parse_frontmatter(p.read_text(encoding="utf-8"))
+        title = (fm.get("title") or "").strip()
+        if not title or title == p.stem:
+            continue
+        tags = fm.get("tags", [])
+        if isinstance(tags, str):
+            tags = [tags]
+        if not isinstance(tags, list):
+            tags = []
+        zh_slug = str(fm.get("zh_slug") or "").strip()
+        if zh_slug and zh_slug not in zh_slugs:
+            print(f"::warning::en/articles/{p.name}: zh_slug '{zh_slug}' has no articles/{zh_slug}.md - hreflang pair skipped")
+            zh_slug = ""
+        arts.append({
+            "title": title,
+            "slug": p.stem,
+            "url": f"/en/articles/{p.name}",
+            "lang": "en",
+            "description": fm.get("description", ""),
+            "date": (fm.get("date") or "").strip(),
+            **({"updated": str(fm.get("updated")).strip()} if fm.get("updated") else {}),
+            "tags": [t for t in tags if isinstance(t, str) and t.strip()],
+            "schema_type": (fm.get("schema_type") or "Article"),
+            **({"zh_slug": zh_slug} if zh_slug else {}),
+        })
+    arts.sort(key=lambda a: a["slug"])
+    arts.sort(key=lambda a: a["date"], reverse=True)
+    return arts
+
+
 def effective_date(articles: list[dict]) -> str:
     dates = [a["date"] for a in articles if a["date"]]
     return max(dates) if dates else datetime.now(timezone.utc).strftime("%Y-%m-%d")
@@ -223,7 +269,7 @@ def gen_feed(articles: list[dict], edate: str) -> str:
     return "\n".join(out) + "\n"
 
 
-def gen_sitemap(articles: list[dict], edate: str) -> str:
+def gen_sitemap(articles: list[dict], edate: str, en_articles: list[dict] | None = None) -> str:
     SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
     ET.register_namespace("", SITEMAP_NS)
 
@@ -267,6 +313,27 @@ def gen_sitemap(articles: list[dict], edate: str) -> str:
         if counts[tag] < TAG_INDEX_MIN_ARTICLES:
             continue
         add(f"{DOMAIN}/tags/{js_encode_uri_component(tag)}", "weekly", "0.5", tag_latest.get(tag) or edate)
+
+    # English edition - same rules as the Worker's renderSitemap(): only when
+    # English articles exist; tag pages gated by TAG_INDEX_MIN_ARTICLES.
+    en_articles = en_articles or []
+    if en_articles:
+        en_date = max((a.get("updated") or a["date"] or "") for a in en_articles) or edate
+        add(f"{DOMAIN}/en", "weekly", "0.9", en_date)
+        for a in sorted(en_articles, key=lambda a: a["slug"]):
+            add(f'{DOMAIN}/en/articles/{a["slug"]}', "monthly", "0.8", a.get("updated") or a["date"] or en_date)
+        add(f"{DOMAIN}/en/tags", "weekly", "0.5", en_date)
+        en_counts = tag_map(en_articles)
+        en_latest: dict[str, str] = {}
+        for a in en_articles:
+            d = a.get("updated") or a["date"] or ""
+            for t in a["tags"]:
+                if d > en_latest.get(t, ""):
+                    en_latest[t] = d
+        for tag in sorted(en_counts):
+            if en_counts[tag] < TAG_INDEX_MIN_ARTICLES:
+                continue
+            add(f"{DOMAIN}/en/tags/{js_encode_uri_component(tag)}", "weekly", "0.5", en_latest.get(tag) or en_date)
 
     body = ET.tostring(root, encoding="utf-8", xml_declaration=True).decode("utf-8")
     return body + "\n"
@@ -385,6 +452,7 @@ def gen_llms(articles: list[dict], edate: str) -> str:
         f"- Tags: {DOMAIN}/tags\n"
         f"- Tutorials: {DOMAIN}/tutorials/{js_encode_uri_component('什么是量化金融_互动教程.html')}\n"
         f"- Quant course: {DOMAIN}/quant-course/index.html\n"
+        f"- English edition: {DOMAIN}/en (llms.txt: {DOMAIN}/en/llms.txt)\n"
         "\n"
         f"## Articles ({len(articles)})\n"
     )
@@ -405,6 +473,83 @@ def gen_llms(articles: list[dict], edate: str) -> str:
         f"- Robots: {DOMAIN}/robots.txt\n"
         f"- 站内搜索（JSON）: {DOMAIN}/search?q={{query}}&format=json\n"
         f"- 全文合集（约 1.37MB，**仅在确实需要全量语料时读取**）: {DOMAIN}/llms-full.txt\n"
+    )
+    return txt
+
+
+def gen_en_feed(en_articles: list[dict], edate: str) -> str:
+    out = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">',
+        f"  <id>{DOMAIN}/en</id>",
+        "  <title>chaos-for-agent (English edition)</title>",
+        "  <subtitle>AI agents, large language models and AI in banking - in-depth articles by Chao Pih</subtitle>",
+        f"  <updated>{edate}T00:00:00Z</updated>",
+        f'  <link href="{DOMAIN}/en" rel="alternate" type="text/html"/>',
+        f'  <link href="{DOMAIN}/en/feed.xml" rel="self" type="application/atom+xml"/>',
+        "  <author>",
+        "    <name>Chao Pih</name>",
+        "  </author>",
+        f'  <generator uri="{DOMAIN}/">chaos-for-agent</generator>',
+        "  <rights>CC BY-NC-ND 4.0</rights>",
+        "",
+    ]
+    for a in en_articles:
+        out.append("  <entry>")
+        out.append(f'    <id>{DOMAIN}/en/articles/{a["slug"]}</id>')
+        out.append(f"    <title>{_xml(a['title'])}</title>")
+        out.append(f'    <updated>{a.get("updated") or a["date"] or edate}T00:00:00Z</updated>')
+        out.append(f'    <published>{a["date"] or edate}T00:00:00Z</published>')
+        out.append(f'    <link href="{DOMAIN}/en/articles/{a["slug"]}" rel="alternate" type="text/html" hreflang="en"/>')
+        if a.get("zh_slug"):
+            out.append(f'    <link href="{DOMAIN}/articles/{a["zh_slug"]}" rel="alternate" type="text/html" hreflang="zh-CN"/>')
+        out.append(f'    <summary>{_xml(a["description"])}</summary>')
+        for t in a["tags"]:
+            out.append(f'    <category term="{_xml(t)}"/>')
+        out.append("  </entry>")
+    out.append("</feed>")
+    return "\n".join(out) + "\n"
+
+
+def gen_en_llms(en_articles: list[dict], edate: str) -> str:
+    """en/llms.txt - must be byte-identical to src/index.js renderEnLlms()."""
+    tm = tag_map(en_articles)
+    top = sorted(tm, key=lambda t: -tm[t])[:10]
+    txt = (
+        "# chaos-for-agent — English edition\n"
+        "\n"
+        "> English-language articles from chaos-for-agent (bi-chao.com): AI agents, large language models, and AI in banking and finance.\n"
+        "> Author: Chao Pih, frontier AI explorer.\n"
+        f"> The Chinese edition is the primary archive: {DOMAIN}/llms.txt\n"
+        "> English articles are written for English readers, not word-for-word translations; when a Chinese counterpart exists it is listed under each article.\n"
+        "\n"
+        "## Site Map\n"
+        f"- Home: {DOMAIN}/en\n"
+        f"- Tags: {DOMAIN}/en/tags\n"
+        f"- Search: {DOMAIN}/en/search\n"
+        f"- RSS: {DOMAIN}/en/feed.xml\n"
+        f"- Chinese edition: {DOMAIN}/\n"
+        "\n"
+        f"## Articles ({len(en_articles)})\n"
+    )
+    for a in en_articles:
+        txt += f"\n- [{a['title']}]({DOMAIN}/en/articles/{a['slug']})"
+        txt += f"\n  - Description: {truncate(a['description'], LLM_DESC_MAX)}"
+        txt += f"\n  - Date: {a['date']}"
+        if a["tags"]:
+            txt += f"\n  - Tags: {', '.join(a['tags'])}"
+        if a.get("zh_slug"):
+            txt += f"\n  - Chinese version: {DOMAIN}/articles/{a['zh_slug']}"
+    txt += f"\n\n## Topics (top {len(top)})"
+    for t in top:
+        txt += f"\n- {t}: {tm[t]} articles → {DOMAIN}/en/tags/{js_encode_uri_component(t)}"
+    txt += (
+        "\n\n## For AI Agents\n"
+        f"- Markdown source: append `.md` to an article URL (e.g. {DOMAIN}/en/articles/<slug>.md), or send `Accept: text/markdown`\n"
+        f"- Sitemap (both languages): {DOMAIN}/sitemap.xml\n"
+        f"- RSS: {DOMAIN}/en/feed.xml\n"
+        f"- Robots: {DOMAIN}/robots.txt\n"
+        f"- Site search (JSON): {DOMAIN}/en/search?q={{query}}&format=json\n"
     )
     return txt
 
@@ -468,26 +613,56 @@ def gen_faq_index() -> int:
     return 1 if "updated" in (r.stdout or "") else 0
 
 
+EN_TARGETS = {
+    "en/articles/index.json": lambda en, edate: gen_index(en),
+    "en/feed.xml": gen_en_feed,
+    "en/llms.txt": gen_en_llms,
+}
+
+
+def validate_en(en_articles: list[dict]) -> None:
+    slugs = [a["slug"] for a in en_articles]
+    assert len(slugs) == len(set(slugs)), "duplicate en slugs"
+    if EN_ART_DIR.is_dir():
+        for p in EN_ART_DIR.glob("*.md"):
+            if p.stem in slugs:
+                continue
+            fm = parse_frontmatter(p.read_text(encoding="utf-8"))
+            t = (fm.get("title") or "").strip()
+            assert not t or t == p.stem, f"en/articles/{p.name} has a title but was dropped"
+
+
+def _write(rel: str, text: str) -> int:
+    path = ROOT / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    before = path.read_text(encoding="utf-8") if path.exists() else None
+    if before != text:
+        path.write_text(text, encoding="utf-8")
+    print(f"{rel}: {'updated' if before != text else 'unchanged'}")
+    return 1 if before != text else 0
+
+
 def main() -> int:
     articles = load_articles()
     validate(articles)
+    en_articles = load_en_articles({a["slug"] for a in articles})
+    validate_en(en_articles)
     edate = effective_date(articles)
+    en_edate = effective_date(en_articles) if en_articles else edate
     written = 0
     for rel, fn in TARGETS.items():
-        path = ROOT / rel
-        if path is None:  # pragma: no cover
-            continue
-        args = (articles,) if rel == "articles/index.json" else (articles, edate)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        before = path.read_text(encoding="utf-8") if path.exists() else None
-        text = fn(*args)
-        if before != text:
-            path.write_text(text, encoding="utf-8")
-            written += 1
-        print(f"{rel}: {'updated' if before != text else 'unchanged'}")
+        if rel == "articles/index.json":
+            text = fn(articles)
+        elif rel == "sitemap.xml":
+            text = fn(articles, edate, en_articles)
+        else:
+            text = fn(articles, edate)
+        written += _write(rel, text)
+    for rel, fn in EN_TARGETS.items():
+        written += _write(rel, fn(en_articles, en_edate))
     # faq.json 由 Node 复用 Worker 逻辑生成（见 gen_faq_index 说明）
     written += gen_faq_index()
-    print(f"articles={len(articles)} effective_date={edate} files_changed={written}")
+    print(f"articles={len(articles)} en_articles={len(en_articles)} effective_date={edate} files_changed={written}")
     return 0
 
 
