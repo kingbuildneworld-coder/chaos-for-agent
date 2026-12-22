@@ -1,9 +1,9 @@
 {
   "generated_from": "src/index.js (Worker) + articles/*.md",
   "updated": "2026-12-22",
-  "scanned_articles": 353,
-  "articles_with_faq": 156,
-  "total_questions": 693,
+  "scanned_articles": 354,
+  "articles_with_faq": 157,
+  "total_questions": 697,
   "items": [
     {
       "slug": "csrc-liu-tiebin-agent-risk-ledger-l1-l5",
@@ -170,6 +170,30 @@
         {
           "question": "银行现在最该做什么？",
           "answer": "优先推进抗量子密码迁移：盘点密码资产、在暴露面大的系统上做混合架构试点、提升密码敏捷性。量子计算保持小规模试点和人才储备，并优先在组合优化场景试用量子启发算法。"
+        }
+      ]
+    },
+    {
+      "slug": "theta-weight-space-foundation-model-category-representation-attention",
+      "title": "把模型权重当训练数据：Theta 的逻辑、范畴论与表示论基础，以及注意力在权重空间是否有效",
+      "url": "https://bi-chao.com/articles/theta-weight-space-foundation-model-category-representation-attention",
+      "date": "2026-12-22",
+      "faqs": [
+        {
+          "question": "Theta 能用来压缩大语言模型吗？",
+          "answer": "目前不能直接用。Theta 只做 2 倍压缩，而且重建有损；功能评测只在 2600 万参数以下的网络上完成，对大模型只报告了权重层面的 R²，没有报告任务表现。"
+        },
+        {
+          "question": "为什么说网络的真正对象是等价类？",
+          "answer": "因为隐藏层神经元可以任意重排，只要下一层的连接同步重排，网络计算的函数就不变。所有这些重排构成一个群，同一函数对应一整条轨道上的权重，所以从表示论看，网络是权重空间模去这个对称群后的一个点。"
+        },
+        {
+          "question": "注意力机制适合处理权重吗？",
+          "answer": "适合，但有条件。不加位置编码的自注意力对 token 置换天然等变，Neural Functional Transformers 也证明了可以构造严格等变的注意力层；但如果给 token 加上行列坐标、把网络切成互不通信的窗口、并用参数空间的 L2 损失，注意力就只能部分地学到对称性。"
+        },
+        {
+          "question": "最值得先做的验证是什么？",
+          "answer": "置换测试和谱系去偏的嵌入评测。前者检验置换后的同一网络是否被嵌入到同一位置，后者排除「同一基座的微调彼此相近」带来的虚高，二者成本都很低。"
         }
       ]
     },

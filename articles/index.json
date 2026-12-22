@@ -124,6 +124,23 @@
     "schema_type": "Article"
   },
   {
+    "title": "把模型权重当训练数据：Theta 的逻辑、范畴论与表示论基础，以及注意力在权重空间是否有效",
+    "slug": "theta-weight-space-foundation-model-category-representation-attention",
+    "url": "/articles/theta-weight-space-foundation-model-category-representation-attention.md",
+    "description": "以 Theta（arXiv:2612.25075）为线索综述权重空间学习：用大模型权重做二次建模的逻辑前提、范畴论与表示论基础、权重数据的特殊性，并逐条评估注意力机制处理权重数据的有效性、边界与可验证实验。",
+    "date": "2026-12-22",
+    "tags": [
+      "权重空间学习",
+      "Theta",
+      "范畴论",
+      "表示论",
+      "注意力机制",
+      "置换对称",
+      "基础模型"
+    ],
+    "schema_type": "Article"
+  },
+  {
     "title": "2027，银行补时间差",
     "slug": "2027-banking-ai-time-displacement",
     "url": "/articles/2027-banking-ai-time-displacement.md",

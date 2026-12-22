@@ -116,6 +116,20 @@
     <category term="IOSCO"/>
   </entry>
   <entry>
+    <id>https://bi-chao.com/articles/theta-weight-space-foundation-model-category-representation-attention</id>
+    <title>把模型权重当训练数据：Theta 的逻辑、范畴论与表示论基础，以及注意力在权重空间是否有效</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/theta-weight-space-foundation-model-category-representation-attention" rel="alternate" type="text/html"/>
+    <summary>以 Theta（arXiv:2612.25075）为线索综述权重空间学习：用大模型权重做二次建模的逻辑前提、范畴论与表示论基础、权重数据的特殊性，并逐条评估注意力机制处理权重数据的有效性、边界与可验证实验。</summary>
+    <category term="权重空间学习"/>
+    <category term="Theta"/>
+    <category term="范畴论"/>
+    <category term="表示论"/>
+    <category term="注意力机制"/>
+    <category term="置换对称"/>
+    <category term="基础模型"/>
+  </entry>
+  <entry>
     <id>https://bi-chao.com/articles/2027-banking-ai-time-displacement</id>
     <title>2027，银行补时间差</title>
     <updated>2026-12-21T00:00:00Z</updated>

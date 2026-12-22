@@ -12,7 +12,7 @@
 - Tutorials: https://bi-chao.com/tutorials/%E4%BB%80%E4%B9%88%E6%98%AF%E9%87%8F%E5%8C%96%E9%87%91%E8%9E%8D_%E4%BA%92%E5%8A%A8%E6%95%99%E7%A8%8B.html
 - Quant course: https://bi-chao.com/quant-course/index.html
 
-## Articles (353)
+## Articles (354)
 
 - [解读证监会刘铁斌讲话：智能体风险台账 L1–L5 与高风险智能体的三个条件](https://bi-chao.com/articles/csrc-liu-tiebin-agent-risk-ledger-l1-l5)
   - Description: 证监会科技监管司副司长刘铁斌 2026 年 12 月 20 日提出按自主决策程度和业务外溢性建立智能体风险台账，分 L1 至 L5 级，高风险智能体须日志可回溯、人工可实时切入、版本可回滚。本文梳理要点，对照金融监管总局和网信办规则，并给出券商和银行的落地建议。
@@ -42,6 +42,10 @@
   - Description: 梳理 2026 年量子金融的进展与实践：IOSCO 称尚无受监管金融机构投产量子计算应用，摩根大通、汇丰、BMO、渣打等的实验大多停留在小规模验证，真正产生收益的是量子启发算法；国内银行在抗量子密码迁移上已进入灰度生产。
   - Date: 2026-12-22
   - Tags: 量子金融, 量子计算, 抗量子密码, 量子启发算法, 银行科技, 金融科技, 模型风险, IOSCO
+- [把模型权重当训练数据：Theta 的逻辑、范畴论与表示论基础，以及注意力在权重空间是否有效](https://bi-chao.com/articles/theta-weight-space-foundation-model-category-representation-attention)
+  - Description: 以 Theta（arXiv:2612.25075）为线索综述权重空间学习：用大模型权重做二次建模的逻辑前提、范畴论与表示论基础、权重数据的特殊性，并逐条评估注意力机制处理权重数据的有效性、边界与可验证实验。
+  - Date: 2026-12-22
+  - Tags: 权重空间学习, Theta, 范畴论, 表示论, 注意力机制, 置换对称, 基础模型
 - [2027，银行补时间差](https://bi-chao.com/articles/2027-banking-ai-time-displacement)
   - Description: Elad Gil 在《AI 10X in 2027》中提出能力指数增长、认知与部署线性扩散的“时间错位”。本文逐条核验其 2027 判断，拆解智能体蜂群、网络安全、组织重构、资本与劳动可互换对银行业的冲击，并给出银行在治理、架构、人才与岗位上的应对路线。
   - Date: 2026-12-21
