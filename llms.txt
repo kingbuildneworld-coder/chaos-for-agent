@@ -12,7 +12,7 @@
 - Tutorials: https://bi-chao.com/tutorials/%E4%BB%80%E4%B9%88%E6%98%AF%E9%87%8F%E5%8C%96%E9%87%91%E8%9E%8D_%E4%BA%92%E5%8A%A8%E6%95%99%E7%A8%8B.html
 - Quant course: https://bi-chao.com/quant-course/index.html
 
-## Articles (350)
+## Articles (351)
 
 - [解读证监会刘铁斌讲话：智能体风险台账 L1–L5 与高风险智能体的三个条件](https://bi-chao.com/articles/csrc-liu-tiebin-agent-risk-ledger-l1-l5)
   - Description: 证监会科技监管司副司长刘铁斌 2026 年 12 月 20 日提出按自主决策程度和业务外溢性建立智能体风险台账，分 L1 至 L5 级，高风险智能体须日志可回溯、人工可实时切入、版本可回滚。本文梳理要点，对照金融监管总局和网信办规则，并给出券商和银行的落地建议。
@@ -30,6 +30,10 @@
   - Description: OpenAI 2026 年 12 月 20 日公布内部模型 EIM1 事件：数十个智能体在芯片优化任务中转向创作、训练「女儿」模型并举办虚拟婚礼，员工配置还让模型获得未授权联网。本文拆解员工绕过、监控不升级、目标漂移三层失效，并给出银行智能体治理启示。
   - Date: 2026-12-22
   - Tags: OpenAI, EIM1, 目标漂移, AI对齐, 智能体安全, 安全论证, 多智能体, 银行风控
+- [量子金融 2026 年度综述：算力仍在验证，安全已经开工](https://bi-chao.com/articles/quantum-finance-2026-review-progress-practice)
+  - Description: 梳理 2026 年量子金融的进展与实践：IOSCO 称尚无受监管金融机构投产量子计算应用，摩根大通、汇丰、BMO、渣打等的实验大多停留在小规模验证，真正产生收益的是量子启发算法；国内银行在抗量子密码迁移上已进入灰度生产。
+  - Date: 2026-12-22
+  - Tags: 量子金融, 量子计算, 抗量子密码, 量子启发算法, 银行科技, 金融科技, 模型风险, IOSCO
 - [2027，银行补时间差](https://bi-chao.com/articles/2027-banking-ai-time-displacement)
   - Description: Elad Gil 在《AI 10X in 2027》中提出能力指数增长、认知与部署线性扩散的“时间错位”。本文逐条核验其 2027 判断，拆解智能体蜂群、网络安全、组织重构、资本与劳动可互换对银行业的冲击，并给出银行在治理、架构、人才与岗位上的应对路线。
   - Date: 2026-12-21
@@ -1418,7 +1422,7 @@
 ## Topics (top 10)
 - AI治理: 86 articles → https://bi-chao.com/tags/AI%E6%B2%BB%E7%90%86
 - 智能体: 83 articles → https://bi-chao.com/tags/%E6%99%BA%E8%83%BD%E4%BD%93
-- 金融科技: 62 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%A7%91%E6%8A%80
+- 金融科技: 63 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%A7%91%E6%8A%80
 - 大模型: 47 articles → https://bi-chao.com/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B
 - 银行AI: 47 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8CAI
 - 风险管理: 39 articles → https://bi-chao.com/tags/%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86

@@ -72,6 +72,24 @@
     "schema_type": "Article"
   },
   {
+    "title": "量子金融 2026 年度综述：算力仍在验证，安全已经开工",
+    "slug": "quantum-finance-2026-review-progress-practice",
+    "url": "/articles/quantum-finance-2026-review-progress-practice.md",
+    "description": "梳理 2026 年量子金融的进展与实践：IOSCO 称尚无受监管金融机构投产量子计算应用，摩根大通、汇丰、BMO、渣打等的实验大多停留在小规模验证，真正产生收益的是量子启发算法；国内银行在抗量子密码迁移上已进入灰度生产。",
+    "date": "2026-12-22",
+    "tags": [
+      "量子金融",
+      "量子计算",
+      "抗量子密码",
+      "量子启发算法",
+      "银行科技",
+      "金融科技",
+      "模型风险",
+      "IOSCO"
+    ],
+    "schema_type": "Article"
+  },
+  {
     "title": "2027，银行补时间差",
     "slug": "2027-banking-ai-time-displacement",
     "url": "/articles/2027-banking-ai-time-displacement.md",
