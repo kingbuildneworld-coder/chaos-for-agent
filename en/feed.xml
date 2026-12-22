@@ -152,6 +152,21 @@
     <category term="payment systems"/>
   </entry>
   <entry>
+    <id>https://bi-chao.com/en/articles/soma-local-living-ai-claims-vs-code</id>
+    <title>Soma, Read Closely: What a &apos;Living AI Body&apos; Repository Actually Proves</title>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <published>2026-12-23T00:00:00Z</published>
+    <link href="https://bi-chao.com/en/articles/soma-local-living-ai-claims-vs-code" rel="alternate" type="text/html" hreflang="en"/>
+    <summary>Soma, a three-week-old open-source project, promises a local &apos;living AI&apos; that compresses, sleeps, dreams and self-improves on a Mac. A read of its code shows solid versioning and verification plumbing, but headline numbers that come from toy benchmarks and a self-defined index.</summary>
+    <category term="Soma"/>
+    <category term="Recursive self-improvement"/>
+    <category term="Local LLM"/>
+    <category term="Holographic memory"/>
+    <category term="Continual learning"/>
+    <category term="AI agents"/>
+    <category term="Open source review"/>
+  </entry>
+  <entry>
     <id>https://bi-chao.com/en/articles/who-pays-when-ai-agents-move-money</id>
     <title>Who Pays When an AI Agent Moves the Money? Banks Wrote the Contracts Before the Law Was Settled</title>
     <updated>2026-12-23T00:00:00Z</updated>

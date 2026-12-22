@@ -12,7 +12,7 @@
 - RSS: https://bi-chao.com/en/feed.xml
 - Chinese edition: https://bi-chao.com/
 
-## Articles (10)
+## Articles (11)
 
 - [Buy the Model, Audit the Harness: A Controlled Study Finds Agent Frameworks Mostly Change the Bill](https://bi-chao.com/en/articles/agent-harness-buys-tokens-not-accuracy)
   - Description: A rerun-controlled study of seven models in Claude Code, mini-SWE-agent and OpenCode finds a harness swap moves outcomes about as much as a rerun, while cost can differ 3–4x. What banks should change in procurement.
@@ -59,6 +59,10 @@
   - Date: 2026-12-23
   - Tags: post-quantum cryptography, PQC migration, banking cybersecurity, cryptographic agility, operational resilience, payment systems
   - Chinese version: https://bi-chao.com/articles/post-quantum-cryptography-banking-migration
+- [Soma, Read Closely: What a 'Living AI Body' Repository Actually Proves](https://bi-chao.com/en/articles/soma-local-living-ai-claims-vs-code)
+  - Description: Soma, a three-week-old open-source project, promises a local 'living AI' that compresses, sleeps, dreams and self-improves on a Mac. A read of its code shows solid versioning and verification plumbing, but headline numbers that come from toy benchmarks and a self-defined index.
+  - Date: 2026-12-23
+  - Tags: Soma, Recursive self-improvement, Local LLM, Holographic memory, Continual learning, AI agents, Open source review
 - [Who Pays When an AI Agent Moves the Money? Banks Wrote the Contracts Before the Law Was Settled](https://bi-chao.com/en/articles/who-pays-when-ai-agents-move-money)
   - Description: US banks now tell customers they own whatever their AI agents do, but Regulation E, card network rules and missing evidence make that allocation fragile. Where liability really sits, and what banks should build instead.
   - Date: 2026-12-23
@@ -66,7 +70,7 @@
   - Chinese version: https://bi-chao.com/articles/agentic-payments-who-is-liable
 
 ## Topics (top 10)
-- AI agents: 5 articles → https://bi-chao.com/en/tags/AI%20agents
+- AI agents: 6 articles → https://bi-chao.com/en/tags/AI%20agents
 - Model risk management: 3 articles → https://bi-chao.com/en/tags/Model%20risk%20management
 - Banking technology: 2 articles → https://bi-chao.com/en/tags/Banking%20technology
 - operational resilience: 2 articles → https://bi-chao.com/en/tags/operational%20resilience

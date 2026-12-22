@@ -166,6 +166,24 @@
     "zh_slug": "post-quantum-cryptography-banking-migration"
   },
   {
+    "title": "Soma, Read Closely: What a 'Living AI Body' Repository Actually Proves",
+    "slug": "soma-local-living-ai-claims-vs-code",
+    "url": "/en/articles/soma-local-living-ai-claims-vs-code.md",
+    "lang": "en",
+    "description": "Soma, a three-week-old open-source project, promises a local 'living AI' that compresses, sleeps, dreams and self-improves on a Mac. A read of its code shows solid versioning and verification plumbing, but headline numbers that come from toy benchmarks and a self-defined index.",
+    "date": "2026-12-23",
+    "tags": [
+      "Soma",
+      "Recursive self-improvement",
+      "Local LLM",
+      "Holographic memory",
+      "Continual learning",
+      "AI agents",
+      "Open source review"
+    ],
+    "schema_type": "Article"
+  },
+  {
     "title": "Who Pays When an AI Agent Moves the Money? Banks Wrote the Contracts Before the Law Was Settled",
     "slug": "who-pays-when-ai-agents-move-money",
     "url": "/en/articles/who-pays-when-ai-agents-move-money.md",
