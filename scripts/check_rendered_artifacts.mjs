@@ -112,6 +112,32 @@ function report(name, ok, detail) {
   report('robots.txt 与 Worker 输出逐字节一致', ok, detail);
 }
 
+// ---------- 2b) en/llms.txt：逐字节（英文版，Worker renderEnLlms() vs generate_site.py gen_en_llms()） ----------
+{
+  const p = join(ROOT, 'en', 'llms.txt');
+  if (!existsSync(p)) {
+    console.log('  ℹ en/llms.txt：仓库中尚无此文件（运行 scripts/generate_site.py 生成），跳过');
+  } else {
+    const live = (await render('/en/llms.txt')).text;
+    const repo = readFileSync(p, 'utf8');
+    const ok = live === repo;
+    let detail = `${repo.length} 字符`;
+    if (!ok) {
+      detail += ` / Worker ${live.length} 字符`;
+      const a = repo.split('\n'), b = live.split('\n');
+      for (let i = 0; i < Math.max(a.length, b.length); i++) {
+        if (a[i] !== b[i]) {
+          detail += ` | 首个差异在第 ${i + 1} 行`;
+          console.log(`      仓库: ${JSON.stringify((a[i] ?? '(缺行)').slice(0, 100))}`);
+          console.log(`      Worker: ${JSON.stringify((b[i] ?? '(缺行)').slice(0, 100))}`);
+          break;
+        }
+      }
+    }
+    report('en/llms.txt 与 Worker 输出逐字节一致', ok, detail);
+  }
+}
+
 // ---------- 3) sitemap.xml：URL 集合 ----------
 {
   const live = (await render('/sitemap.xml')).text;

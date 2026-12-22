@@ -19,11 +19,13 @@ on:
     paths:
       - 'articles/*.md'
       - 'articles/**/*.md'
+      - 'en/articles/*.md'
       - 'about.md'
       - 'src/index.js'
       - 'scripts/generate_site.py'
       - 'scripts/generate_og_images.py'
       - 'scripts/check_rendered_artifacts.mjs'
+      - 'scripts/check_en_edition.mjs'
   workflow_dispatch:
 
 # 串行执行：重叠的 push 排队，避免两个 run 同时 push 互相抢占。
@@ -63,7 +65,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          DERIVED="articles/index.json feed.xml sitemap.xml ai-manifest.json llms-full.txt llms.txt faq.json assets/og"
+          DERIVED="articles/index.json feed.xml sitemap.xml ai-manifest.json llms-full.txt llms.txt faq.json assets/og en/articles/index.json en/feed.xml en/llms.txt"
 
           pushed=0
           for attempt in 1 2 3 4 5; do
@@ -124,6 +126,14 @@ jobs:
             echo "::warning::检测到 Worker 输出与仓库产物漂移 —— 请同步 src/index.js 的 render*() 与 scripts/generate_site.py 的 gen_*()"
           fi
 
+      # 英文版（/en）渲染检查：lang、hreflang 互链、无中文界面文案等。非致命。
+      - name: Check English edition rendering (non-blocking)
+        if: always()
+        run: |
+          if ! node scripts/check_en_edition.mjs; then
+            echo "::warning::英文版 /en 渲染检查未通过 —— 见上方 ✗ 项"
+          fi
+
       # IndexNow：把本次新增/变更的文章 URL 主动推送给 Bing / Yandex / Naver / Seznam。
       #
       # 为什么值得做：审计发现站点**零收录**（site:bi-chao.com 检索 0 命中）。
@@ -145,9 +155,9 @@ jobs:
             '' | 0000000000000000000000000000000000000000) BEFORE="HEAD~1" ;;
           esac
           git fetch --quiet origin main || true
-          git diff --name-only "${BEFORE}" "${AFTER}" -- 'articles/*.md' > /tmp/changed.txt 2>/dev/null || true
+          git diff --name-only "${BEFORE}" "${AFTER}" -- 'articles/*.md' 'en/articles/*.md' > /tmp/changed.txt 2>/dev/null || true
           if [ ! -s /tmp/changed.txt ]; then
-            echo "本次无 articles/*.md 变更，跳过 IndexNow 提交。"
+            echo "本次无 articles/*.md 或 en/articles/*.md 变更，跳过 IndexNow 提交。"
             exit 0
           fi
           echo "本次变更的文章："; cat /tmp/changed.txt
@@ -168,7 +178,7 @@ jobs:
             echo "Add them as repository secrets to purge on every sync."
             exit 0
           fi
-          body=$(python3 -c 'import json;print(json.dumps({"files":["https://bi-chao.com"+p for p in ["/","/feed.xml","/ai-manifest.json","/llms.txt","/llms-full.txt","/sitemap.xml","/articles/index.json"]]},separators=(",",":")))')
+          body=$(python3 -c 'import json;print(json.dumps({"files":["https://bi-chao.com"+p for p in ["/","/feed.xml","/ai-manifest.json","/llms.txt","/llms-full.txt","/sitemap.xml","/articles/index.json","/en","/en/feed.xml","/en/llms.txt","/en/articles/index.json"]]},separators=(",",":")))')
           echo "Request body: ${body}"
           resp=$(curl -sS -X POST \
             -H "Authorization: Bearer ${CF_API_TOKEN}" \
