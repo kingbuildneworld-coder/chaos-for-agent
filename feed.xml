@@ -28,6 +28,20 @@
     <category term="银行风控"/>
   </entry>
   <entry>
+    <id>https://bi-chao.com/articles/data-weights-methods-rsi-data-intelligence-philosophy</id>
+    <title>科学、方法和模型权重是不是数据？从《逻辑哲学论》看面向递归自我改进的数据智能</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/data-weights-methods-rsi-data-intelligence-philosophy" rel="alternate" type="text/html"/>
+    <summary>以《数据智能体研究报告（2026）》为起点，从维特根斯坦《逻辑哲学论》和认识论讨论科学、逻辑、方法与模型权重是否属于数据，并提出面向递归自我改进的数据智能范畴（四类对象加元层禁区）、选手与裁判分离的三平面架构，以及六组可在小模型上落地的实验。</summary>
+    <category term="数据智能体"/>
+    <category term="递归自我改进"/>
+    <category term="数据治理"/>
+    <category term="认识论"/>
+    <category term="逻辑哲学论"/>
+    <category term="模型权重"/>
+    <category term="AI安全"/>
+  </entry>
+  <entry>
     <id>https://bi-chao.com/articles/frontier-de-sitter-m-theory-ai-physics-gpt-ada</id>
     <title>AI 在 M 理论里搭出一个加速膨胀的宇宙：深度解读《A Frontier de Sitter model in M theory》</title>
     <updated>2026-12-22T00:00:00Z</updated>

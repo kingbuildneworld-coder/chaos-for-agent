@@ -18,6 +18,23 @@
     "schema_type": "Article"
   },
   {
+    "title": "科学、方法和模型权重是不是数据？从《逻辑哲学论》看面向递归自我改进的数据智能",
+    "slug": "data-weights-methods-rsi-data-intelligence-philosophy",
+    "url": "/articles/data-weights-methods-rsi-data-intelligence-philosophy.md",
+    "description": "以《数据智能体研究报告（2026）》为起点，从维特根斯坦《逻辑哲学论》和认识论讨论科学、逻辑、方法与模型权重是否属于数据，并提出面向递归自我改进的数据智能范畴（四类对象加元层禁区）、选手与裁判分离的三平面架构，以及六组可在小模型上落地的实验。",
+    "date": "2026-12-22",
+    "tags": [
+      "数据智能体",
+      "递归自我改进",
+      "数据治理",
+      "认识论",
+      "逻辑哲学论",
+      "模型权重",
+      "AI安全"
+    ],
+    "schema_type": "Article"
+  },
+  {
     "title": "AI 在 M 理论里搭出一个加速膨胀的宇宙：深度解读《A Frontier de Sitter model in M theory》",
     "slug": "frontier-de-sitter-m-theory-ai-physics-gpt-ada",
     "url": "/articles/frontier-de-sitter-m-theory-ai-physics-gpt-ada.md",

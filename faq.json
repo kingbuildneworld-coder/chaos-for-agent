@@ -1,9 +1,9 @@
 {
   "generated_from": "src/index.js (Worker) + articles/*.md",
   "updated": "2026-12-22",
-  "scanned_articles": 352,
-  "articles_with_faq": 155,
-  "total_questions": 689,
+  "scanned_articles": 353,
+  "articles_with_faq": 156,
+  "total_questions": 693,
   "items": [
     {
       "slug": "csrc-liu-tiebin-agent-risk-ledger-l1-l5",
@@ -26,6 +26,30 @@
         {
           "question": "这套框架对银行有约束力吗？",
           "answer": "讲话针对资本市场，不直接约束银行。但金融监管总局 2026 年 6 月的指导意见对银行业保险业也提出了分类分级、人工干预、紧急停用和日志留存要求，方向一致，银行可以参照建立类似台账。"
+        }
+      ]
+    },
+    {
+      "slug": "data-weights-methods-rsi-data-intelligence-philosophy",
+      "title": "科学、方法和模型权重是不是数据？从《逻辑哲学论》看面向递归自我改进的数据智能",
+      "url": "https://bi-chao.com/articles/data-weights-methods-rsi-data-intelligence-philosophy",
+      "date": "2026-12-22",
+      "faqs": [
+        {
+          "question": "模型权重算不算数据？",
+          "answer": "在载体意义上算，它是可存储、可复制的张量；但在认识功能上，它是训练数据的压缩图像，并且本身可以被执行。这使它成为一种特殊的「可执行数据」，也是递归自我改进在结构上可行的前提。"
+        },
+        {
+          "question": "逻辑和科学方法是不是数据？",
+          "answer": "方法和科学理论被记录下来就是数据，但它们的作用是组织数据的「网」。逻辑形式则是数据成为数据的前提，按维特根斯坦的说法只能显示，不能作为内容被说出，因此不应与一阶数据同层治理。"
+        },
+        {
+          "question": "面向递归自我改进的数据智能最关键的设计原则是什么？",
+          "answer": "选手与裁判分离。智能体可以改进数据、方法和权重，但评测标准、密封评测集、价值目标和叫停权必须由系统无法改写的元层持有，这是由哥德尔、塔斯基和古德哈特揭示的自我评判局限决定的。"
+        },
+        {
+          "question": "银行可以先做哪些实验？",
+          "answer": "建议优先做三组：用智能体改进信贷或反欺诈模型的训练数据并在密封集上验证增益；设置评测蜜罐检验开发与验证是否真正独立；做有害修改的回滚演练，检验叫停和回退能力。"
         }
       ]
     },
