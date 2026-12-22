@@ -1,10 +1,34 @@
 {
   "generated_from": "src/index.js (Worker) + articles/*.md",
   "updated": "2026-12-23",
-  "scanned_articles": 355,
-  "articles_with_faq": 158,
-  "total_questions": 701,
+  "scanned_articles": 356,
+  "articles_with_faq": 159,
+  "total_questions": 705,
   "items": [
+    {
+      "slug": "falcon-fast-weight-attention-next-latent-alignment-continual-learning",
+      "title": "错一位的记忆：Falcon 快速权重注意力如何把循环状态重写为「下一潜变量」在线学习",
+      "url": "https://bi-chao.com/articles/falcon-fast-weight-attention-next-latent-alignment-continual-learning",
+      "date": "2026-12-23",
+      "faqs": [
+        {
+          "question": "Falcon 和 DeltaNet 最大的区别是什么？",
+          "answer": "两点。一是对齐：Falcon 写入 (φ(k_{t−1}), v_t)，DeltaNet 写入 (φ(k_t), v_t)；二是步长：Falcon 用 NLMS 归一化步长 β/(‖x‖²+λ+ε)，与键的范数无关，并显式加入岭收缩 λ 控制遗忘。"
+        },
+        {
+          "question": "Falcon 比 Transformer 更好吗？",
+          "answer": "在 130M 规模上互有胜负。Falcon-1.3 的 FineWeb-Edu 困惑度 17.10，低于 Transformer 的 17.38；但单样本下游平均 49.54%，略低于 Transformer 的 49.67%。加法外推上 Falcon 内积变体明显更好（87.2% 对 65.8%）。"
+        },
+        {
+          "question": "为什么回归版语言建模更好、内积版外推更好？",
+          "answer": "论文没有给出解释。笔者的推测是：回归规则带定向遗忘项，擅长在自然语言中覆盖过时关联；内积规则只做加性写入，更完整地保留长程累积信息，适合进位这类任务。"
+        },
+        {
+          "question": "这项工作的主要局限是什么？",
+          "answer": "规模只有约 130M、没有多种子方差和吞吐数据、加法任务缺少 DeltaNet 与 Gated DeltaNet 对照，也没有在关闭短卷积的条件下单独消融对齐方式。"
+        }
+      ]
+    },
     {
       "slug": "npc-standing-committee-dec-2026-ai-law-financial-law-preview",
       "title": "会前解读：人工智能法草案首次提请审议，金融法、银行业监督管理法和人民银行法修订同场推进",
