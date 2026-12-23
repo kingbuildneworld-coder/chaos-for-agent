@@ -1,5 +1,21 @@
 [
   {
+    "title": "抗量子迁移提前，银行先换密码",
+    "slug": "post-quantum-migration-bank-crypto-agility",
+    "url": "/articles/post-quantum-migration-bank-crypto-agility.md",
+    "description": "中国信通院《量子信息技术发展与应用研究报告（2026年）》给出一个清晰判断：量子计算离实用仍远，但抗量子密码迁移已经提前。本文拆解报告中的量子计算、QKD、PQC与量子测量进展，比较技术成熟度与安全紧迫性，并提出银行从密码资产盘点、风险分级到密码敏捷性改造的五步路线。",
+    "date": "2026-12-24",
+    "tags": [
+      "量子计算",
+      "抗量子密码",
+      "QKD",
+      "密码敏捷性",
+      "银行信息安全",
+      "量子科技"
+    ],
+    "schema_type": "Article"
+  },
+  {
     "title": "错一位的记忆：Falcon 快速权重注意力如何把循环状态重写为「下一潜变量」在线学习",
     "slug": "falcon-fast-weight-attention-next-latent-alignment-continual-learning",
     "url": "/articles/falcon-fast-weight-attention-next-latent-alignment-continual-learning.md",

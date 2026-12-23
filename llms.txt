@@ -13,8 +13,12 @@
 - Quant course: https://bi-chao.com/quant-course/index.html
 - English edition: https://bi-chao.com/en (llms.txt: https://bi-chao.com/en/llms.txt)
 
-## Articles (358)
+## Articles (359)
 
+- [抗量子迁移提前，银行先换密码](https://bi-chao.com/articles/post-quantum-migration-bank-crypto-agility)
+  - Description: 中国信通院《量子信息技术发展与应用研究报告（2026年）》给出一个清晰判断：量子计算离实用仍远，但抗量子密码迁移已经提前。本文拆解报告中的量子计算、QKD、PQC与量子测量进展，比较技术成熟度与安全紧迫性，并提出银行从密码资产盘点、风险分级到密码敏捷性改造的五步路线。
+  - Date: 2026-12-24
+  - Tags: 量子计算, 抗量子密码, QKD, 密码敏捷性, 银行信息安全, 量子科技
 - [错一位的记忆：Falcon 快速权重注意力如何把循环状态重写为「下一潜变量」在线学习](https://bi-chao.com/articles/falcon-fast-weight-attention-next-latent-alignment-continual-learning)
   - Description: 深度解读 arXiv:2608.27763《Fast Weight Attention for Continual Learning》：先写后读语义下快速记忆的训练对应是 φ(k_{t−1})→v_t，由此推出 NLMS 归一化的 Falcon 六种更新规则；逐表核对 130M 语言建模与加法外推结果，并分析其意义与局限。
   - Date: 2026-12-23

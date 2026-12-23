@@ -3,7 +3,7 @@
   <id>https://bi-chao.com/</id>
   <title>chaos-for-agent — Chao Pih 的知识库</title>
   <subtitle>Agent-First 内容写作、AI大模型、银行业数字化转型深度文章</subtitle>
-  <updated>2026-12-23T00:00:00Z</updated>
+  <updated>2026-12-24T00:00:00Z</updated>
   <link href="https://bi-chao.com/" rel="alternate" type="text/html"/>
   <link href="https://bi-chao.com/feed.xml" rel="self" type="application/atom+xml"/>
   <author>
@@ -12,6 +12,19 @@
   <generator uri="https://bi-chao.com/">chaos-for-agent</generator>
   <rights>CC BY-NC-ND 4.0</rights>
 
+  <entry>
+    <id>https://bi-chao.com/articles/post-quantum-migration-bank-crypto-agility</id>
+    <title>抗量子迁移提前，银行先换密码</title>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/post-quantum-migration-bank-crypto-agility" rel="alternate" type="text/html"/>
+    <summary>中国信通院《量子信息技术发展与应用研究报告（2026年）》给出一个清晰判断：量子计算离实用仍远，但抗量子密码迁移已经提前。本文拆解报告中的量子计算、QKD、PQC与量子测量进展，比较技术成熟度与安全紧迫性，并提出银行从密码资产盘点、风险分级到密码敏捷性改造的五步路线。</summary>
+    <category term="量子计算"/>
+    <category term="抗量子密码"/>
+    <category term="QKD"/>
+    <category term="密码敏捷性"/>
+    <category term="银行信息安全"/>
+    <category term="量子科技"/>
+  </entry>
   <entry>
     <id>https://bi-chao.com/articles/falcon-fast-weight-attention-next-latent-alignment-continual-learning</id>
     <title>错一位的记忆：Falcon 快速权重注意力如何把循环状态重写为「下一潜变量」在线学习</title>
