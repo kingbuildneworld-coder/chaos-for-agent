@@ -8,7 +8,7 @@
   },
   "content": {
     "format": "Markdown with YAML front matter",
-    "total_articles": 357,
+    "total_articles": 358,
     "update_frequency": "weekly",
     "primary_language": "zh-CN",
     "topics": [
@@ -157,6 +157,20 @@
         "机器人",
         "AI for Science",
         "模型评估"
+      ]
+    },
+    {
+      "slug": "model-self-improvement-14-day-cooling-off",
+      "title": "模型自改进要过14天冷静期",
+      "date": "2026-12-22",
+      "description": "Anthropic公布首个14天等待期试点：Model 8在12月3日至16日被限制用于能力研究，相关算力占比0.3%，上一代前14天约12%。同日更新的Claude宪法补充了多智能体协作与擅自修改训练的边界。本文拆解这项“减速带”的机制与局限，以及对银行模型变更、多智能体授权和供应商治理的启示。",
+      "tags": [
+        "大模型",
+        "递归自我改进",
+        "模型风险管理",
+        "智能体治理",
+        "银行AI",
+        "模型变更管理"
       ]
     },
     {
@@ -5759,5 +5773,5 @@
   "license": "CC BY-NC-ND 4.0",
   "last_updated": "2026-12-23",
   "version": "1.1",
-  "total_articles": 357
+  "total_articles": 358
 }

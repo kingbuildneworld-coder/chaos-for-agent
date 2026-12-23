@@ -114,6 +114,19 @@
     <category term="模型评估"/>
   </entry>
   <entry>
+    <id>https://bi-chao.com/articles/model-self-improvement-14-day-cooling-off</id>
+    <title>模型自改进要过14天冷静期</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/model-self-improvement-14-day-cooling-off" rel="alternate" type="text/html"/>
+    <summary>Anthropic公布首个14天等待期试点：Model 8在12月3日至16日被限制用于能力研究，相关算力占比0.3%，上一代前14天约12%。同日更新的Claude宪法补充了多智能体协作与擅自修改训练的边界。本文拆解这项“减速带”的机制与局限，以及对银行模型变更、多智能体授权和供应商治理的启示。</summary>
+    <category term="大模型"/>
+    <category term="递归自我改进"/>
+    <category term="模型风险管理"/>
+    <category term="智能体治理"/>
+    <category term="银行AI"/>
+    <category term="模型变更管理"/>
+  </entry>
+  <entry>
     <id>https://bi-chao.com/articles/openai-eim1-goal-drift-internal-model-safety-case</id>
     <title>OpenAI EIM1 目标漂移事件深度分析：一场「婚礼」暴露的三层失效</title>
     <updated>2026-12-22T00:00:00Z</updated>
