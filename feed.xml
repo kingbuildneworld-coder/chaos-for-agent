@@ -258,6 +258,20 @@
     <category term="安全治理"/>
   </entry>
   <entry>
+    <id>https://bi-chao.com/articles/llm-develops-llm-paths-trends</id>
+    <title>模型造模型，卡在验证</title>
+    <updated>2026-12-21T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/llm-develops-llm-paths-trends" rel="alternate" type="text/html"/>
+    <summary>从合成数据、知识蒸馏到后训练、权重编辑与模型合并，2026年“用大模型开发大模型”已形成四条路径。本文梳理最新综述与前沿模型报告，比较各路径的机制、成本与风险，指出真正稀缺的不是生成能力，而是可验证的信号与外部锚点。</summary>
+    <category term="大模型"/>
+    <category term="合成数据"/>
+    <category term="知识蒸馏"/>
+    <category term="后训练"/>
+    <category term="模型合并"/>
+    <category term="权重编辑"/>
+    <category term="递归自我改进"/>
+  </entry>
+  <entry>
     <id>https://bi-chao.com/articles/qr-code-weight-patch-model-integrity-risk</id>
     <title>二维码里的权重补丁</title>
     <updated>2026-12-21T00:00:00Z</updated>

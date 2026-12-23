@@ -8,7 +8,7 @@
   },
   "content": {
     "format": "Markdown with YAML front matter",
-    "total_articles": 356,
+    "total_articles": 357,
     "update_frequency": "weekly",
     "primary_language": "zh-CN",
     "topics": [
@@ -311,6 +311,21 @@
         "AI智能体",
         "数字孪生",
         "安全治理"
+      ]
+    },
+    {
+      "slug": "llm-develops-llm-paths-trends",
+      "title": "模型造模型，卡在验证",
+      "date": "2026-12-21",
+      "description": "从合成数据、知识蒸馏到后训练、权重编辑与模型合并，2026年“用大模型开发大模型”已形成四条路径。本文梳理最新综述与前沿模型报告，比较各路径的机制、成本与风险，指出真正稀缺的不是生成能力，而是可验证的信号与外部锚点。",
+      "tags": [
+        "大模型",
+        "合成数据",
+        "知识蒸馏",
+        "后训练",
+        "模型合并",
+        "权重编辑",
+        "递归自我改进"
       ]
     },
     {
@@ -5744,5 +5759,5 @@
   "license": "CC BY-NC-ND 4.0",
   "last_updated": "2026-12-23",
   "version": "1.1",
-  "total_articles": 356
+  "total_articles": 357
 }

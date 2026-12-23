@@ -13,7 +13,7 @@
 - Quant course: https://bi-chao.com/quant-course/index.html
 - English edition: https://bi-chao.com/en (llms.txt: https://bi-chao.com/en/llms.txt)
 
-## Articles (356)
+## Articles (357)
 
 - [错一位的记忆：Falcon 快速权重注意力如何把循环状态重写为「下一潜变量」在线学习](https://bi-chao.com/articles/falcon-fast-weight-attention-next-latent-alignment-continual-learning)
   - Description: 深度解读 arXiv:2608.27763《Fast Weight Attention for Continual Learning》：先写后读语义下快速记忆的训练对应是 φ(k_{t−1})→v_t，由此推出 NLMS 归一化的 Falcon 六种更新规则；逐表核对 130M 语言建模与加法外推结果，并分析其意义与局限。
@@ -83,6 +83,10 @@
   - Description: LabDojo 是面向湿实验 AI 智能体的工厂级仿真平台，不是航天检测软件。本文拆解它的 LabWorld、official_ops、故障注入、样本谱系与回放机制，逐项评估振动、热真空、重力试验能借鉴什么，为什么物理模型、标准符合性与安全联锁不能照搬，并给出航天试验智能体的分层架构与落地路线。
   - Date: 2026-12-21
   - Tags: LabDojo, 航天试验, 振动试验, 热真空试验, AI智能体, 数字孪生, 安全治理
+- [模型造模型，卡在验证](https://bi-chao.com/articles/llm-develops-llm-paths-trends)
+  - Description: 从合成数据、知识蒸馏到后训练、权重编辑与模型合并，2026年“用大模型开发大模型”已形成四条路径。本文梳理最新综述与前沿模型报告，比较各路径的机制、成本与风险，指出真正稀缺的不是生成能力，而是可验证的信号与外部锚点。
+  - Date: 2026-12-21
+  - Tags: 大模型, 合成数据, 知识蒸馏, 后训练, 模型合并, 权重编辑, 递归自我改进
 - [二维码里的权重补丁](https://bi-chao.com/articles/qr-code-weight-patch-model-integrity-risk)
   - Description: 从一条“QR码内嵌422B模型权重补丁”的网络热帖切入，对照独立复现实验拆解权重级干预的技术原理与隐蔽性，分析物理载体绕过数字审查、零hook规避运行时检测、合规评测盲区和决策偏差副作用，给出银行模型制品完整性、版本固化、意图级评测与第三方checkpoint准入的落地防线。
   - Date: 2026-12-21
@@ -1444,7 +1448,7 @@
 - AI治理: 87 articles → https://bi-chao.com/tags/AI%E6%B2%BB%E7%90%86
 - 智能体: 83 articles → https://bi-chao.com/tags/%E6%99%BA%E8%83%BD%E4%BD%93
 - 金融科技: 63 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%A7%91%E6%8A%80
-- 大模型: 47 articles → https://bi-chao.com/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B
+- 大模型: 48 articles → https://bi-chao.com/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B
 - 银行AI: 47 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8CAI
 - 风险管理: 39 articles → https://bi-chao.com/tags/%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
 - 银行风控: 38 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8C%E9%A3%8E%E6%8E%A7
