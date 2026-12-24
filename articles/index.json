@@ -34,6 +34,23 @@
     "schema_type": "Article"
   },
   {
+    "title": "JEPA Dots 2 深度解读：不坍缩的表征，未必记得机器人该知道的事",
+    "slug": "jepa-dots-2-cross-view-object-goal-queries-review",
+    "url": "/articles/jepa-dots-2-cross-view-object-goal-queries-review.md",
+    "description": "Z Robotics 等团队的 JEPA Dots 2 用 7 个上下文 token、跨视角物体与目标查询和子空间 SIGReg，把 LIBERO 成功率从 84.9% 提到 92.3%，长程任务提升最大。本文拆解它的核心论点、架构、实验证据与混杂因素，并指出“通用物理智能”标题与实际证据之间的距离。",
+    "date": "2026-12-24",
+    "tags": [
+      "JEPA",
+      "世界模型",
+      "机器人学习",
+      "LIBERO",
+      "表征坍缩",
+      "可解释性",
+      "论文解读"
+    ],
+    "schema_type": "Article"
+  },
+  {
     "title": "智能体蜂群安全体检报告",
     "slug": "metr-anthropic-agent-swarm-report",
     "url": "/articles/metr-anthropic-agent-swarm-report.md",

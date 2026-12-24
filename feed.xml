@@ -41,6 +41,20 @@
     <category term="Anthropic"/>
   </entry>
   <entry>
+    <id>https://bi-chao.com/articles/jepa-dots-2-cross-view-object-goal-queries-review</id>
+    <title>JEPA Dots 2 深度解读：不坍缩的表征，未必记得机器人该知道的事</title>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/jepa-dots-2-cross-view-object-goal-queries-review" rel="alternate" type="text/html"/>
+    <summary>Z Robotics 等团队的 JEPA Dots 2 用 7 个上下文 token、跨视角物体与目标查询和子空间 SIGReg，把 LIBERO 成功率从 84.9% 提到 92.3%，长程任务提升最大。本文拆解它的核心论点、架构、实验证据与混杂因素，并指出“通用物理智能”标题与实际证据之间的距离。</summary>
+    <category term="JEPA"/>
+    <category term="世界模型"/>
+    <category term="机器人学习"/>
+    <category term="LIBERO"/>
+    <category term="表征坍缩"/>
+    <category term="可解释性"/>
+    <category term="论文解读"/>
+  </entry>
+  <entry>
     <id>https://bi-chao.com/articles/metr-anthropic-agent-swarm-report</id>
     <title>智能体蜂群安全体检报告</title>
     <updated>2026-12-24T00:00:00Z</updated>
