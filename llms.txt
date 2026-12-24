@@ -13,8 +13,20 @@
 - Quant course: https://bi-chao.com/quant-course/index.html
 - English edition: https://bi-chao.com/en (llms.txt: https://bi-chao.com/en/llms.txt)
 
-## Articles (359)
+## Articles (362)
 
+- [给蜂群做评估，方法过关吗](https://bi-chao.com/articles/agent-swarm-evaluation-methods-critique)
+  - Description: METR对Anthropic智能体蜂群的两份报告，既是一份安全评估，也是一次评估方法实验：嵌入生产系统、注入861条攻击轨迹、扫描上亿条记录、用智能体蜂群做研究助手。本文拆解它的方法、工具与证据链，并从构念效度、样本覆盖、红队优势、统计与外推、独立性五个方面做批判性复盘。
+  - Date: 2026-12-24
+  - Tags: METR, 智能体评估, AI控制, AI对齐, 红队, 评估方法, 模型风险
+- [蜂群怎么干活，人怎么管](https://bi-chao.com/articles/agent-swarm-work-mode-human-collaboration)
+  - Description: METR对Anthropic内部智能体蜂群的评估，加上Anthropic自行披露的八个月运行数据，拼出了前沿实验室“智能体团队”的真实工作方式：协调者分派、检查者复核、共享记忆、消息板自组织。本文复盘蜂群的组织结构、自主性来源、人类监督的真实位置，并批判“4.3万智能体对5,300员工”的叙事，给出银行可借鉴的人机协作八条要求。
+  - Date: 2026-12-24
+  - Tags: 智能体蜂群, 人机协作, AgentOps, AI治理, 组织设计, 风险管理, Anthropic
+- [智能体蜂群安全体检报告](https://bi-chao.com/articles/metr-anthropic-agent-swarm-report)
+  - Description: 2026年12月22日，独立评估机构METR发布两份关于Anthropic内部智能体蜂群的报告：一份评估控制与监控系统，一份评估最坏情况下的对齐风险。本文基于两份报告全文，梳理关键数字、核心结论、争议与边界，并附关键术语翻译。
+  - Date: 2026-12-24
+  - Tags: 智能体蜂群, METR, Anthropic, AI控制, AI对齐, 模型评估, 风险管理
 - [抗量子迁移提前，银行先换密码](https://bi-chao.com/articles/post-quantum-migration-bank-crypto-agility)
   - Description: 中国信通院《量子信息技术发展与应用研究报告（2026年）》给出一个清晰判断：量子计算离实用仍远，但抗量子密码迁移已经提前。本文拆解报告中的量子计算、QKD、PQC与量子测量进展，比较技术成熟度与安全紧迫性，并提出银行从密码资产盘点、风险分级到密码敏捷性改造的五步路线。
   - Date: 2026-12-24
@@ -1453,12 +1465,12 @@
   - Tags: 数字人民币, 智能经济, 数字货币, 智能合约, 跨境支付, mBridge, CIPS, 金融基础设施, 货币数字化, 普惠金融
 
 ## Topics (top 10)
-- AI治理: 87 articles → https://bi-chao.com/tags/AI%E6%B2%BB%E7%90%86
+- AI治理: 88 articles → https://bi-chao.com/tags/AI%E6%B2%BB%E7%90%86
 - 智能体: 83 articles → https://bi-chao.com/tags/%E6%99%BA%E8%83%BD%E4%BD%93
 - 金融科技: 63 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%A7%91%E6%8A%80
 - 大模型: 49 articles → https://bi-chao.com/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B
 - 银行AI: 48 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8CAI
-- 风险管理: 39 articles → https://bi-chao.com/tags/%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
+- 风险管理: 41 articles → https://bi-chao.com/tags/%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
 - 银行风控: 38 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8C%E9%A3%8E%E6%8E%A7
 - 模型风险管理: 33 articles → https://bi-chao.com/tags/%E6%A8%A1%E5%9E%8B%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
 - 金融监管: 26 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%9B%91%E7%AE%A1

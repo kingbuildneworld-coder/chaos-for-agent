@@ -8,7 +8,7 @@
   },
   "content": {
     "format": "Markdown with YAML front matter",
-    "total_articles": 359,
+    "total_articles": 362,
     "update_frequency": "weekly",
     "primary_language": "zh-CN",
     "topics": [
@@ -51,6 +51,51 @@
     "robots_txt": "https://bi-chao.com/robots.txt"
   },
   "articles": [
+    {
+      "slug": "agent-swarm-evaluation-methods-critique",
+      "title": "给蜂群做评估，方法过关吗",
+      "date": "2026-12-24",
+      "description": "METR对Anthropic智能体蜂群的两份报告，既是一份安全评估，也是一次评估方法实验：嵌入生产系统、注入861条攻击轨迹、扫描上亿条记录、用智能体蜂群做研究助手。本文拆解它的方法、工具与证据链，并从构念效度、样本覆盖、红队优势、统计与外推、独立性五个方面做批判性复盘。",
+      "tags": [
+        "METR",
+        "智能体评估",
+        "AI控制",
+        "AI对齐",
+        "红队",
+        "评估方法",
+        "模型风险"
+      ]
+    },
+    {
+      "slug": "agent-swarm-work-mode-human-collaboration",
+      "title": "蜂群怎么干活，人怎么管",
+      "date": "2026-12-24",
+      "description": "METR对Anthropic内部智能体蜂群的评估，加上Anthropic自行披露的八个月运行数据，拼出了前沿实验室“智能体团队”的真实工作方式：协调者分派、检查者复核、共享记忆、消息板自组织。本文复盘蜂群的组织结构、自主性来源、人类监督的真实位置，并批判“4.3万智能体对5,300员工”的叙事，给出银行可借鉴的人机协作八条要求。",
+      "tags": [
+        "智能体蜂群",
+        "人机协作",
+        "AgentOps",
+        "AI治理",
+        "组织设计",
+        "风险管理",
+        "Anthropic"
+      ]
+    },
+    {
+      "slug": "metr-anthropic-agent-swarm-report",
+      "title": "智能体蜂群安全体检报告",
+      "date": "2026-12-24",
+      "description": "2026年12月22日，独立评估机构METR发布两份关于Anthropic内部智能体蜂群的报告：一份评估控制与监控系统，一份评估最坏情况下的对齐风险。本文基于两份报告全文，梳理关键数字、核心结论、争议与边界，并附关键术语翻译。",
+      "tags": [
+        "智能体蜂群",
+        "METR",
+        "Anthropic",
+        "AI控制",
+        "AI对齐",
+        "模型评估",
+        "风险管理"
+      ]
+    },
     {
       "slug": "post-quantum-migration-bank-crypto-agility",
       "title": "抗量子迁移提前，银行先换密码",
@@ -5787,5 +5832,5 @@
   "license": "CC BY-NC-ND 4.0",
   "last_updated": "2026-12-24",
   "version": "1.1",
-  "total_articles": 359
+  "total_articles": 362
 }
