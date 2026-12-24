@@ -106,7 +106,7 @@ In practice, a sound risk platform combines the last three and uses fine-tuning 
 
 ## Our view
 
-The Taishin sample is valuable because it is modest. It does not claim autonomous underwriting. It claims to remove manual lookup, keying and checking while keeping judgement with people and making every insertion reversible. That is the right ambition for risk control in 2026.
+The Taishin sample is valuable because it is modest. It does not claim autonomous underwriting. It claims to remove manual lookup, keying and checking while keeping judgement with people and making every insertion reversible. That is the right ambition for risk control in 2026, and it is achievable for most banks without frontier models or large budgets.
 
 The phrase "company brain" will be sold hard in 2027. Banks should ask vendors three questions: how is context permissioned, so that an agent sees only what its user may see? How is it versioned, so that a decision can be reconstructed with the context that existed at the time? And who owns it, so that the bank's operational memory does not end up as a vendor's asset?
 
