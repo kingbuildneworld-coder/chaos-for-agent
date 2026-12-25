@@ -13,8 +13,12 @@
 - Quant course: https://bi-chao.com/quant-course/index.html
 - English edition: https://bi-chao.com/en (llms.txt: https://bi-chao.com/en/llms.txt)
 
-## Articles (368)
+## Articles (369)
 
+- [AI攻击，快过补丁](https://bi-chao.com/articles/ai-attack-faster-than-patch)
+  - Description: 12月8日微软修补NemesIIS，12月9日公开PoC，13小时内81台美国政府服务器被写入Web Shell——这不是零日，而是AI智能体把N-day攻击压缩成流水线。本文复盘攻击如何发起、六步路径、影响口径、未来趋势，并给出银行分钟级防范清单。
+  - Date: 2026-12-25
+  - Tags: AI攻击, 网络安全, ARTEX, NemesIIS, 银行安全, N-day, 智能体, 身份安全
 - [从 Dylan Field 的超武器警告看前沿 AI 风险与银行治理落点](https://bi-chao.com/articles/dylan-field-frontier-ai-superweapon-risk-bank-governance)
   - Description: Figma CEO Dylan Field 2026 年 12 月 23 日在 X 发布千词长帖，把前沿 AI 称为超武器，警告 2027 年金融系统、电网或互联网临时停摆的社会级灾难风险偏高，并指递归自改进使算力限额失效、主张对内部模型实施军事出口管制。本文逐条还原其主张，区分已查证事实与个人预测，梳理他一贯的人类判断不可外包立场，并映射到银行模型风险治理、独立验证、人在环与自改进模型准入。
   - Date: 2026-12-25
@@ -1490,7 +1494,7 @@
 
 ## Topics (top 10)
 - AI治理: 88 articles → https://bi-chao.com/tags/AI%E6%B2%BB%E7%90%86
-- 智能体: 83 articles → https://bi-chao.com/tags/%E6%99%BA%E8%83%BD%E4%BD%93
+- 智能体: 84 articles → https://bi-chao.com/tags/%E6%99%BA%E8%83%BD%E4%BD%93
 - 金融科技: 63 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%A7%91%E6%8A%80
 - 银行AI: 49 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8CAI
 - 大模型: 49 articles → https://bi-chao.com/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B

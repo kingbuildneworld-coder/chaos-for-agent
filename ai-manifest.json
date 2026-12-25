@@ -8,7 +8,7 @@
   },
   "content": {
     "format": "Markdown with YAML front matter",
-    "total_articles": 368,
+    "total_articles": 369,
     "update_frequency": "weekly",
     "primary_language": "zh-CN",
     "topics": [
@@ -51,6 +51,22 @@
     "robots_txt": "https://bi-chao.com/robots.txt"
   },
   "articles": [
+    {
+      "slug": "ai-attack-faster-than-patch",
+      "title": "AI攻击，快过补丁",
+      "date": "2026-12-25",
+      "description": "12月8日微软修补NemesIIS，12月9日公开PoC，13小时内81台美国政府服务器被写入Web Shell——这不是零日，而是AI智能体把N-day攻击压缩成流水线。本文复盘攻击如何发起、六步路径、影响口径、未来趋势，并给出银行分钟级防范清单。",
+      "tags": [
+        "AI攻击",
+        "网络安全",
+        "ARTEX",
+        "NemesIIS",
+        "银行安全",
+        "N-day",
+        "智能体",
+        "身份安全"
+      ]
+    },
     {
       "slug": "dylan-field-frontier-ai-superweapon-risk-bank-governance",
       "title": "从 Dylan Field 的超武器警告看前沿 AI 风险与银行治理落点",
@@ -5922,5 +5938,5 @@
   "license": "CC BY-NC-ND 4.0",
   "last_updated": "2026-12-25",
   "version": "1.1",
-  "total_articles": 368
+  "total_articles": 369
 }
