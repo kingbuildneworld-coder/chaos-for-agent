@@ -135,6 +135,23 @@
     "schema_type": "Article"
   },
   {
+    "title": "小模型凭什么追上大模型",
+    "slug": "small-models-match-large-models-why",
+    "url": "/articles/small-models-match-large-models-why.md",
+    "description": "2026年末，Muse Glimmer 1.5、Qwen4-35B-A3B、Nemotron 3 Nano让30B级模型在部分任务上逼近甚至超过更大模型。本文把参数拆成总参、激活、训练token与测试时token四本账，分析MoE专家、过度训练、蒸馏、数据质量与混合注意力各自的作用，回答“大模型参数是否冗余、小模型是否靠更好的数据或架构取胜”，并给出银行选型建议。",
+    "date": "2026-12-24",
+    "tags": [
+      "小模型",
+      "MoE",
+      "蒸馏",
+      "权重空间",
+      "模型效率",
+      "银行AI",
+      "模型选型"
+    ],
+    "schema_type": "Article"
+  },
+  {
     "title": "权重当语料，先读懂再生成",
     "slug": "weight-as-corpus-interpretability-model-generation",
     "url": "/articles/weight-as-corpus-interpretability-model-generation.md",

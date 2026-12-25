@@ -13,7 +13,7 @@
 - Quant course: https://bi-chao.com/quant-course/index.html
 - English edition: https://bi-chao.com/en (llms.txt: https://bi-chao.com/en/llms.txt)
 
-## Articles (367)
+## Articles (368)
 
 - [从 Dylan Field 的超武器警告看前沿 AI 风险与银行治理落点](https://bi-chao.com/articles/dylan-field-frontier-ai-superweapon-risk-bank-governance)
   - Description: Figma CEO Dylan Field 2026 年 12 月 23 日在 X 发布千词长帖，把前沿 AI 称为超武器，警告 2027 年金融系统、电网或互联网临时停摆的社会级灾难风险偏高，并指递归自改进使算力限额失效、主张对内部模型实施军事出口管制。本文逐条还原其主张，区分已查证事实与个人预测，梳理他一贯的人类判断不可外包立场，并映射到银行模型风险治理、独立验证、人在环与自改进模型准入。
@@ -47,6 +47,10 @@
   - Description: 2026年12月17日，Anthropic在GitHub开源Rattle：一门类Rust、带依赖类型和契约证明的系统语言，配套AnTT证明助手与x86/Linux形式模型，目标是把验证贯通到机器码。本文梳理其特点、AI在其中的作用、局限，以及它在支付清算、密码库、报文解析和第三方代码验收等金融场景的潜在用途。
   - Date: 2026-12-24
   - Tags: Rattle, 形式化验证, Anthropic, AI编程, 银行科技风险, 支付清算, 代码审计
+- [小模型凭什么追上大模型](https://bi-chao.com/articles/small-models-match-large-models-why)
+  - Description: 2026年末，Muse Glimmer 1.5、Qwen4-35B-A3B、Nemotron 3 Nano让30B级模型在部分任务上逼近甚至超过更大模型。本文把参数拆成总参、激活、训练token与测试时token四本账，分析MoE专家、过度训练、蒸馏、数据质量与混合注意力各自的作用，回答“大模型参数是否冗余、小模型是否靠更好的数据或架构取胜”，并给出银行选型建议。
+  - Date: 2026-12-24
+  - Tags: 小模型, MoE, 蒸馏, 权重空间, 模型效率, 银行AI, 模型选型
 - [权重当语料，先读懂再生成](https://bi-chao.com/articles/weight-as-corpus-interpretability-model-generation)
   - Description: Goodfire的《Neural Networks Are Already Clean》主张神经元比想象中更可解释，而Theta、A Night at the LLM Zoo等进展则把开源模型权重直接当作预训练语料。本文把两条线放在一起，讨论权重数据应如何按神经元、回路、架构与训练条件来表征，才能既符合解释性规律，又提高“用权重生成模型”的质效。
   - Date: 2026-12-24
@@ -1488,8 +1492,8 @@
 - AI治理: 88 articles → https://bi-chao.com/tags/AI%E6%B2%BB%E7%90%86
 - 智能体: 83 articles → https://bi-chao.com/tags/%E6%99%BA%E8%83%BD%E4%BD%93
 - 金融科技: 63 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%A7%91%E6%8A%80
+- 银行AI: 49 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8CAI
 - 大模型: 49 articles → https://bi-chao.com/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B
-- 银行AI: 48 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8CAI
 - 风险管理: 41 articles → https://bi-chao.com/tags/%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
 - 银行风控: 39 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8C%E9%A3%8E%E6%8E%A7
 - 模型风险管理: 33 articles → https://bi-chao.com/tags/%E6%A8%A1%E5%9E%8B%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
