@@ -8,7 +8,7 @@
   },
   "content": {
     "format": "Markdown with YAML front matter",
-    "total_articles": 366,
+    "total_articles": 367,
     "update_frequency": "weekly",
     "primary_language": "zh-CN",
     "topics": [
@@ -168,6 +168,21 @@
         "银行科技风险",
         "支付清算",
         "代码审计"
+      ]
+    },
+    {
+      "slug": "weight-as-corpus-interpretability-model-generation",
+      "title": "权重当语料，先读懂再生成",
+      "date": "2026-12-24",
+      "description": "Goodfire的《Neural Networks Are Already Clean》主张神经元比想象中更可解释，而Theta、A Night at the LLM Zoo等进展则把开源模型权重直接当作预训练语料。本文把两条线放在一起，讨论权重数据应如何按神经元、回路、架构与训练条件来表征，才能既符合解释性规律，又提高“用权重生成模型”的质效。",
+      "tags": [
+        "权重空间",
+        "模型生成",
+        "可解释性",
+        "Theta",
+        "神经网络",
+        "预训练",
+        "模型风险"
       ]
     },
     {
@@ -5892,5 +5907,5 @@
   "license": "CC BY-NC-ND 4.0",
   "last_updated": "2026-12-25",
   "version": "1.1",
-  "total_articles": 366
+  "total_articles": 367
 }

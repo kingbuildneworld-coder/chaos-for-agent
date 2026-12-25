@@ -13,7 +13,7 @@
 - Quant course: https://bi-chao.com/quant-course/index.html
 - English edition: https://bi-chao.com/en (llms.txt: https://bi-chao.com/en/llms.txt)
 
-## Articles (366)
+## Articles (367)
 
 - [从 Dylan Field 的超武器警告看前沿 AI 风险与银行治理落点](https://bi-chao.com/articles/dylan-field-frontier-ai-superweapon-risk-bank-governance)
   - Description: Figma CEO Dylan Field 2026 年 12 月 23 日在 X 发布千词长帖，把前沿 AI 称为超武器，警告 2027 年金融系统、电网或互联网临时停摆的社会级灾难风险偏高，并指递归自改进使算力限额失效、主张对内部模型实施军事出口管制。本文逐条还原其主张，区分已查证事实与个人预测，梳理他一贯的人类判断不可外包立场，并映射到银行模型风险治理、独立验证、人在环与自改进模型准入。
@@ -47,6 +47,10 @@
   - Description: 2026年12月17日，Anthropic在GitHub开源Rattle：一门类Rust、带依赖类型和契约证明的系统语言，配套AnTT证明助手与x86/Linux形式模型，目标是把验证贯通到机器码。本文梳理其特点、AI在其中的作用、局限，以及它在支付清算、密码库、报文解析和第三方代码验收等金融场景的潜在用途。
   - Date: 2026-12-24
   - Tags: Rattle, 形式化验证, Anthropic, AI编程, 银行科技风险, 支付清算, 代码审计
+- [权重当语料，先读懂再生成](https://bi-chao.com/articles/weight-as-corpus-interpretability-model-generation)
+  - Description: Goodfire的《Neural Networks Are Already Clean》主张神经元比想象中更可解释，而Theta、A Night at the LLM Zoo等进展则把开源模型权重直接当作预训练语料。本文把两条线放在一起，讨论权重数据应如何按神经元、回路、架构与训练条件来表征，才能既符合解释性规律，又提高“用权重生成模型”的质效。
+  - Date: 2026-12-24
+  - Tags: 权重空间, 模型生成, 可解释性, Theta, 神经网络, 预训练, 模型风险
 - [错一位的记忆：Falcon 快速权重注意力如何把循环状态重写为「下一潜变量」在线学习](https://bi-chao.com/articles/falcon-fast-weight-attention-next-latent-alignment-continual-learning)
   - Description: 深度解读 arXiv:2608.27763《Fast Weight Attention for Continual Learning》：先写后读语义下快速记忆的训练对应是 φ(k_{t−1})→v_t，由此推出 NLMS 归一化的 Falcon 六种更新规则；逐表核对 130M 语言建模与加法外推结果，并分析其意义与局限。
   - Date: 2026-12-23

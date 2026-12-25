@@ -124,6 +124,20 @@
     <category term="代码审计"/>
   </entry>
   <entry>
+    <id>https://bi-chao.com/articles/weight-as-corpus-interpretability-model-generation</id>
+    <title>权重当语料，先读懂再生成</title>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/weight-as-corpus-interpretability-model-generation" rel="alternate" type="text/html"/>
+    <summary>Goodfire的《Neural Networks Are Already Clean》主张神经元比想象中更可解释，而Theta、A Night at the LLM Zoo等进展则把开源模型权重直接当作预训练语料。本文把两条线放在一起，讨论权重数据应如何按神经元、回路、架构与训练条件来表征，才能既符合解释性规律，又提高“用权重生成模型”的质效。</summary>
+    <category term="权重空间"/>
+    <category term="模型生成"/>
+    <category term="可解释性"/>
+    <category term="Theta"/>
+    <category term="神经网络"/>
+    <category term="预训练"/>
+    <category term="模型风险"/>
+  </entry>
+  <entry>
     <id>https://bi-chao.com/articles/falcon-fast-weight-attention-next-latent-alignment-continual-learning</id>
     <title>错一位的记忆：Falcon 快速权重注意力如何把循环状态重写为「下一潜变量」在线学习</title>
     <updated>2026-12-23T00:00:00Z</updated>
