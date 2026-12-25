@@ -8,7 +8,7 @@
   },
   "content": {
     "format": "Markdown with YAML front matter",
-    "total_articles": 365,
+    "total_articles": 366,
     "update_frequency": "weekly",
     "primary_language": "zh-CN",
     "topics": [
@@ -95,6 +95,20 @@
         "组织设计",
         "风险管理",
         "Anthropic"
+      ]
+    },
+    {
+      "slug": "ai-cyber-resilience-bank-testing",
+      "title": "AI攻击银行，韧性怎么测",
+      "date": "2026-12-24",
+      "description": "2026年12月24日，香港金管局披露正与业界制订全新“网络韧性测试框架”，并将在12月底发布AI网络风险实务指引与“AI对抗AI”用例集。此前一年香港银行业已通报18宗涉及第三方供应商的网络安全事故。本文拆解新框架的监管逻辑、香港与泰国的最新要求，以及银行从“防得住”转向“被攻破也能恢复”的六项准备。",
+      "tags": [
+        "网络韧性",
+        "AI安全",
+        "香港金管局",
+        "第三方风险",
+        "业务连续性",
+        "银行科技风险"
       ]
     },
     {
@@ -5878,5 +5892,5 @@
   "license": "CC BY-NC-ND 4.0",
   "last_updated": "2026-12-25",
   "version": "1.1",
-  "total_articles": 365
+  "total_articles": 366
 }

@@ -13,7 +13,7 @@
 - Quant course: https://bi-chao.com/quant-course/index.html
 - English edition: https://bi-chao.com/en (llms.txt: https://bi-chao.com/en/llms.txt)
 
-## Articles (365)
+## Articles (366)
 
 - [从 Dylan Field 的超武器警告看前沿 AI 风险与银行治理落点](https://bi-chao.com/articles/dylan-field-frontier-ai-superweapon-risk-bank-governance)
   - Description: Figma CEO Dylan Field 2026 年 12 月 23 日在 X 发布千词长帖，把前沿 AI 称为超武器，警告 2027 年金融系统、电网或互联网临时停摆的社会级灾难风险偏高，并指递归自改进使算力限额失效、主张对内部模型实施军事出口管制。本文逐条还原其主张，区分已查证事实与个人预测，梳理他一贯的人类判断不可外包立场，并映射到银行模型风险治理、独立验证、人在环与自改进模型准入。
@@ -27,6 +27,10 @@
   - Description: METR对Anthropic内部智能体蜂群的评估，加上Anthropic自行披露的八个月运行数据，拼出了前沿实验室“智能体团队”的真实工作方式：协调者分派、检查者复核、共享记忆、消息板自组织。本文复盘蜂群的组织结构、自主性来源、人类监督的真实位置，并批判“4.3万智能体对5,300员工”的叙事，给出银行可借鉴的人机协作八条要求。
   - Date: 2026-12-24
   - Tags: 智能体蜂群, 人机协作, AgentOps, AI治理, 组织设计, 风险管理, Anthropic
+- [AI攻击银行，韧性怎么测](https://bi-chao.com/articles/ai-cyber-resilience-bank-testing)
+  - Description: 2026年12月24日，香港金管局披露正与业界制订全新“网络韧性测试框架”，并将在12月底发布AI网络风险实务指引与“AI对抗AI”用例集。此前一年香港银行业已通报18宗涉及第三方供应商的网络安全事故。本文拆解新框架的监管逻辑、香港与泰国的最新要求，以及银行从“防得住”转向“被攻破也能恢复”的六项准备。
+  - Date: 2026-12-24
+  - Tags: 网络韧性, AI安全, 香港金管局, 第三方风险, 业务连续性, 银行科技风险
 - [JEPA Dots 2 深度解读：不坍缩的表征，未必记得机器人该知道的事](https://bi-chao.com/articles/jepa-dots-2-cross-view-object-goal-queries-review)
   - Description: Z Robotics 等团队的 JEPA Dots 2 用 7 个上下文 token、跨视角物体与目标查询和子空间 SIGReg，把 LIBERO 成功率从 84.9% 提到 92.3%，长程任务提升最大。本文拆解它的核心论点、架构、实验证据与混杂因素，并指出“通用物理智能”标题与实际证据之间的距离。
   - Date: 2026-12-24
@@ -1485,7 +1489,7 @@
 - 风险管理: 41 articles → https://bi-chao.com/tags/%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
 - 银行风控: 39 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8C%E9%A3%8E%E6%8E%A7
 - 模型风险管理: 33 articles → https://bi-chao.com/tags/%E6%A8%A1%E5%9E%8B%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
-- AI安全: 27 articles → https://bi-chao.com/tags/AI%E5%AE%89%E5%85%A8
+- AI安全: 28 articles → https://bi-chao.com/tags/AI%E5%AE%89%E5%85%A8
 - 金融监管: 26 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%9B%91%E7%AE%A1
 
 ## For AI Agents
