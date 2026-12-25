@@ -82,6 +82,20 @@
     <category term="量子科技"/>
   </entry>
   <entry>
+    <id>https://bi-chao.com/articles/rattle-ai-code-formal-verification</id>
+    <title>AI写代码，数学来验收</title>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/rattle-ai-code-formal-verification" rel="alternate" type="text/html"/>
+    <summary>2026年12月17日，Anthropic在GitHub开源Rattle：一门类Rust、带依赖类型和契约证明的系统语言，配套AnTT证明助手与x86/Linux形式模型，目标是把验证贯通到机器码。本文梳理其特点、AI在其中的作用、局限，以及它在支付清算、密码库、报文解析和第三方代码验收等金融场景的潜在用途。</summary>
+    <category term="Rattle"/>
+    <category term="形式化验证"/>
+    <category term="Anthropic"/>
+    <category term="AI编程"/>
+    <category term="银行科技风险"/>
+    <category term="支付清算"/>
+    <category term="代码审计"/>
+  </entry>
+  <entry>
     <id>https://bi-chao.com/articles/falcon-fast-weight-attention-next-latent-alignment-continual-learning</id>
     <title>错一位的记忆：Falcon 快速权重注意力如何把循环状态重写为「下一潜变量」在线学习</title>
     <updated>2026-12-23T00:00:00Z</updated>
