@@ -3,7 +3,7 @@
   <id>https://bi-chao.com/</id>
   <title>chaos-for-agent — Chao Pih 的知识库</title>
   <subtitle>Agent-First 内容写作、AI大模型、银行业数字化转型深度文章</subtitle>
-  <updated>2026-12-24T00:00:00Z</updated>
+  <updated>2026-12-25T00:00:00Z</updated>
   <link href="https://bi-chao.com/" rel="alternate" type="text/html"/>
   <link href="https://bi-chao.com/feed.xml" rel="self" type="application/atom+xml"/>
   <author>
@@ -12,6 +12,21 @@
   <generator uri="https://bi-chao.com/">chaos-for-agent</generator>
   <rights>CC BY-NC-ND 4.0</rights>
 
+  <entry>
+    <id>https://bi-chao.com/articles/dylan-field-frontier-ai-superweapon-risk-bank-governance</id>
+    <title>从 Dylan Field 的超武器警告看前沿 AI 风险与银行治理落点</title>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/dylan-field-frontier-ai-superweapon-risk-bank-governance" rel="alternate" type="text/html"/>
+    <summary>Figma CEO Dylan Field 2026 年 12 月 23 日在 X 发布千词长帖，把前沿 AI 称为超武器，警告 2027 年金融系统、电网或互联网临时停摆的社会级灾难风险偏高，并指递归自改进使算力限额失效、主张对内部模型实施军事出口管制。本文逐条还原其主张，区分已查证事实与个人预测，梳理他一贯的人类判断不可外包立场，并映射到银行模型风险治理、独立验证、人在环与自改进模型准入。</summary>
+    <category term="AI安全"/>
+    <category term="前沿模型"/>
+    <category term="风险治理"/>
+    <category term="银行风控"/>
+    <category term="递归自改进"/>
+    <category term="出口管制"/>
+    <category term="模型风险"/>
+    <category term="Dylan Field"/>
+  </entry>
   <entry>
     <id>https://bi-chao.com/articles/agent-swarm-evaluation-methods-critique</id>
     <title>给蜂群做评估，方法过关吗</title>

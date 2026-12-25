@@ -8,7 +8,7 @@
   },
   "content": {
     "format": "Markdown with YAML front matter",
-    "total_articles": 364,
+    "total_articles": 365,
     "update_frequency": "weekly",
     "primary_language": "zh-CN",
     "topics": [
@@ -51,6 +51,22 @@
     "robots_txt": "https://bi-chao.com/robots.txt"
   },
   "articles": [
+    {
+      "slug": "dylan-field-frontier-ai-superweapon-risk-bank-governance",
+      "title": "从 Dylan Field 的超武器警告看前沿 AI 风险与银行治理落点",
+      "date": "2026-12-25",
+      "description": "Figma CEO Dylan Field 2026 年 12 月 23 日在 X 发布千词长帖，把前沿 AI 称为超武器，警告 2027 年金融系统、电网或互联网临时停摆的社会级灾难风险偏高，并指递归自改进使算力限额失效、主张对内部模型实施军事出口管制。本文逐条还原其主张，区分已查证事实与个人预测，梳理他一贯的人类判断不可外包立场，并映射到银行模型风险治理、独立验证、人在环与自改进模型准入。",
+      "tags": [
+        "AI安全",
+        "前沿模型",
+        "风险治理",
+        "银行风控",
+        "递归自改进",
+        "出口管制",
+        "模型风险",
+        "Dylan Field"
+      ]
+    },
     {
       "slug": "agent-swarm-evaluation-methods-critique",
       "title": "给蜂群做评估，方法过关吗",
@@ -5860,7 +5876,7 @@
     }
   ],
   "license": "CC BY-NC-ND 4.0",
-  "last_updated": "2026-12-24",
+  "last_updated": "2026-12-25",
   "version": "1.1",
-  "total_articles": 364
+  "total_articles": 365
 }

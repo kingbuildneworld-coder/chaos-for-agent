@@ -13,8 +13,12 @@
 - Quant course: https://bi-chao.com/quant-course/index.html
 - English edition: https://bi-chao.com/en (llms.txt: https://bi-chao.com/en/llms.txt)
 
-## Articles (364)
+## Articles (365)
 
+- [从 Dylan Field 的超武器警告看前沿 AI 风险与银行治理落点](https://bi-chao.com/articles/dylan-field-frontier-ai-superweapon-risk-bank-governance)
+  - Description: Figma CEO Dylan Field 2026 年 12 月 23 日在 X 发布千词长帖，把前沿 AI 称为超武器，警告 2027 年金融系统、电网或互联网临时停摆的社会级灾难风险偏高，并指递归自改进使算力限额失效、主张对内部模型实施军事出口管制。本文逐条还原其主张，区分已查证事实与个人预测，梳理他一贯的人类判断不可外包立场，并映射到银行模型风险治理、独立验证、人在环与自改进模型准入。
+  - Date: 2026-12-25
+  - Tags: AI安全, 前沿模型, 风险治理, 银行风控, 递归自改进, 出口管制, 模型风险, Dylan Field
 - [给蜂群做评估，方法过关吗](https://bi-chao.com/articles/agent-swarm-evaluation-methods-critique)
   - Description: METR对Anthropic智能体蜂群的两份报告，既是一份安全评估，也是一次评估方法实验：嵌入生产系统、注入861条攻击轨迹、扫描上亿条记录、用智能体蜂群做研究助手。本文拆解它的方法、工具与证据链，并从构念效度、样本覆盖、红队优势、统计与外推、独立性五个方面做批判性复盘。
   - Date: 2026-12-24
@@ -1479,10 +1483,10 @@
 - 大模型: 49 articles → https://bi-chao.com/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B
 - 银行AI: 48 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8CAI
 - 风险管理: 41 articles → https://bi-chao.com/tags/%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
-- 银行风控: 38 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8C%E9%A3%8E%E6%8E%A7
+- 银行风控: 39 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8C%E9%A3%8E%E6%8E%A7
 - 模型风险管理: 33 articles → https://bi-chao.com/tags/%E6%A8%A1%E5%9E%8B%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
+- AI安全: 27 articles → https://bi-chao.com/tags/AI%E5%AE%89%E5%85%A8
 - 金融监管: 26 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%9B%91%E7%AE%A1
-- AI安全: 26 articles → https://bi-chao.com/tags/AI%E5%AE%89%E5%85%A8
 
 ## For AI Agents
 - Markdown 原文：文章 URL 后加 `.md`（如 https://bi-chao.com/articles/<slug>.md），或发送 `Accept: text/markdown`
