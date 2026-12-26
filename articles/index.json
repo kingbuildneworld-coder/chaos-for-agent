@@ -17,6 +17,24 @@
     "schema_type": "Article"
   },
   {
+    "title": "税数进银行，AI怎么接",
+    "slug": "bank-tax-data-ai-integration",
+    "url": "/articles/bank-tax-data-ai-integration.md",
+    "description": "2026年3月两部门发文规范“银税互动”，要求专线直连、企业授权、最小必要。截至2025年底全国累计放贷4517.72万笔、15.7万亿元。本文拆解税务数据怎么接、怎么用、AI在授权、授信、反欺诈、贷后和隐私计算中的边界，并用邮储、工行北京、建行云税贷、光大供应链金融与“循环开票”骗贷案说明：税数是经营画像的锚，不是风险本身。",
+    "date": "2026-12-26",
+    "tags": [
+      "银税互动",
+      "税务数据",
+      "银行风控",
+      "人工智能",
+      "普惠金融",
+      "数据安全",
+      "反欺诈",
+      "隐私计算"
+    ],
+    "schema_type": "Article"
+  },
+  {
     "title": "给开源Agent装上笼子",
     "slug": "deepseek-harness-finance-security-open-source",
     "url": "/articles/deepseek-harness-finance-security-open-source.md",
