@@ -8,7 +8,7 @@
   },
   "content": {
     "format": "Markdown with YAML front matter",
-    "total_articles": 370,
+    "total_articles": 371,
     "update_frequency": "weekly",
     "primary_language": "zh-CN",
     "topics": [
@@ -64,6 +64,22 @@
         "智能体",
         "金融监管",
         "风险管理"
+      ]
+    },
+    {
+      "slug": "deepseek-harness-finance-security-open-source",
+      "title": "给开源Agent装上笼子",
+      "date": "2026-12-26",
+      "description": "DeepSeek Harness 是 DeepSeek 2026年8月13日以 MIT 协议开源的智能体运行时，不是模型，而是把模型接到文件、终端、插件和业务系统上的“缰绳”。本文面向金融业，拆解其插件化架构、沙箱与审批边界、会话日志，引用腾讯 A.I.G 对 14,560 次间接提示注入的实测，给出银行开源引入、代码托管、插件治理到五道门参考架构与 90 天落地清单，强调开源不等于可托付。",
+      "tags": [
+        "DeepSeek Harness",
+        "智能体",
+        "开源治理",
+        "金融安全",
+        "提示注入",
+        "沙箱",
+        "银行AI",
+        "AI治理"
       ]
     },
     {
@@ -5953,5 +5969,5 @@
   "license": "CC BY-NC-ND 4.0",
   "last_updated": "2026-12-26",
   "version": "1.1",
-  "total_articles": 370
+  "total_articles": 371
 }
