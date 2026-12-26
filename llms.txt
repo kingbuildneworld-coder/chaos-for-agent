@@ -13,7 +13,7 @@
 - Quant course: https://bi-chao.com/quant-course/index.html
 - English edition: https://bi-chao.com/en (llms.txt: https://bi-chao.com/en/llms.txt)
 
-## Articles (374)
+## Articles (375)
 
 - [AI入董事会，先管什么](https://bi-chao.com/articles/bank-board-ai-governance-agenda)
   - Description: 12月18日工行、12月24日浦发董事会相继通过AI议案，2026下半年近十家银行把AI战略、管理办法和算力预算送进董事会。本文梳理这轮治理上移的监管逻辑，拆出董事会该管的五张表、治理架构、仪表盘与十个问题，并对照泰国、印度、英国、韩国监管，给出银行90天落地清单。
@@ -35,6 +35,10 @@
   - Description: 银行老生产系统是主机 COBOL/CICS/DB2、开放平台 Java/Oracle 与分布式新核心并存的“三层世界”；改造中最容易出事的不是语法，而是抽取入库时的编码、COMP-3、精度、空值、增量水位和存储过程语义。本文拆解老系统架构与八类典型错误，给出 AI 用于理解、映射、检测、测试和运维的边界，以及六层抽数管道、对账规则和 12 个月路线图。
   - Date: 2026-12-26
   - Tags: 银行老系统, 数据抽取, ETL, COBOL, 数据质量, AI治理, 核心系统, 智能体
+- [预付卡新规，银行先管商户](https://bi-chao.com/articles/prepaid-card-rules-bank-merchant-risk)
+  - Description: 12月25日，央行发布《储值账户运营Ⅱ类（预付卡发行与受理）业务管理办法》，2027年6月1日起施行：记名卡限额5000元、不记名卡1000元，不得提现、不得流向银行账户，商户必须现场核实，备付金全额存管。银行不是旁观者：它是备付金银行、付款账户行、商户结算行，也可能做代销。本文拆新规、旧案、AI商户图谱与90天整改清单。
+  - Date: 2026-12-26
+  - Tags: 预付卡, 储值账户运营Ⅱ类, 银行支付, 反洗钱, 商户风险管理, 备付金, AI风控, 金融监管
 - [AI攻击，快过补丁](https://bi-chao.com/articles/ai-attack-faster-than-patch)
   - Description: 12月8日微软修补NemesIIS，12月9日公开PoC，13小时内81台美国政府服务器被写入Web Shell——这不是零日，而是AI智能体把N-day攻击压缩成流水线。本文复盘攻击如何发起、六步路径、影响口径、未来趋势，并给出银行分钟级防范清单。
   - Date: 2026-12-25
@@ -1521,8 +1525,8 @@
 - 风险管理: 42 articles → https://bi-chao.com/tags/%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
 - 银行风控: 41 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8C%E9%A3%8E%E6%8E%A7
 - 模型风险管理: 33 articles → https://bi-chao.com/tags/%E6%A8%A1%E5%9E%8B%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
+- 金融监管: 28 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%9B%91%E7%AE%A1
 - AI安全: 28 articles → https://bi-chao.com/tags/AI%E5%AE%89%E5%85%A8
-- 金融监管: 27 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%9B%91%E7%AE%A1
 
 ## For AI Agents
 - Markdown 原文：文章 URL 后加 `.md`（如 https://bi-chao.com/articles/<slug>.md），或发送 `Accept: text/markdown`

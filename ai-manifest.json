@@ -8,7 +8,7 @@
   },
   "content": {
     "format": "Markdown with YAML front matter",
-    "total_articles": 374,
+    "total_articles": 375,
     "update_frequency": "weekly",
     "primary_language": "zh-CN",
     "topics": [
@@ -128,6 +128,22 @@
         "AI治理",
         "核心系统",
         "智能体"
+      ]
+    },
+    {
+      "slug": "prepaid-card-rules-bank-merchant-risk",
+      "title": "预付卡新规，银行先管商户",
+      "date": "2026-12-26",
+      "description": "12月25日，央行发布《储值账户运营Ⅱ类（预付卡发行与受理）业务管理办法》，2027年6月1日起施行：记名卡限额5000元、不记名卡1000元，不得提现、不得流向银行账户，商户必须现场核实，备付金全额存管。银行不是旁观者：它是备付金银行、付款账户行、商户结算行，也可能做代销。本文拆新规、旧案、AI商户图谱与90天整改清单。",
+      "tags": [
+        "预付卡",
+        "储值账户运营Ⅱ类",
+        "银行支付",
+        "反洗钱",
+        "商户风险管理",
+        "备付金",
+        "AI风控",
+        "金融监管"
       ]
     },
     {
@@ -6017,5 +6033,5 @@
   "license": "CC BY-NC-ND 4.0",
   "last_updated": "2026-12-26",
   "version": "1.1",
-  "total_articles": 374
+  "total_articles": 375
 }
