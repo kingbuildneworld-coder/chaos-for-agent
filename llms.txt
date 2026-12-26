@@ -13,8 +13,12 @@
 - Quant course: https://bi-chao.com/quant-course/index.html
 - English edition: https://bi-chao.com/en (llms.txt: https://bi-chao.com/en/llms.txt)
 
-## Articles (369)
+## Articles (370)
 
+- [AI入董事会，先管什么](https://bi-chao.com/articles/bank-board-ai-governance-agenda)
+  - Description: 12月18日工行、12月24日浦发董事会相继通过AI议案，2026下半年近十家银行把AI战略、管理办法和算力预算送进董事会。本文梳理这轮治理上移的监管逻辑，拆出董事会该管的五张表、治理架构、仪表盘与十个问题，并对照泰国、印度、英国、韩国监管，给出银行90天落地清单。
+  - Date: 2026-12-26
+  - Tags: AI治理, 董事会, 银行AI, 模型风险, 智能体, 金融监管, 风险管理
 - [AI攻击，快过补丁](https://bi-chao.com/articles/ai-attack-faster-than-patch)
   - Description: 12月8日微软修补NemesIIS，12月9日公开PoC，13小时内81台美国政府服务器被写入Web Shell——这不是零日，而是AI智能体把N-day攻击压缩成流水线。本文复盘攻击如何发起、六步路径、影响口径、未来趋势，并给出银行分钟级防范清单。
   - Date: 2026-12-25
@@ -1493,16 +1497,16 @@
   - Tags: 数字人民币, 智能经济, 数字货币, 智能合约, 跨境支付, mBridge, CIPS, 金融基础设施, 货币数字化, 普惠金融
 
 ## Topics (top 10)
-- AI治理: 88 articles → https://bi-chao.com/tags/AI%E6%B2%BB%E7%90%86
-- 智能体: 84 articles → https://bi-chao.com/tags/%E6%99%BA%E8%83%BD%E4%BD%93
+- AI治理: 89 articles → https://bi-chao.com/tags/AI%E6%B2%BB%E7%90%86
+- 智能体: 85 articles → https://bi-chao.com/tags/%E6%99%BA%E8%83%BD%E4%BD%93
 - 金融科技: 63 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%A7%91%E6%8A%80
-- 银行AI: 49 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8CAI
+- 银行AI: 50 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8CAI
 - 大模型: 49 articles → https://bi-chao.com/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B
-- 风险管理: 41 articles → https://bi-chao.com/tags/%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
+- 风险管理: 42 articles → https://bi-chao.com/tags/%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
 - 银行风控: 39 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8C%E9%A3%8E%E6%8E%A7
 - 模型风险管理: 33 articles → https://bi-chao.com/tags/%E6%A8%A1%E5%9E%8B%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
 - AI安全: 28 articles → https://bi-chao.com/tags/AI%E5%AE%89%E5%85%A8
-- 金融监管: 26 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%9B%91%E7%AE%A1
+- 金融监管: 27 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%9B%91%E7%AE%A1
 
 ## For AI Agents
 - Markdown 原文：文章 URL 后加 `.md`（如 https://bi-chao.com/articles/<slug>.md），或发送 `Accept: text/markdown`

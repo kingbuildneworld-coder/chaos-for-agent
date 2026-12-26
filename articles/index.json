@@ -1,5 +1,22 @@
 [
   {
+    "title": "AI入董事会，先管什么",
+    "slug": "bank-board-ai-governance-agenda",
+    "url": "/articles/bank-board-ai-governance-agenda.md",
+    "description": "12月18日工行、12月24日浦发董事会相继通过AI议案，2026下半年近十家银行把AI战略、管理办法和算力预算送进董事会。本文梳理这轮治理上移的监管逻辑，拆出董事会该管的五张表、治理架构、仪表盘与十个问题，并对照泰国、印度、英国、韩国监管，给出银行90天落地清单。",
+    "date": "2026-12-26",
+    "tags": [
+      "AI治理",
+      "董事会",
+      "银行AI",
+      "模型风险",
+      "智能体",
+      "金融监管",
+      "风险管理"
+    ],
+    "schema_type": "Article"
+  },
+  {
     "title": "AI攻击，快过补丁",
     "slug": "ai-attack-faster-than-patch",
     "url": "/articles/ai-attack-faster-than-patch.md",
