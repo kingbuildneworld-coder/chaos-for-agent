@@ -13,7 +13,7 @@
 - Quant course: https://bi-chao.com/quant-course/index.html
 - English edition: https://bi-chao.com/en (llms.txt: https://bi-chao.com/en/llms.txt)
 
-## Articles (371)
+## Articles (372)
 
 - [AI入董事会，先管什么](https://bi-chao.com/articles/bank-board-ai-governance-agenda)
   - Description: 12月18日工行、12月24日浦发董事会相继通过AI议案，2026下半年近十家银行把AI战略、管理办法和算力预算送进董事会。本文梳理这轮治理上移的监管逻辑，拆出董事会该管的五张表、治理架构、仪表盘与十个问题，并对照泰国、印度、英国、韩国监管，给出银行90天落地清单。
@@ -23,6 +23,10 @@
   - Description: DeepSeek Harness 是 DeepSeek 2026年8月13日以 MIT 协议开源的智能体运行时，不是模型，而是把模型接到文件、终端、插件和业务系统上的“缰绳”。本文面向金融业，拆解其插件化架构、沙箱与审批边界、会话日志，引用腾讯 A.I.G 对 14,560 次间接提示注入的实测，给出银行开源引入、代码托管、插件治理到五道门参考架构与 90 天落地清单，强调开源不等于可托付。
   - Date: 2026-12-26
   - Tags: DeepSeek Harness, 智能体, 开源治理, 金融安全, 提示注入, 沙箱, 银行AI, AI治理
+- [老系统抽数，先修管道](https://bi-chao.com/articles/legacy-core-data-extraction-ai-pipeline)
+  - Description: 银行老生产系统是主机 COBOL/CICS/DB2、开放平台 Java/Oracle 与分布式新核心并存的“三层世界”；改造中最容易出事的不是语法，而是抽取入库时的编码、COMP-3、精度、空值、增量水位和存储过程语义。本文拆解老系统架构与八类典型错误，给出 AI 用于理解、映射、检测、测试和运维的边界，以及六层抽数管道、对账规则和 12 个月路线图。
+  - Date: 2026-12-26
+  - Tags: 银行老系统, 数据抽取, ETL, COBOL, 数据质量, AI治理, 核心系统, 智能体
 - [AI攻击，快过补丁](https://bi-chao.com/articles/ai-attack-faster-than-patch)
   - Description: 12月8日微软修补NemesIIS，12月9日公开PoC，13小时内81台美国政府服务器被写入Web Shell——这不是零日，而是AI智能体把N-day攻击压缩成流水线。本文复盘攻击如何发起、六步路径、影响口径、未来趋势，并给出银行分钟级防范清单。
   - Date: 2026-12-25
@@ -1501,8 +1505,8 @@
   - Tags: 数字人民币, 智能经济, 数字货币, 智能合约, 跨境支付, mBridge, CIPS, 金融基础设施, 货币数字化, 普惠金融
 
 ## Topics (top 10)
-- AI治理: 90 articles → https://bi-chao.com/tags/AI%E6%B2%BB%E7%90%86
-- 智能体: 86 articles → https://bi-chao.com/tags/%E6%99%BA%E8%83%BD%E4%BD%93
+- AI治理: 91 articles → https://bi-chao.com/tags/AI%E6%B2%BB%E7%90%86
+- 智能体: 87 articles → https://bi-chao.com/tags/%E6%99%BA%E8%83%BD%E4%BD%93
 - 金融科技: 63 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%A7%91%E6%8A%80
 - 银行AI: 51 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8CAI
 - 大模型: 49 articles → https://bi-chao.com/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B

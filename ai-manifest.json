@@ -8,7 +8,7 @@
   },
   "content": {
     "format": "Markdown with YAML front matter",
-    "total_articles": 371,
+    "total_articles": 372,
     "update_frequency": "weekly",
     "primary_language": "zh-CN",
     "topics": [
@@ -80,6 +80,22 @@
         "沙箱",
         "银行AI",
         "AI治理"
+      ]
+    },
+    {
+      "slug": "legacy-core-data-extraction-ai-pipeline",
+      "title": "老系统抽数，先修管道",
+      "date": "2026-12-26",
+      "description": "银行老生产系统是主机 COBOL/CICS/DB2、开放平台 Java/Oracle 与分布式新核心并存的“三层世界”；改造中最容易出事的不是语法，而是抽取入库时的编码、COMP-3、精度、空值、增量水位和存储过程语义。本文拆解老系统架构与八类典型错误，给出 AI 用于理解、映射、检测、测试和运维的边界，以及六层抽数管道、对账规则和 12 个月路线图。",
+      "tags": [
+        "银行老系统",
+        "数据抽取",
+        "ETL",
+        "COBOL",
+        "数据质量",
+        "AI治理",
+        "核心系统",
+        "智能体"
       ]
     },
     {
@@ -5969,5 +5985,5 @@
   "license": "CC BY-NC-ND 4.0",
   "last_updated": "2026-12-26",
   "version": "1.1",
-  "total_articles": 371
+  "total_articles": 372
 }
