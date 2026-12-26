@@ -1,5 +1,23 @@
 [
   {
+    "title": "银行AI，风险与防线",
+    "slug": "bank-ai-risk-map-and-defense",
+    "url": "/articles/bank-ai-risk-map-and-defense.md",
+    "description": "2026年银行业AI从试点走向生产：工行披露500多个应用、交行部署2500多个智能体，监管8号文把高风险应用纳入风险委审批。本文拆三个错配、八类风险，补AI网络攻击与AI攻击密码的远期风险，给出一个中枢、三道防线、五类硬控制和90天清单。",
+    "date": "2026-12-27",
+    "tags": [
+      "银行AI",
+      "人工智能风险",
+      "模型风险",
+      "智能体安全",
+      "数据安全",
+      "AI治理",
+      "网络攻击",
+      "后量子密码"
+    ],
+    "schema_type": "Article"
+  },
+  {
     "title": "AI入董事会，先管什么",
     "slug": "bank-board-ai-governance-agenda",
     "url": "/articles/bank-board-ai-governance-agenda.md",
