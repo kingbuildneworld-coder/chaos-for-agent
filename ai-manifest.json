@@ -8,7 +8,7 @@
   },
   "content": {
     "format": "Markdown with YAML front matter",
-    "total_articles": 373,
+    "total_articles": 374,
     "update_frequency": "weekly",
     "primary_language": "zh-CN",
     "topics": [
@@ -96,6 +96,22 @@
         "沙箱",
         "银行AI",
         "AI治理"
+      ]
+    },
+    {
+      "slug": "deepseek-image-search-api-vs-google-embedding",
+      "title": "图搜API不是嵌入模型",
+      "date": "2026-12-26",
+      "description": "12月25日，DeepSeek给Search API加上图片搜索：以文搜图、以图搜图、区域框选，5元/千次成功请求，返回网页图片和文字。它和谷歌Gemini Embedding 2、EmbeddingGemma 2都能做图搜，但前者是带索引与排序的检索服务，后者是把图文视音频压成向量的表征模型。本文拆接口、能力边界、评测与银行落地。",
+      "tags": [
+        "DeepSeek",
+        "图片搜索API",
+        "多模态嵌入",
+        "Gemini Embedding 2",
+        "EmbeddingGemma 2",
+        "Agent",
+        "银行风控",
+        "RAG"
       ]
     },
     {
@@ -6001,5 +6017,5 @@
   "license": "CC BY-NC-ND 4.0",
   "last_updated": "2026-12-26",
   "version": "1.1",
-  "total_articles": 373
+  "total_articles": 374
 }

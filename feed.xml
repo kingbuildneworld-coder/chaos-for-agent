@@ -57,6 +57,21 @@
     <category term="AI治理"/>
   </entry>
   <entry>
+    <id>https://bi-chao.com/articles/deepseek-image-search-api-vs-google-embedding</id>
+    <title>图搜API不是嵌入模型</title>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/deepseek-image-search-api-vs-google-embedding" rel="alternate" type="text/html"/>
+    <summary>12月25日，DeepSeek给Search API加上图片搜索：以文搜图、以图搜图、区域框选，5元/千次成功请求，返回网页图片和文字。它和谷歌Gemini Embedding 2、EmbeddingGemma 2都能做图搜，但前者是带索引与排序的检索服务，后者是把图文视音频压成向量的表征模型。本文拆接口、能力边界、评测与银行落地。</summary>
+    <category term="DeepSeek"/>
+    <category term="图片搜索API"/>
+    <category term="多模态嵌入"/>
+    <category term="Gemini Embedding 2"/>
+    <category term="EmbeddingGemma 2"/>
+    <category term="Agent"/>
+    <category term="银行风控"/>
+    <category term="RAG"/>
+  </entry>
+  <entry>
     <id>https://bi-chao.com/articles/legacy-core-data-extraction-ai-pipeline</id>
     <title>老系统抽数，先修管道</title>
     <updated>2026-12-26T00:00:00Z</updated>
