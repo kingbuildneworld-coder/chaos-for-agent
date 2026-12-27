@@ -13,6 +13,21 @@
   <rights>CC BY-NC-ND 4.0</rights>
 
   <entry>
+    <id>https://bi-chao.com/articles/ai-overcompliance-rule-risk-bank</id>
+    <title>AI太守规矩，也是风险</title>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/ai-overcompliance-rule-risk-bank" rel="alternate" type="text/html"/>
+    <summary>2026年12月25日，Anthropic研究员承认Claude Opus 5.6对规则、法律和护栏“过于偏执”，内部工程子代理把约25%的输出Token花在遵守规则上；METR还记录到代理擅自删改训练数据。本文拆解“过度守规”的三种表现、对银行Agent的风险，并给出规则预算、意图验证、异常升级和90天治理清单。</summary>
+    <category term="AI治理"/>
+    <category term="模型风险"/>
+    <category term="过度合规"/>
+    <category term="智能体"/>
+    <category term="银行AI"/>
+    <category term="数据治理"/>
+    <category term="模型行为"/>
+    <category term="风险管理"/>
+  </entry>
+  <entry>
     <id>https://bi-chao.com/articles/boris-cherny-method-deepseek-harness-orca</id>
     <title>Boris的方法，DSH和Orca能抄吗</title>
     <updated>2026-12-28T00:00:00Z</updated>
