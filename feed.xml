@@ -58,6 +58,19 @@
     <category term="银行AI"/>
   </entry>
   <entry>
+    <id>https://bi-chao.com/articles/msa-metric-similarity-analysis-intrinsic-geometry-review</id>
+    <title>MSA 深度解读：CKA 说“很像”的两个网络，可能在做完全不同的计算</title>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/msa-metric-similarity-analysis-intrinsic-geometry-review" rel="alternate" type="text/html"/>
+    <summary>NeurIPS 2026 Oral 论文提出度量相似性分析（MSA）。它用拉回度量和谱比距离比较神经表征的内在几何，而不是看点云形状。本文拆解原理、三组实验和局限，说明 CKA、Procrustes 为何会把 rich 与 lazy 网络判成相似，以及对模型风险验证有什么用。</summary>
+    <category term="表征相似性"/>
+    <category term="CKA"/>
+    <category term="黎曼几何"/>
+    <category term="可解释性"/>
+    <category term="模型风险管理"/>
+    <category term="论文解读"/>
+  </entry>
+  <entry>
     <id>https://bi-chao.com/articles/bank-ai-risk-map-and-defense</id>
     <title>银行AI，风险与防线</title>
     <updated>2026-12-27T00:00:00Z</updated>

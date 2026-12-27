@@ -8,7 +8,7 @@
   },
   "content": {
     "format": "Markdown with YAML front matter",
-    "total_articles": 381,
+    "total_articles": 382,
     "update_frequency": "weekly",
     "primary_language": "zh-CN",
     "topics": [
@@ -97,6 +97,20 @@
         "智能体编排",
         "开源治理",
         "银行AI"
+      ]
+    },
+    {
+      "slug": "msa-metric-similarity-analysis-intrinsic-geometry-review",
+      "title": "MSA 深度解读：CKA 说“很像”的两个网络，可能在做完全不同的计算",
+      "date": "2026-12-28",
+      "description": "NeurIPS 2026 Oral 论文提出度量相似性分析（MSA）。它用拉回度量和谱比距离比较神经表征的内在几何，而不是看点云形状。本文拆解原理、三组实验和局限，说明 CKA、Procrustes 为何会把 rich 与 lazy 网络判成相似，以及对模型风险验证有什么用。",
+      "tags": [
+        "表征相似性",
+        "CKA",
+        "黎曼几何",
+        "可解释性",
+        "模型风险管理",
+        "论文解读"
       ]
     },
     {
@@ -6129,5 +6143,5 @@
   "license": "CC BY-NC-ND 4.0",
   "last_updated": "2026-12-28",
   "version": "1.1",
-  "total_articles": 381
+  "total_articles": 382
 }
