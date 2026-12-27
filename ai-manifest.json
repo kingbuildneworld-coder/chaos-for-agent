@@ -8,7 +8,7 @@
   },
   "content": {
     "format": "Markdown with YAML front matter",
-    "total_articles": 378,
+    "total_articles": 379,
     "update_frequency": "weekly",
     "primary_language": "zh-CN",
     "topics": [
@@ -51,6 +51,22 @@
     "robots_txt": "https://bi-chao.com/robots.txt"
   },
   "articles": [
+    {
+      "slug": "boris-cherny-method-deepseek-harness-orca",
+      "title": "Boris的方法，DSH和Orca能抄吗",
+      "date": "2026-12-28",
+      "description": "Boris Cherny 的 12 条 Claude Code 工作流建议被广泛转发，但 DeepSeek Harness 是开源 Agent 运行时，Orca 是运行多个 Agent 的 ADE，两者都不是 Claude Code 的复制品。本文逐条对照 12 条方法，拆解哪些能直接搬、哪些要改造、哪些抄不了，并给出两者组合的落地路径和银行场景的安全边界。",
+      "tags": [
+        "Boris Cherny",
+        "Claude Code",
+        "DeepSeek Harness",
+        "Orca",
+        "AI编程",
+        "智能体编排",
+        "开源治理",
+        "银行AI"
+      ]
+    },
     {
       "slug": "bank-ai-risk-map-and-defense",
       "title": "银行AI，风险与防线",
@@ -6079,7 +6095,7 @@
     }
   ],
   "license": "CC BY-NC-ND 4.0",
-  "last_updated": "2026-12-27",
+  "last_updated": "2026-12-28",
   "version": "1.1",
-  "total_articles": 378
+  "total_articles": 379
 }
