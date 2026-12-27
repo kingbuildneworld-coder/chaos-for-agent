@@ -13,12 +13,16 @@
 - Quant course: https://bi-chao.com/quant-course/index.html
 - English edition: https://bi-chao.com/en (llms.txt: https://bi-chao.com/en/llms.txt)
 
-## Articles (377)
+## Articles (378)
 
 - [银行AI，风险与防线](https://bi-chao.com/articles/bank-ai-risk-map-and-defense)
   - Description: 2026年银行业AI从试点走向生产：工行披露500多个应用、交行部署2500多个智能体，监管8号文把高风险应用纳入风险委审批。本文拆三个错配、八类风险，补AI网络攻击与AI攻击密码的远期风险，给出一个中枢、三道防线、五类硬控制和90天清单。
   - Date: 2026-12-27
   - Tags: 银行AI, 人工智能风险, 模型风险, 智能体安全, 数据安全, AI治理, 网络攻击, 后量子密码
+- [银企直联，AI攻破信任链](https://bi-chao.com/articles/bank-enterprise-direct-link-ai-attack)
+  - Description: 2026年12月，媒体曝超50家第三方支付机构银企直联端口遭AI辅助攻击，个别企业账户被盗划数百万元，最近一波发生在12月24日夜间。本文区分已确认事实与未证实传闻，复盘企业ERP/OA—第四方接口—银行验签的攻击链，分析责任边界，并给出银行侧硬控制、企业侧加固和90天处置清单。
+  - Date: 2026-12-27
+  - Tags: 银企直联, AI网络攻击, 支付安全, 企业网银, 第三方支付, 第四方接口, 操作风险, 网络安全
 - [模型风险治理，AI怎么用](https://bi-chao.com/articles/model-risk-governance-ai-lifecycle)
   - Description: 银行模型风险治理正从传统模型扩展到通用模型、领域模型和智能体生态。中国监管从银保监会时期的互联网贷款、数字化转型要求，走到金融监管总局的AI全生命周期治理；美国SR 26-2收窄并排除生成式/智能体AI，英国PRA SS1/23以宽口径五原则覆盖AI模型，欧盟把信用评分AI列为高风险。本文对照监管路径，拆解AI在研发、上线、验证、更新、退出中的用法与边界，给出三个分离、四道闸门、五项证据的方案。
   - Date: 2026-12-27

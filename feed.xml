@@ -28,6 +28,21 @@
     <category term="后量子密码"/>
   </entry>
   <entry>
+    <id>https://bi-chao.com/articles/bank-enterprise-direct-link-ai-attack</id>
+    <title>银企直联，AI攻破信任链</title>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/bank-enterprise-direct-link-ai-attack" rel="alternate" type="text/html"/>
+    <summary>2026年12月，媒体曝超50家第三方支付机构银企直联端口遭AI辅助攻击，个别企业账户被盗划数百万元，最近一波发生在12月24日夜间。本文区分已确认事实与未证实传闻，复盘企业ERP/OA—第四方接口—银行验签的攻击链，分析责任边界，并给出银行侧硬控制、企业侧加固和90天处置清单。</summary>
+    <category term="银企直联"/>
+    <category term="AI网络攻击"/>
+    <category term="支付安全"/>
+    <category term="企业网银"/>
+    <category term="第三方支付"/>
+    <category term="第四方接口"/>
+    <category term="操作风险"/>
+    <category term="网络安全"/>
+  </entry>
+  <entry>
     <id>https://bi-chao.com/articles/model-risk-governance-ai-lifecycle</id>
     <title>模型风险治理，AI怎么用</title>
     <updated>2026-12-27T00:00:00Z</updated>

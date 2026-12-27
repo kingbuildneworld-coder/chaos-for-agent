@@ -8,7 +8,7 @@
   },
   "content": {
     "format": "Markdown with YAML front matter",
-    "total_articles": 377,
+    "total_articles": 378,
     "update_frequency": "weekly",
     "primary_language": "zh-CN",
     "topics": [
@@ -65,6 +65,22 @@
         "AI治理",
         "网络攻击",
         "后量子密码"
+      ]
+    },
+    {
+      "slug": "bank-enterprise-direct-link-ai-attack",
+      "title": "银企直联，AI攻破信任链",
+      "date": "2026-12-27",
+      "description": "2026年12月，媒体曝超50家第三方支付机构银企直联端口遭AI辅助攻击，个别企业账户被盗划数百万元，最近一波发生在12月24日夜间。本文区分已确认事实与未证实传闻，复盘企业ERP/OA—第四方接口—银行验签的攻击链，分析责任边界，并给出银行侧硬控制、企业侧加固和90天处置清单。",
+      "tags": [
+        "银企直联",
+        "AI网络攻击",
+        "支付安全",
+        "企业网银",
+        "第三方支付",
+        "第四方接口",
+        "操作风险",
+        "网络安全"
       ]
     },
     {
@@ -6065,5 +6081,5 @@
   "license": "CC BY-NC-ND 4.0",
   "last_updated": "2026-12-27",
   "version": "1.1",
-  "total_articles": 377
+  "total_articles": 378
 }
