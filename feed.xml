@@ -13,6 +13,21 @@
   <rights>CC BY-NC-ND 4.0</rights>
 
   <entry>
+    <id>https://bi-chao.com/articles/ai-golden-age-bank-living-people</id>
+    <title>AI黄金时代，银行先算人的账</title>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/ai-golden-age-bank-living-people" rel="alternate" type="text/html"/>
+    <summary>2026年12月27日，微软CEO纳德拉在个人博客发表《属于活着的人的黄金时代》，借文艺复兴提出五条AI经验：缩短发明到影响的距离、用结果而非基准衡量进步、把权力留在人手里、建学习型机构、跨国协作。本文区分其个人判断与商业立场，逐条拆解对银行的含义，并给出从模型榜单转向客户结果、把Agent当内部风险、建事故学习闭环的落地清单。</summary>
+    <category term="AI治理"/>
+    <category term="银行AI"/>
+    <category term="智能体"/>
+    <category term="模型风险"/>
+    <category term="结果评估"/>
+    <category term="数据治理"/>
+    <category term="人工智能"/>
+    <category term="纳德拉"/>
+  </entry>
+  <entry>
     <id>https://bi-chao.com/articles/ai-overcompliance-rule-risk-bank</id>
     <title>AI太守规矩，也是风险</title>
     <updated>2026-12-28T00:00:00Z</updated>
