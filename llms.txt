@@ -13,12 +13,16 @@
 - Quant course: https://bi-chao.com/quant-course/index.html
 - English edition: https://bi-chao.com/en (llms.txt: https://bi-chao.com/en/llms.txt)
 
-## Articles (376)
+## Articles (377)
 
 - [银行AI，风险与防线](https://bi-chao.com/articles/bank-ai-risk-map-and-defense)
   - Description: 2026年银行业AI从试点走向生产：工行披露500多个应用、交行部署2500多个智能体，监管8号文把高风险应用纳入风险委审批。本文拆三个错配、八类风险，补AI网络攻击与AI攻击密码的远期风险，给出一个中枢、三道防线、五类硬控制和90天清单。
   - Date: 2026-12-27
   - Tags: 银行AI, 人工智能风险, 模型风险, 智能体安全, 数据安全, AI治理, 网络攻击, 后量子密码
+- [模型风险治理，AI怎么用](https://bi-chao.com/articles/model-risk-governance-ai-lifecycle)
+  - Description: 2026年银行模型风险治理正被三类变化改写：模型从几百个传统模型扩展到通用模型、领域模型和智能体场景；监管从传统模型单轨走向AI全生命周期治理；验证需求年增超10%但人手有限。本文拆解现状、AI在研发上线验证更新退出五个环节的用法与边界，以及自动化偏见、循环验证、伪证据、数据泄露等新风险，给出三个分离、四道闸门、五项证据的落地方案。
+  - Date: 2026-12-27
+  - Tags: 模型风险管理, 银行AI, 人工智能治理, 模型验证, 智能体安全, 数据安全, AI审计, 监管合规
 - [AI入董事会，先管什么](https://bi-chao.com/articles/bank-board-ai-governance-agenda)
   - Description: 12月18日工行、12月24日浦发董事会相继通过AI议案，2026下半年近十家银行把AI战略、管理办法和算力预算送进董事会。本文梳理这轮治理上移的监管逻辑，拆出董事会该管的五张表、治理架构、仪表盘与十个问题，并对照泰国、印度、英国、韩国监管，给出银行90天落地清单。
   - Date: 2026-12-26
@@ -1524,11 +1528,11 @@
 - AI治理: 92 articles → https://bi-chao.com/tags/AI%E6%B2%BB%E7%90%86
 - 智能体: 87 articles → https://bi-chao.com/tags/%E6%99%BA%E8%83%BD%E4%BD%93
 - 金融科技: 63 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%A7%91%E6%8A%80
-- 银行AI: 52 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8CAI
+- 银行AI: 53 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8CAI
 - 大模型: 49 articles → https://bi-chao.com/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B
 - 风险管理: 42 articles → https://bi-chao.com/tags/%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
 - 银行风控: 41 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8C%E9%A3%8E%E6%8E%A7
-- 模型风险管理: 33 articles → https://bi-chao.com/tags/%E6%A8%A1%E5%9E%8B%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
+- 模型风险管理: 34 articles → https://bi-chao.com/tags/%E6%A8%A1%E5%9E%8B%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
 - 金融监管: 28 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%9B%91%E7%AE%A1
 - AI安全: 28 articles → https://bi-chao.com/tags/AI%E5%AE%89%E5%85%A8
 

@@ -8,7 +8,7 @@
   },
   "content": {
     "format": "Markdown with YAML front matter",
-    "total_articles": 376,
+    "total_articles": 377,
     "update_frequency": "weekly",
     "primary_language": "zh-CN",
     "topics": [
@@ -65,6 +65,22 @@
         "AI治理",
         "网络攻击",
         "后量子密码"
+      ]
+    },
+    {
+      "slug": "model-risk-governance-ai-lifecycle",
+      "title": "模型风险治理，AI怎么用",
+      "date": "2026-12-27",
+      "description": "2026年银行模型风险治理正被三类变化改写：模型从几百个传统模型扩展到通用模型、领域模型和智能体场景；监管从传统模型单轨走向AI全生命周期治理；验证需求年增超10%但人手有限。本文拆解现状、AI在研发上线验证更新退出五个环节的用法与边界，以及自动化偏见、循环验证、伪证据、数据泄露等新风险，给出三个分离、四道闸门、五项证据的落地方案。",
+      "tags": [
+        "模型风险管理",
+        "银行AI",
+        "人工智能治理",
+        "模型验证",
+        "智能体安全",
+        "数据安全",
+        "AI审计",
+        "监管合规"
       ]
     },
     {
@@ -6049,5 +6065,5 @@
   "license": "CC BY-NC-ND 4.0",
   "last_updated": "2026-12-27",
   "version": "1.1",
-  "total_articles": 376
+  "total_articles": 377
 }
