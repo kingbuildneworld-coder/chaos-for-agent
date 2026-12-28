@@ -8,7 +8,7 @@
   },
   "content": {
     "format": "Markdown with YAML front matter",
-    "total_articles": 382,
+    "total_articles": 383,
     "update_frequency": "weekly",
     "primary_language": "zh-CN",
     "topics": [
@@ -65,6 +65,22 @@
         "数据治理",
         "人工智能",
         "纳德拉"
+      ]
+    },
+    {
+      "slug": "ai-law-draft-banking-supervision-revision-bank-risk",
+      "title": "AI立法与银监法修订同日上会：银行风控要提前接住的两层框架",
+      "date": "2026-12-28",
+      "description": "12月28日人工智能法草案提请全国人大常委会初次审议，银行业监督管理法修订草案同日三审。本文梳理两部草案公开要点，区分上位法分级分类治理与监管数字化两条线索，澄清银监法AI条款约束对象为监管者而非银行，并落到模型智能体分级、全生命周期留痕、第三方责任传导与早期纠正预警等银行风控准备动作。",
+      "tags": [
+        "AI立法",
+        "人工智能法",
+        "银行业监督管理法",
+        "金融监管",
+        "模型风险",
+        "智能体",
+        "风险管理",
+        "合规治理"
       ]
     },
     {
@@ -6143,5 +6159,5 @@
   "license": "CC BY-NC-ND 4.0",
   "last_updated": "2026-12-28",
   "version": "1.1",
-  "total_articles": 382
+  "total_articles": 383
 }

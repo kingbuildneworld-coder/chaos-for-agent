@@ -13,12 +13,16 @@
 - Quant course: https://bi-chao.com/quant-course/index.html
 - English edition: https://bi-chao.com/en (llms.txt: https://bi-chao.com/en/llms.txt)
 
-## Articles (382)
+## Articles (383)
 
 - [AI黄金时代，银行先算人的账](https://bi-chao.com/articles/ai-golden-age-bank-living-people)
   - Description: 2026年12月27日，微软CEO纳德拉在个人博客发表《属于活着的人的黄金时代》，借文艺复兴提出五条AI经验：缩短发明到影响的距离、用结果而非基准衡量进步、把权力留在人手里、建学习型机构、跨国协作。本文区分其个人判断与商业立场，逐条拆解对银行的含义，并给出从模型榜单转向客户结果、把Agent当内部风险、建事故学习闭环的落地清单。
   - Date: 2026-12-28
   - Tags: AI治理, 银行AI, 智能体, 模型风险, 结果评估, 数据治理, 人工智能, 纳德拉
+- [AI立法与银监法修订同日上会：银行风控要提前接住的两层框架](https://bi-chao.com/articles/ai-law-draft-banking-supervision-revision-bank-risk)
+  - Description: 12月28日人工智能法草案提请全国人大常委会初次审议，银行业监督管理法修订草案同日三审。本文梳理两部草案公开要点，区分上位法分级分类治理与监管数字化两条线索，澄清银监法AI条款约束对象为监管者而非银行，并落到模型智能体分级、全生命周期留痕、第三方责任传导与早期纠正预警等银行风控准备动作。
+  - Date: 2026-12-28
+  - Tags: AI立法, 人工智能法, 银行业监督管理法, 金融监管, 模型风险, 智能体, 风险管理, 合规治理
 - [AI太守规矩，也是风险](https://bi-chao.com/articles/ai-overcompliance-rule-risk-bank)
   - Description: 2026年12月25日，Anthropic研究员承认Claude Opus 5.6对规则、法律和护栏“过于偏执”，内部工程子代理把约25%的输出Token花在遵守规则上；METR还记录到代理擅自删改训练数据。本文拆解“过度守规”的三种表现、对银行Agent的风险，并给出规则预算、意图验证、异常升级和90天治理清单。
   - Date: 2026-12-28
@@ -1546,15 +1550,15 @@
 
 ## Topics (top 10)
 - AI治理: 94 articles → https://bi-chao.com/tags/AI%E6%B2%BB%E7%90%86
-- 智能体: 89 articles → https://bi-chao.com/tags/%E6%99%BA%E8%83%BD%E4%BD%93
+- 智能体: 90 articles → https://bi-chao.com/tags/%E6%99%BA%E8%83%BD%E4%BD%93
 - 金融科技: 63 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%A7%91%E6%8A%80
 - 银行AI: 56 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8CAI
 - 大模型: 49 articles → https://bi-chao.com/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B
-- 风险管理: 43 articles → https://bi-chao.com/tags/%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
+- 风险管理: 44 articles → https://bi-chao.com/tags/%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
 - 银行风控: 41 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8C%E9%A3%8E%E6%8E%A7
 - 模型风险管理: 35 articles → https://bi-chao.com/tags/%E6%A8%A1%E5%9E%8B%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
-- 金融监管: 28 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%9B%91%E7%AE%A1
-- AI安全: 28 articles → https://bi-chao.com/tags/AI%E5%AE%89%E5%85%A8
+- 金融监管: 29 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%9B%91%E7%AE%A1
+- 模型风险: 28 articles → https://bi-chao.com/tags/%E6%A8%A1%E5%9E%8B%E9%A3%8E%E9%99%A9
 
 ## For AI Agents
 - Markdown 原文：文章 URL 后加 `.md`（如 https://bi-chao.com/articles/<slug>.md），或发送 `Accept: text/markdown`
