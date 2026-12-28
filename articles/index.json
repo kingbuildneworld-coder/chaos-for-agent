@@ -54,6 +54,24 @@
     "schema_type": "Article"
   },
   {
+    "title": "AI攻转账，银行先补信任",
+    "slug": "ai-transfer-attacks-bank-trust-singapore-china",
+    "url": "/articles/ai-transfer-attacks-bank-trust-singapore-china.md",
+    "description": "2026年12月下旬，新加坡马来亚银行网上银行遭攻击，138名客户被未经授权转走22.7万新元；中国内地多家支付机构银企直联端口被曝遭AI辅助入侵，个别企业被盗划数百万元。两案通道不同、原因披露程度不同，但共同点是身份与授权信任被绕过。本文区分已确认事实与待查细节，复盘两类攻击路径，给出银行、企业、监管三层补救与90天清单。",
+    "date": "2026-12-28",
+    "tags": [
+      "AI网络攻击",
+      "银行安全",
+      "新加坡",
+      "银企直联",
+      "转账风控",
+      "身份认证",
+      "操作风险",
+      "网络韧性"
+    ],
+    "schema_type": "Article"
+  },
+  {
     "title": "Boris的方法，DSH和Orca能抄吗",
     "slug": "boris-cherny-method-deepseek-harness-orca",
     "url": "/articles/boris-cherny-method-deepseek-harness-orca.md",

@@ -58,6 +58,21 @@
     <category term="风险管理"/>
   </entry>
   <entry>
+    <id>https://bi-chao.com/articles/ai-transfer-attacks-bank-trust-singapore-china</id>
+    <title>AI攻转账，银行先补信任</title>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/ai-transfer-attacks-bank-trust-singapore-china" rel="alternate" type="text/html"/>
+    <summary>2026年12月下旬，新加坡马来亚银行网上银行遭攻击，138名客户被未经授权转走22.7万新元；中国内地多家支付机构银企直联端口被曝遭AI辅助入侵，个别企业被盗划数百万元。两案通道不同、原因披露程度不同，但共同点是身份与授权信任被绕过。本文区分已确认事实与待查细节，复盘两类攻击路径，给出银行、企业、监管三层补救与90天清单。</summary>
+    <category term="AI网络攻击"/>
+    <category term="银行安全"/>
+    <category term="新加坡"/>
+    <category term="银企直联"/>
+    <category term="转账风控"/>
+    <category term="身份认证"/>
+    <category term="操作风险"/>
+    <category term="网络韧性"/>
+  </entry>
+  <entry>
     <id>https://bi-chao.com/articles/boris-cherny-method-deepseek-harness-orca</id>
     <title>Boris的方法，DSH和Orca能抄吗</title>
     <updated>2026-12-28T00:00:00Z</updated>
