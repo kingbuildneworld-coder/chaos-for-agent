@@ -13,8 +13,12 @@
 - Quant course: https://bi-chao.com/quant-course/index.html
 - English edition: https://bi-chao.com/en (llms.txt: https://bi-chao.com/en/llms.txt)
 
-## Articles (384)
+## Articles (385)
 
+- [模型安全，不能只看声明](https://bi-chao.com/articles/model-safety-vendor-declarations-bank-due-diligence)
+  - Description: 2026年12月28日，路透社披露，OpenAI、Anthropic及Meta前研究人员在四州总检察长诉讼中提交七份宣誓声明，指称头部AI公司为赶发布压缩安全测试、放宽内部标准；OpenAI、Anthropic否认，相关指控尚未经法院认定。本文区分指控与事实，分析银行模型供应链为何不能依赖供应商自证，并给出第三方模型安全尽调、合同条款和90天核查清单。
+  - Date: 2026-12-29
+  - Tags: 模型安全, AI治理, 模型风险, 第三方风险, 供应商管理, 银行AI, 外包风险, 董事会
 - [AI黄金时代，银行先算人的账](https://bi-chao.com/articles/ai-golden-age-bank-living-people)
   - Description: 2026年12月27日，微软CEO纳德拉在个人博客发表《属于活着的人的黄金时代》，借文艺复兴提出五条AI经验：缩短发明到影响的距离、用结果而非基准衡量进步、把权力留在人手里、建学习型机构、跨国协作。本文区分其个人判断与商业立场，逐条拆解对银行的含义，并给出从模型榜单转向客户结果、把Agent当内部风险、建事故学习闭环的落地清单。
   - Date: 2026-12-28
@@ -1553,16 +1557,16 @@
   - Tags: 数字人民币, 智能经济, 数字货币, 智能合约, 跨境支付, mBridge, CIPS, 金融基础设施, 货币数字化, 普惠金融
 
 ## Topics (top 10)
-- AI治理: 94 articles → https://bi-chao.com/tags/AI%E6%B2%BB%E7%90%86
+- AI治理: 95 articles → https://bi-chao.com/tags/AI%E6%B2%BB%E7%90%86
 - 智能体: 90 articles → https://bi-chao.com/tags/%E6%99%BA%E8%83%BD%E4%BD%93
 - 金融科技: 63 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%A7%91%E6%8A%80
-- 银行AI: 56 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8CAI
+- 银行AI: 57 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8CAI
 - 大模型: 49 articles → https://bi-chao.com/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B
 - 风险管理: 44 articles → https://bi-chao.com/tags/%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
 - 银行风控: 41 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8C%E9%A3%8E%E6%8E%A7
 - 模型风险管理: 35 articles → https://bi-chao.com/tags/%E6%A8%A1%E5%9E%8B%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
+- 模型风险: 29 articles → https://bi-chao.com/tags/%E6%A8%A1%E5%9E%8B%E9%A3%8E%E9%99%A9
 - 金融监管: 29 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%9B%91%E7%AE%A1
-- 模型风险: 28 articles → https://bi-chao.com/tags/%E6%A8%A1%E5%9E%8B%E9%A3%8E%E9%99%A9
 
 ## For AI Agents
 - Markdown 原文：文章 URL 后加 `.md`（如 https://bi-chao.com/articles/<slug>.md），或发送 `Accept: text/markdown`
