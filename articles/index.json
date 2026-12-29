@@ -1,5 +1,23 @@
 [
   {
+    "title": "银行智能体，先收权限",
+    "slug": "bank-ai-agent-least-privilege-korea-fsi-red-team",
+    "url": "/articles/bank-ai-agent-least-privilege-korea-fsi-red-team.md",
+    "description": "2026年12月29日，韩国金融保安院发布《2026 FSI AI红队报告》，警告银行AI智能体可能因对话或文档中的隐藏指令，做出未授权转账或删除数据。本文梳理FSI的19家机构、23项服务红队结果与2027年新检查标准，结合Group-IB关于54家金融机构遭AI代理触达的报告，以及金融监管总局2026年AI安全指导意见，给出银行智能体最小权限、人工审批、沙箱、急停与审计的落地清单。",
+    "date": "2026-12-30",
+    "tags": [
+      "智能体安全",
+      "AI红队",
+      "最小权限",
+      "提示词注入",
+      "金融安全",
+      "韩国金融保安院",
+      "银行AI",
+      "AI治理"
+    ],
+    "schema_type": "Article"
+  },
+  {
     "title": "DeepSeek工程师的2026",
     "slug": "deepseek-engineer-2026-ai-kernel-rsl",
     "url": "/articles/deepseek-engineer-2026-ai-kernel-rsl.md",

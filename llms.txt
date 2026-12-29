@@ -13,8 +13,12 @@
 - Quant course: https://bi-chao.com/quant-course/index.html
 - English edition: https://bi-chao.com/en (llms.txt: https://bi-chao.com/en/llms.txt)
 
-## Articles (387)
+## Articles (388)
 
+- [银行智能体，先收权限](https://bi-chao.com/articles/bank-ai-agent-least-privilege-korea-fsi-red-team)
+  - Description: 2026年12月29日，韩国金融保安院发布《2026 FSI AI红队报告》，警告银行AI智能体可能因对话或文档中的隐藏指令，做出未授权转账或删除数据。本文梳理FSI的19家机构、23项服务红队结果与2027年新检查标准，结合Group-IB关于54家金融机构遭AI代理触达的报告，以及金融监管总局2026年AI安全指导意见，给出银行智能体最小权限、人工审批、沙箱、急停与审计的落地清单。
+  - Date: 2026-12-30
+  - Tags: 智能体安全, AI红队, 最小权限, 提示词注入, 金融安全, 韩国金融保安院, 银行AI, AI治理
 - [DeepSeek工程师的2026](https://bi-chao.com/articles/deepseek-engineer-2026-ai-kernel-rsl)
   - Description: 2026年12月，DeepSeek算子工程师刘胜与发布年终总结《在这广袤的原野上，在这时代的浪涛中》，Fred Gao随后撰文并译成英文。本文翻译并梳理其主要观点：算子工程师如何被AI海啸吞没，为什么他拒绝“大睡理论”，递归自我改进将把人类带向何处，以及一个一线工程师对开源、闭源和普通人生活质量的理解。
   - Date: 2026-12-29
@@ -1565,10 +1569,10 @@
   - Tags: 数字人民币, 智能经济, 数字货币, 智能合约, 跨境支付, mBridge, CIPS, 金融基础设施, 货币数字化, 普惠金融
 
 ## Topics (top 10)
-- AI治理: 96 articles → https://bi-chao.com/tags/AI%E6%B2%BB%E7%90%86
+- AI治理: 97 articles → https://bi-chao.com/tags/AI%E6%B2%BB%E7%90%86
 - 智能体: 90 articles → https://bi-chao.com/tags/%E6%99%BA%E8%83%BD%E4%BD%93
 - 金融科技: 63 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%A7%91%E6%8A%80
-- 银行AI: 58 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8CAI
+- 银行AI: 59 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8CAI
 - 大模型: 49 articles → https://bi-chao.com/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B
 - 风险管理: 44 articles → https://bi-chao.com/tags/%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
 - 银行风控: 42 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8C%E9%A3%8E%E6%8E%A7
