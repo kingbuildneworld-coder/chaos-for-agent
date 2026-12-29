@@ -1,5 +1,23 @@
 [
   {
+    "title": "FCA 消费者调查背后：银行面对客户智能体，授权与责任怎么分",
+    "slug": "fca-consumer-ai-agent-trust-consent-bank",
+    "url": "/articles/fca-consumer-ai-agent-trust-consent-bank.md",
+    "description": "12月29日英国FCA发布个人AI智能体消费者调查与提示：667名英国成年人中12%愿让智能体免逐笔确认投资100英镑，过半不接受智能体划转账户资金。本文解读意愿随自主权上升而衰减的信任梯度，梳理FCA关于授权边界、可撤销同意、限额与责任归属的预期，并落到银行接入消费者侧智能体的身份识别、同意管理、资金动作确认、欺诈防控与第三方协议控制清单。",
+    "date": "2026-12-29",
+    "tags": [
+      "FCA",
+      "AI智能体",
+      "消费者保护",
+      "授权管理",
+      "银行风控",
+      "智能体问责",
+      "开放银行",
+      "金融科技监管"
+    ],
+    "schema_type": "Article"
+  },
+  {
     "title": "模型安全，不能只看声明",
     "slug": "model-safety-vendor-declarations-bank-due-diligence",
     "url": "/articles/model-safety-vendor-declarations-bank-due-diligence.md",
