@@ -13,6 +13,21 @@
   <rights>CC BY-NC-ND 4.0</rights>
 
   <entry>
+    <id>https://bi-chao.com/articles/deepseek-engineer-2026-ai-kernel-rsl</id>
+    <title>DeepSeek工程师的2026</title>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/deepseek-engineer-2026-ai-kernel-rsl" rel="alternate" type="text/html"/>
+    <summary>2026年12月，DeepSeek算子工程师刘胜与发布年终总结《在这广袤的原野上，在这时代的浪涛中》，Fred Gao随后撰文并译成英文。本文翻译并梳理其主要观点：算子工程师如何被AI海啸吞没，为什么他拒绝“大睡理论”，递归自我改进将把人类带向何处，以及一个一线工程师对开源、闭源和普通人生活质量的理解。</summary>
+    <category term="DeepSeek"/>
+    <category term="AI工程"/>
+    <category term="算子优化"/>
+    <category term="递归自我改进"/>
+    <category term="职业转型"/>
+    <category term="开源闭源"/>
+    <category term="银行AI"/>
+    <category term="AI治理"/>
+  </entry>
+  <entry>
     <id>https://bi-chao.com/articles/fca-consumer-ai-agent-trust-consent-bank</id>
     <title>FCA 消费者调查背后：银行面对客户智能体，授权与责任怎么分</title>
     <updated>2026-12-29T00:00:00Z</updated>
