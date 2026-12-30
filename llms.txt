@@ -13,12 +13,16 @@
 - Quant course: https://bi-chao.com/quant-course/index.html
 - English edition: https://bi-chao.com/en (llms.txt: https://bi-chao.com/en/llms.txt)
 
-## Articles (389)
+## Articles (390)
 
 - [银行智能体，先收权限](https://bi-chao.com/articles/bank-ai-agent-least-privilege-korea-fsi-red-team)
   - Description: 2026年12月29日，韩国金融保安院发布《2026 FSI AI红队报告》，警告银行AI智能体可能因对话或文档中的隐藏指令，做出未授权转账或删除数据。本文梳理FSI的19家机构、23项服务红队结果与2027年新检查标准，结合Group-IB关于54家金融机构遭AI代理触达的报告，以及金融监管总局2026年AI安全指导意见，给出银行智能体最小权限、人工审批、沙箱、急停与审计的落地清单。
   - Date: 2026-12-30
   - Tags: 智能体安全, AI红队, 最小权限, 提示词注入, 金融安全, 韩国金融保安院, 银行AI, AI治理
+- [1800 万行 Lean 证明 Langlands？拆解匿名仓库 constantterm/gln](https://bi-chao.com/articles/gln-anonymous-lean-langlands-reciprocity-audit)
+  - Description: 匿名账号 2026 年 12 月 29 日发布 1816 万行 Lean 代码，声称证明 GLn 的 Langlands 互反、广义黎曼猜想等。本文拆解它的挑战文件、MIT 的八项检查进度，以及“证明有效”和“命题有意义”之间还差什么，并谈对金融业 AI 验证的启示。
+  - Date: 2026-12-30
+  - Tags: Lean, 形式化证明, Langlands纲领, 黎曼猜想, AI数学, 模型验证
 - [公安部提示银企直联 AI 攻击：银行侧要接住的联动、告知与演练](https://bi-chao.com/articles/police-warning-direct-link-ai-attack-bank-controls)
   - Description: 12月29日公安部刑侦局公众号发布银企直联遭AI攻击防范提示：黑客借助AI批量扫描企业OA、ERP漏洞、获取权限后伪造付款指令，多在夜间、周末和节假日作案。本文逐条拆解官方七项防护措施与异常处置流程，区分企业侧加固与银行侧既有风控责任，给出直联准入、证书管理、交易监测、止付联动、客户告知、应急演练与第三方接口风险的银行准备清单。
   - Date: 2026-12-30

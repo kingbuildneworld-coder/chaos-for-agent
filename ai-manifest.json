@@ -8,7 +8,7 @@
   },
   "content": {
     "format": "Markdown with YAML front matter",
-    "total_articles": 389,
+    "total_articles": 390,
     "update_frequency": "weekly",
     "primary_language": "zh-CN",
     "topics": [
@@ -65,6 +65,20 @@
         "韩国金融保安院",
         "银行AI",
         "AI治理"
+      ]
+    },
+    {
+      "slug": "gln-anonymous-lean-langlands-reciprocity-audit",
+      "title": "1800 万行 Lean 证明 Langlands？拆解匿名仓库 constantterm/gln",
+      "date": "2026-12-30",
+      "description": "匿名账号 2026 年 12 月 29 日发布 1816 万行 Lean 代码，声称证明 GLn 的 Langlands 互反、广义黎曼猜想等。本文拆解它的挑战文件、MIT 的八项检查进度，以及“证明有效”和“命题有意义”之间还差什么，并谈对金融业 AI 验证的启示。",
+      "tags": [
+        "Lean",
+        "形式化证明",
+        "Langlands纲领",
+        "黎曼猜想",
+        "AI数学",
+        "模型验证"
       ]
     },
     {
@@ -6255,5 +6269,5 @@
   "license": "CC BY-NC-ND 4.0",
   "last_updated": "2026-12-30",
   "version": "1.1",
-  "total_articles": 389
+  "total_articles": 390
 }

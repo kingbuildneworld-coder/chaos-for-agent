@@ -28,6 +28,19 @@
     <category term="AI治理"/>
   </entry>
   <entry>
+    <id>https://bi-chao.com/articles/gln-anonymous-lean-langlands-reciprocity-audit</id>
+    <title>1800 万行 Lean 证明 Langlands？拆解匿名仓库 constantterm/gln</title>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/gln-anonymous-lean-langlands-reciprocity-audit" rel="alternate" type="text/html"/>
+    <summary>匿名账号 2026 年 12 月 29 日发布 1816 万行 Lean 代码，声称证明 GLn 的 Langlands 互反、广义黎曼猜想等。本文拆解它的挑战文件、MIT 的八项检查进度，以及“证明有效”和“命题有意义”之间还差什么，并谈对金融业 AI 验证的启示。</summary>
+    <category term="Lean"/>
+    <category term="形式化证明"/>
+    <category term="Langlands纲领"/>
+    <category term="黎曼猜想"/>
+    <category term="AI数学"/>
+    <category term="模型验证"/>
+  </entry>
+  <entry>
     <id>https://bi-chao.com/articles/police-warning-direct-link-ai-attack-bank-controls</id>
     <title>公安部提示银企直联 AI 攻击：银行侧要接住的联动、告知与演练</title>
     <updated>2026-12-30T00:00:00Z</updated>
