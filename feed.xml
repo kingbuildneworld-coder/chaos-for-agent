@@ -54,6 +54,20 @@
     <category term="论文解读"/>
   </entry>
   <entry>
+    <id>https://bi-chao.com/articles/regulatory-report-data-quality-ai</id>
+    <title>监管报表为何总出错：国有大行老旧系统数据报送的全链路归因与AI提质路径</title>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/regulatory-report-data-quality-ai" rel="alternate" type="text/html"/>
+    <summary>国有大行老旧系统抽数形成监管报表反复出错，根因往往不是SQL报错，而在口径、报文、清洗、对账、补录、版本与血缘等环节。本文依据监管规章、公开罚单与行业实践，拆解全链路致错机理，给出AI在元数据、字段映射、规则生成、智能对账、报送自检与Agent协同上的落地路径，并划清模型幻觉、数据泄露、人工复核与报送责任的边界。</summary>
+    <category term="监管报送"/>
+    <category term="数据质量"/>
+    <category term="国有大行"/>
+    <category term="人工智能"/>
+    <category term="数据治理"/>
+    <category term="监管科技"/>
+    <category term="模型风险"/>
+  </entry>
+  <entry>
     <id>https://bi-chao.com/articles/bank-ai-agent-least-privilege-korea-fsi-red-team</id>
     <title>银行智能体，先收权限</title>
     <updated>2026-12-30T00:00:00Z</updated>

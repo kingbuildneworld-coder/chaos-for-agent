@@ -13,7 +13,7 @@
 - Quant course: https://bi-chao.com/quant-course/index.html
 - English edition: https://bi-chao.com/en (llms.txt: https://bi-chao.com/en/llms.txt)
 
-## Articles (399)
+## Articles (400)
 
 - [Coding2Anything 细读：当代码成为生成一切的接口](https://bi-chao.com/articles/coding2anything-code-as-interface-for-generation-review)
   - Description: OpenDCAI 团队 25 位作者的综述 Coding2Anything 把代码看作驱动 CAD、视频、文档、游戏、机器人和科研工具的通用接口。本文拆解它的三条主张、准入标准、Harness 对比数据和配套仓库的证据等级，说明它的价值与局限，以及对银行自动化的启示。
@@ -27,6 +27,10 @@
   - Description: 布朗大学与芝加哥大学的论文 LeJEPA-WM 用 JEPA 世界模型预测美股 15 分钟级市场表示，再训练轻量策略头做交易。本文拆解它的算力分配理论、三阶段架构和十年回测，指出年化净夏普 8.55 背后的口径、日度夏普反被基线超过、技术前视偏差和容量问题，以及对银行的启示。
   - Date: 2026-12-31
   - Tags: 世界模型, JEPA, 量化交易, LeJEPA, 金融AI, 论文解读
+- [监管报表为何总出错：国有大行老旧系统数据报送的全链路归因与AI提质路径](https://bi-chao.com/articles/regulatory-report-data-quality-ai)
+  - Description: 国有大行老旧系统抽数形成监管报表反复出错，根因往往不是SQL报错，而在口径、报文、清洗、对账、补录、版本与血缘等环节。本文依据监管规章、公开罚单与行业实践，拆解全链路致错机理，给出AI在元数据、字段映射、规则生成、智能对账、报送自检与Agent协同上的落地路径，并划清模型幻觉、数据泄露、人工复核与报送责任的边界。
+  - Date: 2026-12-31
+  - Tags: 监管报送, 数据质量, 国有大行, 人工智能, 数据治理, 监管科技, 模型风险
 - [银行智能体，先收权限](https://bi-chao.com/articles/bank-ai-agent-least-privilege-korea-fsi-red-team)
   - Description: 2026年12月29日，韩国金融保安院发布《2026 FSI AI红队报告》，警告银行AI智能体可能因对话或文档中的隐藏指令，做出未授权转账或删除数据。本文梳理FSI的19家机构、23项服务红队结果与2027年新检查标准，结合Group-IB关于54家金融机构遭AI代理触达的报告，以及金融监管总局2026年AI安全指导意见，给出银行智能体最小权限、人工审批、沙箱、急停与审计的落地清单。
   - Date: 2026-12-30
@@ -1621,7 +1625,7 @@
 - 风险管理: 46 articles → https://bi-chao.com/tags/%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
 - 银行风控: 44 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8C%E9%A3%8E%E6%8E%A7
 - 模型风险管理: 35 articles → https://bi-chao.com/tags/%E6%A8%A1%E5%9E%8B%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
-- 模型风险: 30 articles → https://bi-chao.com/tags/%E6%A8%A1%E5%9E%8B%E9%A3%8E%E9%99%A9
+- 模型风险: 31 articles → https://bi-chao.com/tags/%E6%A8%A1%E5%9E%8B%E9%A3%8E%E9%99%A9
 - AI安全: 29 articles → https://bi-chao.com/tags/AI%E5%AE%89%E5%85%A8
 
 ## For AI Agents
