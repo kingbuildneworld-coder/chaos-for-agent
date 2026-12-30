@@ -28,6 +28,21 @@
     <category term="AI治理"/>
   </entry>
   <entry>
+    <id>https://bi-chao.com/articles/police-warning-direct-link-ai-attack-bank-controls</id>
+    <title>公安部提示银企直联 AI 攻击：银行侧要接住的联动、告知与演练</title>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/police-warning-direct-link-ai-attack-bank-controls" rel="alternate" type="text/html"/>
+    <summary>12月29日公安部刑侦局公众号发布银企直联遭AI攻击防范提示：黑客借助AI批量扫描企业OA、ERP漏洞、获取权限后伪造付款指令，多在夜间、周末和节假日作案。本文逐条拆解官方七项防护措施与异常处置流程，区分企业侧加固与银行侧既有风控责任，给出直联准入、证书管理、交易监测、止付联动、客户告知、应急演练与第三方接口风险的银行准备清单。</summary>
+    <category term="银企直联"/>
+    <category term="AI网络攻击"/>
+    <category term="支付安全"/>
+    <category term="操作风险"/>
+    <category term="银行风控"/>
+    <category term="应急处置"/>
+    <category term="第三方支付"/>
+    <category term="网络安全"/>
+  </entry>
+  <entry>
     <id>https://bi-chao.com/articles/deepseek-engineer-2026-ai-kernel-rsl</id>
     <title>DeepSeek工程师的2026</title>
     <updated>2026-12-29T00:00:00Z</updated>
