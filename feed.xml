@@ -383,6 +383,20 @@
     <category term="Dylan Field"/>
   </entry>
   <entry>
+    <id>https://bi-chao.com/articles/agent-interaction-data-value-bank</id>
+    <title>智能体交互数据如何变成资产</title>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/agent-interaction-data-value-bank" rel="alternate" type="text/html"/>
+    <summary>银行智能体每天产生大量会话、工具调用和人工干预记录，但多数只是日志，不是可用的数据资产。本文从监管边界、数据分层、评估集、失败归因和飞轮机制五个角度，结合金融监管总局2026年指导意见、GB/T 45654—2025与腾讯SkillTide等最新实践，给出把交互数据变成可验证改进的路线图。</summary>
+    <category term="智能体"/>
+    <category term="交互数据"/>
+    <category term="数据治理"/>
+    <category term="AI治理"/>
+    <category term="风险管理"/>
+    <category term="银行AI"/>
+    <category term="AgentOps"/>
+  </entry>
+  <entry>
     <id>https://bi-chao.com/articles/agent-swarm-evaluation-methods-critique</id>
     <title>给蜂群做评估，方法过关吗</title>
     <updated>2026-12-24T00:00:00Z</updated>
@@ -519,6 +533,19 @@
     <category term="持续学习"/>
     <category term="测试时训练"/>
     <category term="Falcon"/>
+  </entry>
+  <entry>
+    <id>https://bi-chao.com/articles/financial-llm-risk-governance-guide</id>
+    <title>金融大模型治理有了操作手册</title>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/financial-llm-risk-governance-guide" rel="alternate" type="text/html"/>
+    <summary>2026年12月23日，中国互联网金融协会发布《金融大模型应用风险治理指南》（T/NIFA 36—2026）。标准以8章加附录A，构建治理体系与“识别—评估—应对”闭环，并给出风险指标定义和计算公式。本文拆解其框架、与监管文件的关系，以及银行落地的五个动作。</summary>
+    <category term="金融大模型"/>
+    <category term="AI治理"/>
+    <category term="风险管理"/>
+    <category term="银行AI"/>
+    <category term="团体标准"/>
+    <category term="模型风险"/>
   </entry>
   <entry>
     <id>https://bi-chao.com/articles/npc-standing-committee-dec-2026-ai-law-financial-law-preview</id>
@@ -805,6 +832,20 @@
     <category term="模型架构"/>
     <category term="银行AI"/>
     <category term="低成本训练"/>
+  </entry>
+  <entry>
+    <id>https://bi-chao.com/articles/agent-commercialization-selling-results</id>
+    <title>智能体从卖工具到卖结果</title>
+    <updated>2026-12-20T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/agent-commercialization-selling-results" rel="alternate" type="text/html"/>
+    <summary>结合九思行研《2026年中国AI智能体商业化落地深度研究报告》，从银行风险管理一线视角拆解智能体商业化验证与前沿技术走向：部署率、续费率、单位经济模型三把尺子；从卖工具到卖结果的定价切换；MCP、Agent Skills、智能体运行时与长程可靠性边界；并给出银行场景分级、结果计量、运行时治理与未来12—18个月观察清单。</summary>
+    <category term="AI智能体"/>
+    <category term="商业化落地"/>
+    <category term="按结果付费"/>
+    <category term="MCP"/>
+    <category term="Agent Skills"/>
+    <category term="银行风险管理"/>
+    <category term="智能体治理"/>
   </entry>
   <entry>
     <id>https://bi-chao.com/articles/data-asset-management-ai4data-data4ai-banking</id>

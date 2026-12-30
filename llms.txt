@@ -13,7 +13,7 @@
 - Quant course: https://bi-chao.com/quant-course/index.html
 - English edition: https://bi-chao.com/en (llms.txt: https://bi-chao.com/en/llms.txt)
 
-## Articles (392)
+## Articles (395)
 
 - [银行智能体，先收权限](https://bi-chao.com/articles/bank-ai-agent-least-privilege-korea-fsi-red-team)
   - Description: 2026年12月29日，韩国金融保安院发布《2026 FSI AI红队报告》，警告银行AI智能体可能因对话或文档中的隐藏指令，做出未授权转账或删除数据。本文梳理FSI的19家机构、23项服务红队结果与2027年新检查标准，结合Group-IB关于54家金融机构遭AI代理触达的报告，以及金融监管总局2026年AI安全指导意见，给出银行智能体最小权限、人工审批、沙箱、急停与审计的落地清单。
@@ -115,6 +115,10 @@
   - Description: Figma CEO Dylan Field 2026 年 12 月 23 日在 X 发布千词长帖，把前沿 AI 称为超武器，警告 2027 年金融系统、电网或互联网临时停摆的社会级灾难风险偏高，并指递归自改进使算力限额失效、主张对内部模型实施军事出口管制。本文逐条还原其主张，区分已查证事实与个人预测，梳理他一贯的人类判断不可外包立场，并映射到银行模型风险治理、独立验证、人在环与自改进模型准入。
   - Date: 2026-12-25
   - Tags: AI安全, 前沿模型, 风险治理, 银行风控, 递归自改进, 出口管制, 模型风险, Dylan Field
+- [智能体交互数据如何变成资产](https://bi-chao.com/articles/agent-interaction-data-value-bank)
+  - Description: 银行智能体每天产生大量会话、工具调用和人工干预记录，但多数只是日志，不是可用的数据资产。本文从监管边界、数据分层、评估集、失败归因和飞轮机制五个角度，结合金融监管总局2026年指导意见、GB/T 45654—2025与腾讯SkillTide等最新实践，给出把交互数据变成可验证改进的路线图。
+  - Date: 2026-12-24
+  - Tags: 智能体, 交互数据, 数据治理, AI治理, 风险管理, 银行AI, AgentOps
 - [给蜂群做评估，方法过关吗](https://bi-chao.com/articles/agent-swarm-evaluation-methods-critique)
   - Description: METR对Anthropic智能体蜂群的两份报告，既是一份安全评估，也是一次评估方法实验：嵌入生产系统、注入861条攻击轨迹、扫描上亿条记录、用智能体蜂群做研究助手。本文拆解它的方法、工具与证据链，并从构念效度、样本覆盖、红队优势、统计与外推、独立性五个方面做批判性复盘。
   - Date: 2026-12-24
@@ -155,6 +159,10 @@
   - Description: 深度解读 arXiv:2608.27763《Fast Weight Attention for Continual Learning》：先写后读语义下快速记忆的训练对应是 φ(k_{t−1})→v_t，由此推出 NLMS 归一化的 Falcon 六种更新规则；逐表核对 130M 语言建模与加法外推结果，并分析其意义与局限。
   - Date: 2026-12-23
   - Tags: 快速权重, 线性注意力, DeltaNet, 状态空间模型, 持续学习, 测试时训练, Falcon
+- [金融大模型治理有了操作手册](https://bi-chao.com/articles/financial-llm-risk-governance-guide)
+  - Description: 2026年12月23日，中国互联网金融协会发布《金融大模型应用风险治理指南》（T/NIFA 36—2026）。标准以8章加附录A，构建治理体系与“识别—评估—应对”闭环，并给出风险指标定义和计算公式。本文拆解其框架、与监管文件的关系，以及银行落地的五个动作。
+  - Date: 2026-12-23
+  - Tags: 金融大模型, AI治理, 风险管理, 银行AI, 团体标准, 模型风险
 - [会前解读：人工智能法草案首次提请审议，金融法、银行业监督管理法和人民银行法修订同场推进](https://bi-chao.com/articles/npc-standing-committee-dec-2026-ai-law-financial-law-preview)
   - Description: 十四届全国人大常委会第二十六次会议将于2026年12月28日至31日举行。本文梳理人工智能法草案、金融法草案、银行业监督管理法修订草案和人民银行法修订草案的审议进度与已公开内容，并分析它们对金融机构用AI的交叉影响。
   - Date: 2026-12-23
@@ -235,6 +243,10 @@
   - Description: 天津大学团队的 Roll-JEPA 用单张 RTX 5090 约两小时训练出 19.88M 参数的多任务机器人策略，在 LIBERO 40 项任务、2000 次评测中报告 96.7% 成功率。本文拆解它为何把长程预测分解为短转移、为何用动作监督防止表征坍缩、为何世界模型只在训练时使用，并给出复现步骤、方法局限与银行可迁移的设计启示。
   - Date: 2026-12-21
   - Tags: Roll-JEPA, JEPA, 世界模型, 机器人学习, 模型架构, 银行AI, 低成本训练
+- [智能体从卖工具到卖结果](https://bi-chao.com/articles/agent-commercialization-selling-results)
+  - Description: 结合九思行研《2026年中国AI智能体商业化落地深度研究报告》，从银行风险管理一线视角拆解智能体商业化验证与前沿技术走向：部署率、续费率、单位经济模型三把尺子；从卖工具到卖结果的定价切换；MCP、Agent Skills、智能体运行时与长程可靠性边界；并给出银行场景分级、结果计量、运行时治理与未来12—18个月观察清单。
+  - Date: 2026-12-20
+  - Tags: AI智能体, 商业化落地, 按结果付费, MCP, Agent Skills, 银行风险管理, 智能体治理
 - [数据资产管理的AI双螺旋](https://bi-chao.com/articles/data-asset-management-ai4data-data4ai-banking)
   - Description: 结合CCSA TC601《数据资产管理实践指南（9.0版）》，从银行风险管理一线视角拆解大模型与智能体在数据资产管理中的两条主线：AI4Data如何辅助资产盘点、标准落标、质量稽核、价值评估与运营，Data4AI如何以本体、知识管理和知识产品为智能体供给语义底座；并给出银行可落地的场景清单、人机责任边界、审计留痕要求与分阶段实施路线。
   - Date: 2026-12-20
@@ -1585,16 +1597,16 @@
   - Tags: 数字人民币, 智能经济, 数字货币, 智能合约, 跨境支付, mBridge, CIPS, 金融基础设施, 货币数字化, 普惠金融
 
 ## Topics (top 10)
-- AI治理: 97 articles → https://bi-chao.com/tags/AI%E6%B2%BB%E7%90%86
-- 智能体: 90 articles → https://bi-chao.com/tags/%E6%99%BA%E8%83%BD%E4%BD%93
+- AI治理: 99 articles → https://bi-chao.com/tags/AI%E6%B2%BB%E7%90%86
+- 智能体: 91 articles → https://bi-chao.com/tags/%E6%99%BA%E8%83%BD%E4%BD%93
 - 金融科技: 65 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%A7%91%E6%8A%80
-- 银行AI: 59 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8CAI
+- 银行AI: 61 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8CAI
 - 大模型: 49 articles → https://bi-chao.com/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B
+- 风险管理: 46 articles → https://bi-chao.com/tags/%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
 - 银行风控: 44 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8C%E9%A3%8E%E6%8E%A7
-- 风险管理: 44 articles → https://bi-chao.com/tags/%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
 - 模型风险管理: 35 articles → https://bi-chao.com/tags/%E6%A8%A1%E5%9E%8B%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
+- 模型风险: 30 articles → https://bi-chao.com/tags/%E6%A8%A1%E5%9E%8B%E9%A3%8E%E9%99%A9
 - AI安全: 29 articles → https://bi-chao.com/tags/AI%E5%AE%89%E5%85%A8
-- 模型风险: 29 articles → https://bi-chao.com/tags/%E6%A8%A1%E5%9E%8B%E9%A3%8E%E9%99%A9
 
 ## For AI Agents
 - Markdown 原文：文章 URL 后加 `.md`（如 https://bi-chao.com/articles/<slug>.md），或发送 `Accept: text/markdown`
