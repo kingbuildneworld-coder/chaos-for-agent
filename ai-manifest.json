@@ -8,7 +8,7 @@
   },
   "content": {
     "format": "Markdown with YAML front matter",
-    "total_articles": 398,
+    "total_articles": 399,
     "update_frequency": "weekly",
     "primary_language": "zh-CN",
     "topics": [
@@ -63,6 +63,22 @@
         "综述",
         "可执行验证",
         "智能体工程"
+      ]
+    },
+    {
+      "slug": "financial-law-third-review-pboc-amendment-bank-ai",
+      "title": "金融法三审稿与央行法修改决定：银行AI营销、第三方责任与宏观审慎的落地解读",
+      "date": "2026-12-31",
+      "description": "金融法草案三审稿将“推介”纳入适当性管理，强化误导欺诈营销禁止、及时披露、分类保护和第三方责任；央行法修改决定草案拟增加宏观审慎目标与金融科技职责。本文从银行AI营销、智能体交易、外包合作和系统性风险视角拆解落地动作。草案尚未表决，最终以正式文本为准。",
+      "tags": [
+        "金融法草案",
+        "人民银行法",
+        "AI营销",
+        "适当性管理",
+        "第三方责任",
+        "智能体风控",
+        "宏观审慎",
+        "银行合规"
       ]
     },
     {
@@ -6387,5 +6403,5 @@
   "license": "CC BY-NC-ND 4.0",
   "last_updated": "2026-12-31",
   "version": "1.1",
-  "total_articles": 398
+  "total_articles": 399
 }
