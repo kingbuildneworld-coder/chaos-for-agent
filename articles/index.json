@@ -16,6 +16,22 @@
     "schema_type": "Article"
   },
   {
+    "title": "先学会看市场，再学会交易：LeJEPA-WM 金融世界模型细读",
+    "slug": "lejepa-wm-financial-world-model-trading-review",
+    "url": "/articles/lejepa-wm-financial-world-model-trading-review.md",
+    "description": "布朗大学与芝加哥大学的论文 LeJEPA-WM 用 JEPA 世界模型预测美股 15 分钟级市场表示，再训练轻量策略头做交易。本文拆解它的算力分配理论、三阶段架构和十年回测，指出年化净夏普 8.55 背后的口径、日度夏普反被基线超过、技术前视偏差和容量问题，以及对银行的启示。",
+    "date": "2026-12-31",
+    "tags": [
+      "世界模型",
+      "JEPA",
+      "量化交易",
+      "LeJEPA",
+      "金融AI",
+      "论文解读"
+    ],
+    "schema_type": "Article"
+  },
+  {
     "title": "银行智能体，先收权限",
     "slug": "bank-ai-agent-least-privilege-korea-fsi-red-team",
     "url": "/articles/bank-ai-agent-least-privilege-korea-fsi-red-team.md",
