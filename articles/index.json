@@ -1,5 +1,21 @@
 [
   {
+    "title": "Coding2Anything 细读：当代码成为生成一切的接口",
+    "slug": "coding2anything-code-as-interface-for-generation-review",
+    "url": "/articles/coding2anything-code-as-interface-for-generation-review.md",
+    "description": "OpenDCAI 团队 25 位作者的综述 Coding2Anything 把代码看作驱动 CAD、视频、文档、游戏、机器人和科研工具的通用接口。本文拆解它的三条主张、准入标准、Harness 对比数据和配套仓库的证据等级，说明它的价值与局限，以及对银行自动化的启示。",
+    "date": "2026-12-31",
+    "tags": [
+      "Coding2Anything",
+      "代码智能体",
+      "Harness",
+      "综述",
+      "可执行验证",
+      "智能体工程"
+    ],
+    "schema_type": "Article"
+  },
+  {
     "title": "银行智能体，先收权限",
     "slug": "bank-ai-agent-least-privilege-korea-fsi-red-team",
     "url": "/articles/bank-ai-agent-least-privilege-korea-fsi-red-team.md",

@@ -13,8 +13,12 @@
 - Quant course: https://bi-chao.com/quant-course/index.html
 - English edition: https://bi-chao.com/en (llms.txt: https://bi-chao.com/en/llms.txt)
 
-## Articles (396)
+## Articles (397)
 
+- [Coding2Anything 细读：当代码成为生成一切的接口](https://bi-chao.com/articles/coding2anything-code-as-interface-for-generation-review)
+  - Description: OpenDCAI 团队 25 位作者的综述 Coding2Anything 把代码看作驱动 CAD、视频、文档、游戏、机器人和科研工具的通用接口。本文拆解它的三条主张、准入标准、Harness 对比数据和配套仓库的证据等级，说明它的价值与局限，以及对银行自动化的启示。
+  - Date: 2026-12-31
+  - Tags: Coding2Anything, 代码智能体, Harness, 综述, 可执行验证, 智能体工程
 - [银行智能体，先收权限](https://bi-chao.com/articles/bank-ai-agent-least-privilege-korea-fsi-red-team)
   - Description: 2026年12月29日，韩国金融保安院发布《2026 FSI AI红队报告》，警告银行AI智能体可能因对话或文档中的隐藏指令，做出未授权转账或删除数据。本文梳理FSI的19家机构、23项服务红队结果与2027年新检查标准，结合Group-IB关于54家金融机构遭AI代理触达的报告，以及金融监管总局2026年AI安全指导意见，给出银行智能体最小权限、人工审批、沙箱、急停与审计的落地清单。
   - Date: 2026-12-30
