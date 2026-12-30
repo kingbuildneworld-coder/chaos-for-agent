@@ -41,6 +41,21 @@
     <category term="银行合规"/>
   </entry>
   <entry>
+    <id>https://bi-chao.com/articles/korea-fsc-agent-payment-sandbox-kya-bank</id>
+    <title>智能体支付，先划边界</title>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/korea-fsc-agent-payment-sandbox-kya-bank" rel="alternate" type="text/html"/>
+    <summary>2026年12月30日，韩国金融委员会宣布2027年一季度起通过监管沙箱分阶段试点金融AI智能体，先开放本人账户转账、付款日期变更和限额内消费支付，再视验证结果扩展到第三方转账与低风险产品推荐。本文梳理K-Agent支付协议、数据记录、安全标准和三道交易核验门，对照纽约DFS智能体问询与中国支付清算协会自律公约，提炼银行在智能体支付落地前的授权、分级、留痕和责任清单。</summary>
+    <category term="智能体支付"/>
+    <category term="监管沙箱"/>
+    <category term="授权管理"/>
+    <category term="KYA"/>
+    <category term="金融科技"/>
+    <category term="银行AI"/>
+    <category term="AI治理"/>
+    <category term="韩国金融委员会"/>
+  </entry>
+  <entry>
     <id>https://bi-chao.com/articles/lejepa-wm-financial-world-model-trading-review</id>
     <title>先学会看市场，再学会交易：LeJEPA-WM 金融世界模型细读</title>
     <updated>2026-12-31T00:00:00Z</updated>

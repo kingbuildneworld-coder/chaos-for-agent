@@ -34,6 +34,24 @@
     "schema_type": "Article"
   },
   {
+    "title": "智能体支付，先划边界",
+    "slug": "korea-fsc-agent-payment-sandbox-kya-bank",
+    "url": "/articles/korea-fsc-agent-payment-sandbox-kya-bank.md",
+    "description": "2026年12月30日，韩国金融委员会宣布2027年一季度起通过监管沙箱分阶段试点金融AI智能体，先开放本人账户转账、付款日期变更和限额内消费支付，再视验证结果扩展到第三方转账与低风险产品推荐。本文梳理K-Agent支付协议、数据记录、安全标准和三道交易核验门，对照纽约DFS智能体问询与中国支付清算协会自律公约，提炼银行在智能体支付落地前的授权、分级、留痕和责任清单。",
+    "date": "2026-12-31",
+    "tags": [
+      "智能体支付",
+      "监管沙箱",
+      "授权管理",
+      "KYA",
+      "金融科技",
+      "银行AI",
+      "AI治理",
+      "韩国金融委员会"
+    ],
+    "schema_type": "Article"
+  },
+  {
     "title": "先学会看市场，再学会交易：LeJEPA-WM 金融世界模型细读",
     "slug": "lejepa-wm-financial-world-model-trading-review",
     "url": "/articles/lejepa-wm-financial-world-model-trading-review.md",

@@ -13,7 +13,7 @@
 - Quant course: https://bi-chao.com/quant-course/index.html
 - English edition: https://bi-chao.com/en (llms.txt: https://bi-chao.com/en/llms.txt)
 
-## Articles (400)
+## Articles (401)
 
 - [Coding2Anything 细读：当代码成为生成一切的接口](https://bi-chao.com/articles/coding2anything-code-as-interface-for-generation-review)
   - Description: OpenDCAI 团队 25 位作者的综述 Coding2Anything 把代码看作驱动 CAD、视频、文档、游戏、机器人和科研工具的通用接口。本文拆解它的三条主张、准入标准、Harness 对比数据和配套仓库的证据等级，说明它的价值与局限，以及对银行自动化的启示。
@@ -23,6 +23,10 @@
   - Description: 金融法草案三审稿将“推介”纳入适当性管理，强化误导欺诈营销禁止、及时披露、分类保护和第三方责任；央行法修改决定草案拟增加宏观审慎目标与金融科技职责。本文从银行AI营销、智能体交易、外包合作和系统性风险视角拆解落地动作。草案尚未表决，最终以正式文本为准。
   - Date: 2026-12-31
   - Tags: 金融法草案, 人民银行法, AI营销, 适当性管理, 第三方责任, 智能体风控, 宏观审慎, 银行合规
+- [智能体支付，先划边界](https://bi-chao.com/articles/korea-fsc-agent-payment-sandbox-kya-bank)
+  - Description: 2026年12月30日，韩国金融委员会宣布2027年一季度起通过监管沙箱分阶段试点金融AI智能体，先开放本人账户转账、付款日期变更和限额内消费支付，再视验证结果扩展到第三方转账与低风险产品推荐。本文梳理K-Agent支付协议、数据记录、安全标准和三道交易核验门，对照纽约DFS智能体问询与中国支付清算协会自律公约，提炼银行在智能体支付落地前的授权、分级、留痕和责任清单。
+  - Date: 2026-12-31
+  - Tags: 智能体支付, 监管沙箱, 授权管理, KYA, 金融科技, 银行AI, AI治理, 韩国金融委员会
 - [先学会看市场，再学会交易：LeJEPA-WM 金融世界模型细读](https://bi-chao.com/articles/lejepa-wm-financial-world-model-trading-review)
   - Description: 布朗大学与芝加哥大学的论文 LeJEPA-WM 用 JEPA 世界模型预测美股 15 分钟级市场表示，再训练轻量策略头做交易。本文拆解它的算力分配理论、三阶段架构和十年回测，指出年化净夏普 8.55 背后的口径、日度夏普反被基线超过、技术前视偏差和容量问题，以及对银行的启示。
   - Date: 2026-12-31
@@ -1617,10 +1621,10 @@
   - Tags: 数字人民币, 智能经济, 数字货币, 智能合约, 跨境支付, mBridge, CIPS, 金融基础设施, 货币数字化, 普惠金融
 
 ## Topics (top 10)
-- AI治理: 99 articles → https://bi-chao.com/tags/AI%E6%B2%BB%E7%90%86
+- AI治理: 100 articles → https://bi-chao.com/tags/AI%E6%B2%BB%E7%90%86
 - 智能体: 91 articles → https://bi-chao.com/tags/%E6%99%BA%E8%83%BD%E4%BD%93
-- 金融科技: 65 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%A7%91%E6%8A%80
-- 银行AI: 61 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8CAI
+- 金融科技: 66 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%A7%91%E6%8A%80
+- 银行AI: 62 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8CAI
 - 大模型: 49 articles → https://bi-chao.com/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B
 - 风险管理: 46 articles → https://bi-chao.com/tags/%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
 - 银行风控: 44 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8C%E9%A3%8E%E6%8E%A7
