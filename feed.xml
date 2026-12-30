@@ -28,6 +28,21 @@
     <category term="AI治理"/>
   </entry>
   <entry>
+    <id>https://bi-chao.com/articles/bank-cyber-budget-2027-pqc-procurement-signals</id>
+    <title>2027 银行网安预算上修：AI 攻击、第三方接口与抗量子采购的投入信号</title>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/bank-cyber-budget-2027-pqc-procurement-signals" rel="alternate" type="text/html"/>
+    <summary>路透12月28日独家援引三位匿名知情人士称，工行、农行、建行计划2027年将网安支出提高约10%至15%，另一家股份行拟将AI相关安全预算从低基数提高逾50%；新增投入转向身份核验与银行系统和外部供应商软件的连接环节。本文区分匿名计划口径与可核验采购公告，梳理PQC抗量子迁移的试点、采购节奏与标准未定状态，并从风险偏好、供应商尽调、密码资产台账和预算弹性角度给出落地提示。</summary>
+    <category term="网络安全预算"/>
+    <category term="后量子密码"/>
+    <category term="PQC迁移"/>
+    <category term="第三方供应商"/>
+    <category term="AI安全"/>
+    <category term="银行风控"/>
+    <category term="采购公告"/>
+    <category term="金融科技"/>
+  </entry>
+  <entry>
     <id>https://bi-chao.com/articles/gln-anonymous-lean-langlands-reciprocity-audit</id>
     <title>1800 万行 Lean 证明 Langlands？拆解匿名仓库 constantterm/gln</title>
     <updated>2026-12-30T00:00:00Z</updated>

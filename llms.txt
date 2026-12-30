@@ -13,12 +13,16 @@
 - Quant course: https://bi-chao.com/quant-course/index.html
 - English edition: https://bi-chao.com/en (llms.txt: https://bi-chao.com/en/llms.txt)
 
-## Articles (390)
+## Articles (391)
 
 - [银行智能体，先收权限](https://bi-chao.com/articles/bank-ai-agent-least-privilege-korea-fsi-red-team)
   - Description: 2026年12月29日，韩国金融保安院发布《2026 FSI AI红队报告》，警告银行AI智能体可能因对话或文档中的隐藏指令，做出未授权转账或删除数据。本文梳理FSI的19家机构、23项服务红队结果与2027年新检查标准，结合Group-IB关于54家金融机构遭AI代理触达的报告，以及金融监管总局2026年AI安全指导意见，给出银行智能体最小权限、人工审批、沙箱、急停与审计的落地清单。
   - Date: 2026-12-30
   - Tags: 智能体安全, AI红队, 最小权限, 提示词注入, 金融安全, 韩国金融保安院, 银行AI, AI治理
+- [2027 银行网安预算上修：AI 攻击、第三方接口与抗量子采购的投入信号](https://bi-chao.com/articles/bank-cyber-budget-2027-pqc-procurement-signals)
+  - Description: 路透12月28日独家援引三位匿名知情人士称，工行、农行、建行计划2027年将网安支出提高约10%至15%，另一家股份行拟将AI相关安全预算从低基数提高逾50%；新增投入转向身份核验与银行系统和外部供应商软件的连接环节。本文区分匿名计划口径与可核验采购公告，梳理PQC抗量子迁移的试点、采购节奏与标准未定状态，并从风险偏好、供应商尽调、密码资产台账和预算弹性角度给出落地提示。
+  - Date: 2026-12-30
+  - Tags: 网络安全预算, 后量子密码, PQC迁移, 第三方供应商, AI安全, 银行风控, 采购公告, 金融科技
 - [1800 万行 Lean 证明 Langlands？拆解匿名仓库 constantterm/gln](https://bi-chao.com/articles/gln-anonymous-lean-langlands-reciprocity-audit)
   - Description: 匿名账号 2026 年 12 月 29 日发布 1816 万行 Lean 代码，声称证明 GLn 的 Langlands 互反、广义黎曼猜想等。本文拆解它的挑战文件、MIT 的八项检查进度，以及“证明有效”和“命题有意义”之间还差什么，并谈对金融业 AI 验证的启示。
   - Date: 2026-12-30
@@ -1579,14 +1583,14 @@
 ## Topics (top 10)
 - AI治理: 97 articles → https://bi-chao.com/tags/AI%E6%B2%BB%E7%90%86
 - 智能体: 90 articles → https://bi-chao.com/tags/%E6%99%BA%E8%83%BD%E4%BD%93
-- 金融科技: 63 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%A7%91%E6%8A%80
+- 金融科技: 64 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%A7%91%E6%8A%80
 - 银行AI: 59 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8CAI
 - 大模型: 49 articles → https://bi-chao.com/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B
+- 银行风控: 44 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8C%E9%A3%8E%E6%8E%A7
 - 风险管理: 44 articles → https://bi-chao.com/tags/%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
-- 银行风控: 43 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8C%E9%A3%8E%E6%8E%A7
 - 模型风险管理: 35 articles → https://bi-chao.com/tags/%E6%A8%A1%E5%9E%8B%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
+- AI安全: 29 articles → https://bi-chao.com/tags/AI%E5%AE%89%E5%85%A8
 - 模型风险: 29 articles → https://bi-chao.com/tags/%E6%A8%A1%E5%9E%8B%E9%A3%8E%E9%99%A9
-- 金融监管: 29 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%9B%91%E7%AE%A1
 
 ## For AI Agents
 - Markdown 原文：文章 URL 后加 `.md`（如 https://bi-chao.com/articles/<slug>.md），或发送 `Accept: text/markdown`

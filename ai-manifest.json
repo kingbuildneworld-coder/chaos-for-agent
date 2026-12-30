@@ -8,7 +8,7 @@
   },
   "content": {
     "format": "Markdown with YAML front matter",
-    "total_articles": 390,
+    "total_articles": 391,
     "update_frequency": "weekly",
     "primary_language": "zh-CN",
     "topics": [
@@ -65,6 +65,22 @@
         "韩国金融保安院",
         "银行AI",
         "AI治理"
+      ]
+    },
+    {
+      "slug": "bank-cyber-budget-2027-pqc-procurement-signals",
+      "title": "2027 银行网安预算上修：AI 攻击、第三方接口与抗量子采购的投入信号",
+      "date": "2026-12-30",
+      "description": "路透12月28日独家援引三位匿名知情人士称，工行、农行、建行计划2027年将网安支出提高约10%至15%，另一家股份行拟将AI相关安全预算从低基数提高逾50%；新增投入转向身份核验与银行系统和外部供应商软件的连接环节。本文区分匿名计划口径与可核验采购公告，梳理PQC抗量子迁移的试点、采购节奏与标准未定状态，并从风险偏好、供应商尽调、密码资产台账和预算弹性角度给出落地提示。",
+      "tags": [
+        "网络安全预算",
+        "后量子密码",
+        "PQC迁移",
+        "第三方供应商",
+        "AI安全",
+        "银行风控",
+        "采购公告",
+        "金融科技"
       ]
     },
     {
@@ -6269,5 +6285,5 @@
   "license": "CC BY-NC-ND 4.0",
   "last_updated": "2026-12-30",
   "version": "1.1",
-  "total_articles": 390
+  "total_articles": 391
 }
