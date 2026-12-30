@@ -8,7 +8,7 @@
   },
   "content": {
     "format": "Markdown with YAML front matter",
-    "total_articles": 395,
+    "total_articles": 396,
     "update_frequency": "weekly",
     "primary_language": "zh-CN",
     "topics": [
@@ -127,6 +127,20 @@
         "网络安全",
         "厂商评估",
         "金融科技"
+      ]
+    },
+    {
+      "slug": "zcode-vs-claude-code-memory-harness-engineering",
+      "title": "ZCode 吃光内存，Claude Code 不会：差距不在模型，在 Harness",
+      "date": "2026-12-30",
+      "description": "同样跑长会话，ZCode 常常占满内存后崩溃重启，Claude Code 很少这样。本文依据 ZCode 官方内存审计和公开 issue，拆解进程架构、事件存储、MCP 扇出与资源回收四处根因，说明 AI 编程工具的差距越来越多来自 Harness 工程，并给出银行选型时的检查清单。",
+      "tags": [
+        "Harness",
+        "ZCode",
+        "Claude Code",
+        "AI编程",
+        "内存泄漏",
+        "智能体工程"
       ]
     },
     {
@@ -6345,5 +6359,5 @@
   "license": "CC BY-NC-ND 4.0",
   "last_updated": "2026-12-30",
   "version": "1.1",
-  "total_articles": 395
+  "total_articles": 396
 }
