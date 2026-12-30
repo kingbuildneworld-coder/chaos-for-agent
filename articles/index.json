@@ -70,6 +70,24 @@
     "schema_type": "Article"
   },
   {
+    "title": "银行 PQC 与网安采购：成交供应商、在招项目与厂商实力分层",
+    "slug": "pqc-bank-procurement-vendor-winners-solutions",
+    "url": "/articles/pqc-bank-procurement-vendor-winners-solutions.md",
+    "description": "围绕2027年银行网安与PQC采购，本文区分成交公示、中标候选、征询阶段与券商研报候选池四类口径：已核实苏州银行项目成交供应商为上海得安未来量子技术有限公司，梳理其工商资质、产品体系与方案要点；宇信科技为试点合作集成商；民生、昆山、天府、银联项目尚未产生成交结果。文末给出资质、案例、算法敏捷、信创运维与履约风险的选型评估框架。",
+    "date": "2026-12-30",
+    "tags": [
+      "后量子密码",
+      "PQC采购",
+      "供应商尽调",
+      "商用密码",
+      "银行IT集成",
+      "网络安全",
+      "厂商评估",
+      "金融科技"
+    ],
+    "schema_type": "Article"
+  },
+  {
     "title": "DeepSeek工程师的2026",
     "slug": "deepseek-engineer-2026-ai-kernel-rsl",
     "url": "/articles/deepseek-engineer-2026-ai-kernel-rsl.md",

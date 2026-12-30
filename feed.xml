@@ -71,6 +71,21 @@
     <category term="网络安全"/>
   </entry>
   <entry>
+    <id>https://bi-chao.com/articles/pqc-bank-procurement-vendor-winners-solutions</id>
+    <title>银行 PQC 与网安采购：成交供应商、在招项目与厂商实力分层</title>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/pqc-bank-procurement-vendor-winners-solutions" rel="alternate" type="text/html"/>
+    <summary>围绕2027年银行网安与PQC采购，本文区分成交公示、中标候选、征询阶段与券商研报候选池四类口径：已核实苏州银行项目成交供应商为上海得安未来量子技术有限公司，梳理其工商资质、产品体系与方案要点；宇信科技为试点合作集成商；民生、昆山、天府、银联项目尚未产生成交结果。文末给出资质、案例、算法敏捷、信创运维与履约风险的选型评估框架。</summary>
+    <category term="后量子密码"/>
+    <category term="PQC采购"/>
+    <category term="供应商尽调"/>
+    <category term="商用密码"/>
+    <category term="银行IT集成"/>
+    <category term="网络安全"/>
+    <category term="厂商评估"/>
+    <category term="金融科技"/>
+  </entry>
+  <entry>
     <id>https://bi-chao.com/articles/deepseek-engineer-2026-ai-kernel-rsl</id>
     <title>DeepSeek工程师的2026</title>
     <updated>2026-12-29T00:00:00Z</updated>
