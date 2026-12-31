@@ -85,6 +85,23 @@
     "schema_type": "Article"
   },
   {
+    "title": "会后更新：金融法通过、人工智能法初审，银行用AI的双重框架变成三层",
+    "slug": "npc-standing-committee-dec-2026-post-session-financial-law-ai-law",
+    "url": "/articles/npc-standing-committee-dec-2026-post-session-financial-law-ai-law.md",
+    "description": "十四届全国人大常委会第二十六次会议于2026年12月31日闭幕，表决通过金融法、新修订的银行业监督管理法和关于修改中国人民银行法的决定，三部法律均自2027年4月1日起施行；人工智能法草案完成初审，全文尚未公开征求意见。本文逐条核对会前判断，并更新金融机构用AI面对的规则框架。",
+    "date": "2026-12-31",
+    "tags": [
+      "人工智能法",
+      "金融法",
+      "银行业监督管理法",
+      "中国人民银行法",
+      "全国人大常委会",
+      "金融监管",
+      "AI治理"
+    ],
+    "schema_type": "Article"
+  },
+  {
     "title": "监管报表为何总出错：国有大行老旧系统数据报送的全链路归因与AI提质路径",
     "slug": "regulatory-report-data-quality-ai",
     "url": "/articles/regulatory-report-data-quality-ai.md",
