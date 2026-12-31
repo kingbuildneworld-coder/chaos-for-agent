@@ -13,7 +13,7 @@
 - Quant course: https://bi-chao.com/quant-course/index.html
 - English edition: https://bi-chao.com/en (llms.txt: https://bi-chao.com/en/llms.txt)
 
-## Articles (402)
+## Articles (403)
 
 - [Coding2Anything 细读：当代码成为生成一切的接口](https://bi-chao.com/articles/coding2anything-code-as-interface-for-generation-review)
   - Description: OpenDCAI 团队 25 位作者的综述 Coding2Anything 把代码看作驱动 CAD、视频、文档、游戏、机器人和科研工具的通用接口。本文拆解它的三条主张、准入标准、Harness 对比数据和配套仓库的证据等级，说明它的价值与局限，以及对银行自动化的启示。
@@ -31,6 +31,10 @@
   - Description: 布朗大学与芝加哥大学的论文 LeJEPA-WM 用 JEPA 世界模型预测美股 15 分钟级市场表示，再训练轻量策略头做交易。本文拆解它的算力分配理论、三阶段架构和十年回测，指出年化净夏普 8.55 背后的口径、日度夏普反被基线超过、技术前视偏差和容量问题，以及对银行的启示。
   - Date: 2026-12-31
   - Tags: 世界模型, JEPA, 量化交易, LeJEPA, 金融AI, 论文解读
+- [麦肯锡十大热文里的2027](https://bi-chao.com/articles/mckinsey-top10-2026-trends-2027-bank-outlook)
+  - Description: 2026年12月31日，麦肯锡中国发布年度十篇最受读者关注的文章，从5人管理100个智能体、灯塔工厂突破100家，到农业九大趋势、汽车消费新趋势、深度出海、韧性增长与百年组织基因。本文把这十篇放回银行风险管理一线，归纳2027年的五条产业主线，并提出智能体台账、产业数据进贷后、涉农服务化金融、出海合规地图等可落地动作，同时标清哪些是样本与一方观点。
+  - Date: 2026-12-31
+  - Tags: 麦肯锡, 2027展望, 银行业, 人工智能, 智能体, 韧性增长, 风险管理
 - [监管报表为何总出错：国有大行老旧系统数据报送的全链路归因与AI提质路径](https://bi-chao.com/articles/regulatory-report-data-quality-ai)
   - Description: 国有大行老旧系统抽数形成监管报表反复出错，根因往往不是SQL报错，而在口径、报文、清洗、对账、补录、版本与血缘等环节。本文依据监管规章、公开罚单与行业实践，拆解全链路致错机理，给出AI在元数据、字段映射、规则生成、智能对账、报送自检与Agent协同上的落地路径，并划清模型幻觉、数据泄露、人工复核与报送责任的边界。
   - Date: 2026-12-31
@@ -1626,11 +1630,11 @@
 
 ## Topics (top 10)
 - AI治理: 100 articles → https://bi-chao.com/tags/AI%E6%B2%BB%E7%90%86
-- 智能体: 91 articles → https://bi-chao.com/tags/%E6%99%BA%E8%83%BD%E4%BD%93
+- 智能体: 92 articles → https://bi-chao.com/tags/%E6%99%BA%E8%83%BD%E4%BD%93
 - 金融科技: 66 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%A7%91%E6%8A%80
 - 银行AI: 62 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8CAI
 - 大模型: 49 articles → https://bi-chao.com/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B
-- 风险管理: 46 articles → https://bi-chao.com/tags/%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
+- 风险管理: 47 articles → https://bi-chao.com/tags/%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
 - 银行风控: 44 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8C%E9%A3%8E%E6%8E%A7
 - 模型风险管理: 35 articles → https://bi-chao.com/tags/%E6%A8%A1%E5%9E%8B%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
 - 模型风险: 31 articles → https://bi-chao.com/tags/%E6%A8%A1%E5%9E%8B%E9%A3%8E%E9%99%A9

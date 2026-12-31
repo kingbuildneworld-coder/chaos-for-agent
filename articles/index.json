@@ -68,6 +68,23 @@
     "schema_type": "Article"
   },
   {
+    "title": "麦肯锡十大热文里的2027",
+    "slug": "mckinsey-top10-2026-trends-2027-bank-outlook",
+    "url": "/articles/mckinsey-top10-2026-trends-2027-bank-outlook.md",
+    "description": "2026年12月31日，麦肯锡中国发布年度十篇最受读者关注的文章，从5人管理100个智能体、灯塔工厂突破100家，到农业九大趋势、汽车消费新趋势、深度出海、韧性增长与百年组织基因。本文把这十篇放回银行风险管理一线，归纳2027年的五条产业主线，并提出智能体台账、产业数据进贷后、涉农服务化金融、出海合规地图等可落地动作，同时标清哪些是样本与一方观点。",
+    "date": "2026-12-31",
+    "tags": [
+      "麦肯锡",
+      "2027展望",
+      "银行业",
+      "人工智能",
+      "智能体",
+      "韧性增长",
+      "风险管理"
+    ],
+    "schema_type": "Article"
+  },
+  {
     "title": "监管报表为何总出错：国有大行老旧系统数据报送的全链路归因与AI提质路径",
     "slug": "regulatory-report-data-quality-ai",
     "url": "/articles/regulatory-report-data-quality-ai.md",
