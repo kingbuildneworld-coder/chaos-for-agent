@@ -83,6 +83,21 @@
     <category term="模型风险"/>
   </entry>
   <entry>
+    <id>https://bi-chao.com/articles/usg-follow-up-joint-statement-pqc-algorithms-bank</id>
+    <title>美国五部门点名先迁哪些算法：PQC 后续联合声明逐条解读与银行清单</title>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/usg-follow-up-joint-statement-pqc-algorithms-bank" rel="alternate" type="text/html"/>
+    <summary>2026年12月30日，美国ODNI、ONCD、NSA、CISA、NIST发布后量子密码后续联合声明，首次点名DSA、废弃DH组、配对密码和P-384以下素域椭圆曲线需加速迁移，NIST同日把P-256、Ed25519改为已弃用并定下2027年底禁用。本文逐条解读声明、时间表与NSA行动清单，并给出银行的迁移优先级。</summary>
+    <category term="后量子密码"/>
+    <category term="PQC迁移"/>
+    <category term="NIST"/>
+    <category term="NSA"/>
+    <category term="椭圆曲线"/>
+    <category term="密码敏捷"/>
+    <category term="银行风险管理"/>
+    <category term="AI密码分析"/>
+  </entry>
+  <entry>
     <id>https://bi-chao.com/articles/bank-ai-agent-least-privilege-korea-fsi-red-team</id>
     <title>银行智能体，先收权限</title>
     <updated>2026-12-30T00:00:00Z</updated>

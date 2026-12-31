@@ -8,7 +8,7 @@
   },
   "content": {
     "format": "Markdown with YAML front matter",
-    "total_articles": 401,
+    "total_articles": 402,
     "update_frequency": "weekly",
     "primary_language": "zh-CN",
     "topics": [
@@ -124,6 +124,22 @@
         "数据治理",
         "监管科技",
         "模型风险"
+      ]
+    },
+    {
+      "slug": "usg-follow-up-joint-statement-pqc-algorithms-bank",
+      "title": "美国五部门点名先迁哪些算法：PQC 后续联合声明逐条解读与银行清单",
+      "date": "2026-12-31",
+      "description": "2026年12月30日，美国ODNI、ONCD、NSA、CISA、NIST发布后量子密码后续联合声明，首次点名DSA、废弃DH组、配对密码和P-384以下素域椭圆曲线需加速迁移，NIST同日把P-256、Ed25519改为已弃用并定下2027年底禁用。本文逐条解读声明、时间表与NSA行动清单，并给出银行的迁移优先级。",
+      "tags": [
+        "后量子密码",
+        "PQC迁移",
+        "NIST",
+        "NSA",
+        "椭圆曲线",
+        "密码敏捷",
+        "银行风险管理",
+        "AI密码分析"
       ]
     },
     {
@@ -6434,5 +6450,5 @@
   "license": "CC BY-NC-ND 4.0",
   "last_updated": "2026-12-31",
   "version": "1.1",
-  "total_articles": 401
+  "total_articles": 402
 }
