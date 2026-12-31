@@ -3,7 +3,7 @@
   <id>https://bi-chao.com/</id>
   <title>chaos-for-agent — Chao Pih 的知识库</title>
   <subtitle>Agent-First 内容写作、AI大模型、银行业数字化转型深度文章</subtitle>
-  <updated>2026-12-31T00:00:00Z</updated>
+  <updated>2027-01-01T00:00:00Z</updated>
   <link href="https://bi-chao.com/" rel="alternate" type="text/html"/>
   <link href="https://bi-chao.com/feed.xml" rel="self" type="application/atom+xml"/>
   <author>
@@ -12,6 +12,20 @@
   <generator uri="https://bi-chao.com/">chaos-for-agent</generator>
   <rights>CC BY-NC-ND 4.0</rights>
 
+  <entry>
+    <id>https://bi-chao.com/articles/us-state-ai-admt-laws-2027-bank-credit-decisions</id>
+    <title>AI信贷决策，美国州法立规</title>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/us-state-ai-admt-laws-2027-bank-credit-decisions" rel="alternate" type="text/html"/>
+    <summary>2027年1月1日起，美国科罗拉多州SB 26-189与加州CCPA自动决策规则等一批州级AI规则生效，自动决策技术首次把银行信贷与贷款服务明确纳入管辖，且取消了金融机构豁免。本文拆解事前告知、30天不良结果说明、数据更正与人工复核三项义务及开发者文档与三年留痕要求，对照国内金融监管总局AI指导意见与金融法，给出银行可落地的九条动作清单，并标注执法变数与事实边界。</summary>
+    <category term="AI治理"/>
+    <category term="自动决策"/>
+    <category term="信贷风控"/>
+    <category term="消费者保护"/>
+    <category term="银行合规"/>
+    <category term="美国州法"/>
+    <category term="可解释性"/>
+  </entry>
   <entry>
     <id>https://bi-chao.com/articles/coding2anything-code-as-interface-for-generation-review</id>
     <title>Coding2Anything 细读：当代码成为生成一切的接口</title>

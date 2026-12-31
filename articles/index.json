@@ -1,5 +1,22 @@
 [
   {
+    "title": "AI信贷决策，美国州法立规",
+    "slug": "us-state-ai-admt-laws-2027-bank-credit-decisions",
+    "url": "/articles/us-state-ai-admt-laws-2027-bank-credit-decisions.md",
+    "description": "2027年1月1日起，美国科罗拉多州SB 26-189与加州CCPA自动决策规则等一批州级AI规则生效，自动决策技术首次把银行信贷与贷款服务明确纳入管辖，且取消了金融机构豁免。本文拆解事前告知、30天不良结果说明、数据更正与人工复核三项义务及开发者文档与三年留痕要求，对照国内金融监管总局AI指导意见与金融法，给出银行可落地的九条动作清单，并标注执法变数与事实边界。",
+    "date": "2027-01-01",
+    "tags": [
+      "AI治理",
+      "自动决策",
+      "信贷风控",
+      "消费者保护",
+      "银行合规",
+      "美国州法",
+      "可解释性"
+    ],
+    "schema_type": "Article"
+  },
+  {
     "title": "Coding2Anything 细读：当代码成为生成一切的接口",
     "slug": "coding2anything-code-as-interface-for-generation-review",
     "url": "/articles/coding2anything-code-as-interface-for-generation-review.md",
