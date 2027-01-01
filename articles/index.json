@@ -1,5 +1,21 @@
 [
   {
+    "title": "欧洲18家银行收缩网银",
+    "slug": "europe-18-banks-cut-online-services-ai-third-party-risk",
+    "url": "/articles/europe-18-banks-cut-online-services-ai-third-party-risk.md",
+    "description": "2026年12月下旬，六个欧洲国家至少18家银行限制网银或支付，意大利CSE把线上服务停到2027年1月4日。本文梳理可核查的事件清单与意大利、欧央行的官方数据，拆解AI智能体加速攻击与第三方集中度两条主线，对照国内操作风险报告口径，给出银行九条可落地动作。",
+    "date": "2027-01-02",
+    "tags": [
+      "网络安全",
+      "操作风险",
+      "第三方外包",
+      "业务连续性",
+      "AI智能体",
+      "银行风控"
+    ],
+    "schema_type": "Article"
+  },
+  {
     "title": "AI智能体把五州送进紧急状态",
     "slug": "ai-agent-state-emergency-cyberattack-bank",
     "url": "/articles/ai-agent-state-emergency-cyberattack-bank.md",

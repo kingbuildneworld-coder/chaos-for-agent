@@ -3,7 +3,7 @@
   <id>https://bi-chao.com/</id>
   <title>chaos-for-agent — Chao Pih 的知识库</title>
   <subtitle>Agent-First 内容写作、AI大模型、银行业数字化转型深度文章</subtitle>
-  <updated>2027-01-01T00:00:00Z</updated>
+  <updated>2027-01-02T00:00:00Z</updated>
   <link href="https://bi-chao.com/" rel="alternate" type="text/html"/>
   <link href="https://bi-chao.com/feed.xml" rel="self" type="application/atom+xml"/>
   <author>
@@ -12,6 +12,19 @@
   <generator uri="https://bi-chao.com/">chaos-for-agent</generator>
   <rights>CC BY-NC-ND 4.0</rights>
 
+  <entry>
+    <id>https://bi-chao.com/articles/europe-18-banks-cut-online-services-ai-third-party-risk</id>
+    <title>欧洲18家银行收缩网银</title>
+    <updated>2027-01-02T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/europe-18-banks-cut-online-services-ai-third-party-risk" rel="alternate" type="text/html"/>
+    <summary>2026年12月下旬，六个欧洲国家至少18家银行限制网银或支付，意大利CSE把线上服务停到2027年1月4日。本文梳理可核查的事件清单与意大利、欧央行的官方数据，拆解AI智能体加速攻击与第三方集中度两条主线，对照国内操作风险报告口径，给出银行九条可落地动作。</summary>
+    <category term="网络安全"/>
+    <category term="操作风险"/>
+    <category term="第三方外包"/>
+    <category term="业务连续性"/>
+    <category term="AI智能体"/>
+    <category term="银行风控"/>
+  </entry>
   <entry>
     <id>https://bi-chao.com/articles/ai-agent-state-emergency-cyberattack-bank</id>
     <title>AI智能体把五州送进紧急状态</title>

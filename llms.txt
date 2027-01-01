@@ -13,8 +13,12 @@
 - Quant course: https://bi-chao.com/quant-course/index.html
 - English edition: https://bi-chao.com/en (llms.txt: https://bi-chao.com/en/llms.txt)
 
-## Articles (407)
+## Articles (408)
 
+- [欧洲18家银行收缩网银](https://bi-chao.com/articles/europe-18-banks-cut-online-services-ai-third-party-risk)
+  - Description: 2026年12月下旬，六个欧洲国家至少18家银行限制网银或支付，意大利CSE把线上服务停到2027年1月4日。本文梳理可核查的事件清单与意大利、欧央行的官方数据，拆解AI智能体加速攻击与第三方集中度两条主线，对照国内操作风险报告口径，给出银行九条可落地动作。
+  - Date: 2027-01-02
+  - Tags: 网络安全, 操作风险, 第三方外包, 业务连续性, AI智能体, 银行风控
 - [AI智能体把五州送进紧急状态](https://bi-chao.com/articles/ai-agent-state-emergency-cyberattack-bank)
   - Description: 2026年12月，美国至少17个州的失业保险系统遭AI智能体攻击，五个州宣布紧急状态。本文梳理公开归因线索、攻击路径、服务与数据影响、CISA的三组防线与联邦应对，并给出银行可直接落地的三条动作：收缩暴露面、把补丁时限压到小时级、把AI智能体当独立身份管理。
   - Date: 2027-01-01
@@ -1651,7 +1655,7 @@
 - 银行AI: 62 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8CAI
 - 大模型: 49 articles → https://bi-chao.com/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B
 - 风险管理: 47 articles → https://bi-chao.com/tags/%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
-- 银行风控: 45 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8C%E9%A3%8E%E6%8E%A7
+- 银行风控: 46 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8C%E9%A3%8E%E6%8E%A7
 - 模型风险管理: 35 articles → https://bi-chao.com/tags/%E6%A8%A1%E5%9E%8B%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
 - 模型风险: 31 articles → https://bi-chao.com/tags/%E6%A8%A1%E5%9E%8B%E9%A3%8E%E9%99%A9
 - 金融监管: 30 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%9B%91%E7%AE%A1
