@@ -13,8 +13,12 @@
 - Quant course: https://bi-chao.com/quant-course/index.html
 - English edition: https://bi-chao.com/en (llms.txt: https://bi-chao.com/en/llms.txt)
 
-## Articles (405)
+## Articles (406)
 
+- [AI智能体把五州送进紧急状态](https://bi-chao.com/articles/ai-agent-state-emergency-cyberattack-bank)
+  - Description: 2026年12月，美国至少17个州的失业保险系统遭AI智能体攻击，五个州宣布紧急状态。本文梳理公开归因线索、攻击路径、服务与数据影响、CISA的三组防线与联邦应对，并给出银行可直接落地的三条动作：收缩暴露面、把补丁时限压到小时级、把AI智能体当独立身份管理。
+  - Date: 2027-01-01
+  - Tags: AI智能体, 网络安全, 关键基础设施, 应急响应, 银行风控, AI治理
 - [AI信贷决策，美国州法立规](https://bi-chao.com/articles/us-state-ai-admt-laws-2027-bank-credit-decisions)
   - Description: 2027年1月1日起，美国科罗拉多州SB 26-189与加州CCPA自动决策规则等一批州级AI规则生效，自动决策技术首次把银行信贷与贷款服务明确纳入管辖，且取消了金融机构豁免。本文拆解事前告知、30天不良结果说明、数据更正与人工复核三项义务及开发者文档与三年留痕要求，对照国内金融监管总局AI指导意见与金融法，给出银行可落地的九条动作清单，并标注执法变数与事实边界。
   - Date: 2027-01-01
@@ -1637,13 +1641,13 @@
   - Tags: 数字人民币, 智能经济, 数字货币, 智能合约, 跨境支付, mBridge, CIPS, 金融基础设施, 货币数字化, 普惠金融
 
 ## Topics (top 10)
-- AI治理: 102 articles → https://bi-chao.com/tags/AI%E6%B2%BB%E7%90%86
+- AI治理: 103 articles → https://bi-chao.com/tags/AI%E6%B2%BB%E7%90%86
 - 智能体: 92 articles → https://bi-chao.com/tags/%E6%99%BA%E8%83%BD%E4%BD%93
 - 金融科技: 66 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%A7%91%E6%8A%80
 - 银行AI: 62 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8CAI
 - 大模型: 49 articles → https://bi-chao.com/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B
 - 风险管理: 47 articles → https://bi-chao.com/tags/%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
-- 银行风控: 44 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8C%E9%A3%8E%E6%8E%A7
+- 银行风控: 45 articles → https://bi-chao.com/tags/%E9%93%B6%E8%A1%8C%E9%A3%8E%E6%8E%A7
 - 模型风险管理: 35 articles → https://bi-chao.com/tags/%E6%A8%A1%E5%9E%8B%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86
 - 模型风险: 31 articles → https://bi-chao.com/tags/%E6%A8%A1%E5%9E%8B%E9%A3%8E%E9%99%A9
 - 金融监管: 30 articles → https://bi-chao.com/tags/%E9%87%91%E8%9E%8D%E7%9B%91%E7%AE%A1
