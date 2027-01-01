@@ -33,6 +33,23 @@
     "schema_type": "Article"
   },
   {
+    "title": "“世界领先”的证据边界：清华大学王小云团队密码学成果逐条核验",
+    "slug": "wang-xiaoyun-tsinghua-world-leading-claims-audit",
+    "url": "/articles/wang-xiaoyun-tsinghua-world-leading-claims-audit.md",
+    "description": "2026年12月30日清华大学通稿称王小云团队把我国密码学研究推至世界领先新高度。本文把通稿七项主张逐条对照论文、官方榜单与第三方评估：天问与Keccak挑战已获确认，ML-KEM和ML-DSA并未被破，另有若干说法尚无公开论文，并给出银行后量子迁移的三点判断。",
+    "date": "2027-01-01",
+    "tags": [
+      "后量子密码",
+      "密码学",
+      "AI密码分析",
+      "清华大学",
+      "王小云",
+      "证据核验",
+      "银行风险"
+    ],
+    "schema_type": "Article"
+  },
+  {
     "title": "Coding2Anything 细读：当代码成为生成一切的接口",
     "slug": "coding2anything-code-as-interface-for-generation-review",
     "url": "/articles/coding2anything-code-as-interface-for-generation-review.md",

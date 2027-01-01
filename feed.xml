@@ -40,6 +40,20 @@
     <category term="可解释性"/>
   </entry>
   <entry>
+    <id>https://bi-chao.com/articles/wang-xiaoyun-tsinghua-world-leading-claims-audit</id>
+    <title>“世界领先”的证据边界：清华大学王小云团队密码学成果逐条核验</title>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <link href="https://bi-chao.com/articles/wang-xiaoyun-tsinghua-world-leading-claims-audit" rel="alternate" type="text/html"/>
+    <summary>2026年12月30日清华大学通稿称王小云团队把我国密码学研究推至世界领先新高度。本文把通稿七项主张逐条对照论文、官方榜单与第三方评估：天问与Keccak挑战已获确认，ML-KEM和ML-DSA并未被破，另有若干说法尚无公开论文，并给出银行后量子迁移的三点判断。</summary>
+    <category term="后量子密码"/>
+    <category term="密码学"/>
+    <category term="AI密码分析"/>
+    <category term="清华大学"/>
+    <category term="王小云"/>
+    <category term="证据核验"/>
+    <category term="银行风险"/>
+  </entry>
+  <entry>
     <id>https://bi-chao.com/articles/coding2anything-code-as-interface-for-generation-review</id>
     <title>Coding2Anything 细读：当代码成为生成一切的接口</title>
     <updated>2026-12-31T00:00:00Z</updated>

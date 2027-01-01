@@ -13,7 +13,7 @@
 - Quant course: https://bi-chao.com/quant-course/index.html
 - English edition: https://bi-chao.com/en (llms.txt: https://bi-chao.com/en/llms.txt)
 
-## Articles (406)
+## Articles (407)
 
 - [AI智能体把五州送进紧急状态](https://bi-chao.com/articles/ai-agent-state-emergency-cyberattack-bank)
   - Description: 2026年12月，美国至少17个州的失业保险系统遭AI智能体攻击，五个州宣布紧急状态。本文梳理公开归因线索、攻击路径、服务与数据影响、CISA的三组防线与联邦应对，并给出银行可直接落地的三条动作：收缩暴露面、把补丁时限压到小时级、把AI智能体当独立身份管理。
@@ -23,6 +23,10 @@
   - Description: 2027年1月1日起，美国科罗拉多州SB 26-189与加州CCPA自动决策规则等一批州级AI规则生效，自动决策技术首次把银行信贷与贷款服务明确纳入管辖，且取消了金融机构豁免。本文拆解事前告知、30天不良结果说明、数据更正与人工复核三项义务及开发者文档与三年留痕要求，对照国内金融监管总局AI指导意见与金融法，给出银行可落地的九条动作清单，并标注执法变数与事实边界。
   - Date: 2027-01-01
   - Tags: AI治理, 自动决策, 信贷风控, 消费者保护, 银行合规, 美国州法, 可解释性
+- [“世界领先”的证据边界：清华大学王小云团队密码学成果逐条核验](https://bi-chao.com/articles/wang-xiaoyun-tsinghua-world-leading-claims-audit)
+  - Description: 2026年12月30日清华大学通稿称王小云团队把我国密码学研究推至世界领先新高度。本文把通稿七项主张逐条对照论文、官方榜单与第三方评估：天问与Keccak挑战已获确认，ML-KEM和ML-DSA并未被破，另有若干说法尚无公开论文，并给出银行后量子迁移的三点判断。
+  - Date: 2027-01-01
+  - Tags: 后量子密码, 密码学, AI密码分析, 清华大学, 王小云, 证据核验, 银行风险
 - [Coding2Anything 细读：当代码成为生成一切的接口](https://bi-chao.com/articles/coding2anything-code-as-interface-for-generation-review)
   - Description: OpenDCAI 团队 25 位作者的综述 Coding2Anything 把代码看作驱动 CAD、视频、文档、游戏、机器人和科研工具的通用接口。本文拆解它的三条主张、准入标准、Harness 对比数据和配套仓库的证据等级，说明它的价值与局限，以及对银行自动化的启示。
   - Date: 2026-12-31
